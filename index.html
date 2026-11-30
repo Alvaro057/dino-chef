@@ -108,6 +108,10 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
 .cin{width:100%;font:700 4.6cqw 'Fredoka';text-align:center;text-transform:uppercase;border:.8cqw solid var(--d);border-radius:4cqw;padding:3cqw;min-height:48px;background:#fff;color:var(--d)}
 .cin:focus-visible{outline:3px solid var(--t);outline-offset:2px}
 .acct{width:100%;background:#fff;border:.8cqw solid var(--d);border-radius:5cqw;box-shadow:0 1cqw 0 var(--d);padding:4cqw;display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+.acctpill{display:inline-flex;align-items:center;gap:2cqw;font:600 3.8cqw 'Fredoka';color:var(--d);background:#fff;border:.8cqw solid var(--d);border-radius:99px;padding:1cqw 4cqw 1cqw 1cqw;box-shadow:0 1cqw 0 var(--d);cursor:pointer;min-height:44px;max-width:100%}
+.acctpill span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#5ee0d4,#1a9e93);color:#fff;font:700 4.4cqw 'Fredoka';flex:none}
+.lnk{background:none;border:0;color:#fff;font:600 3.4cqw 'Fredoka';text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 2cqw;text-shadow:0 .4cqw 0 rgba(0,0,0,.5)}
 .gbtn{background:#fff;color:#3c4043;text-shadow:none;font-weight:600}
 .gdot{width:5cqw;height:5cqw;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);box-shadow:inset 0 0 0 1.3cqw #fff;flex:none}
 .choice{display:flex;flex-direction:column;gap:2.4cqw;align-items:center;background:#fff6e0;border-radius:4cqw;padding:3cqw}
@@ -125,7 +129,9 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
   <div style="flex:.6"></div>
   <button class="btn big" id="bPlay">Jugar · Día 1</button>
   <div class="row"><button class="btn t" id="bDays">Días</button><button class="btn y" id="bShop">Tienda</button><button class="btn w" id="bMute">Sonido: sí</button></div>
-  <div class="row" style="align-items:center"><button class="btn t" id="bCloud" style="font-size:3.6cqw;padding:2.2cqw 4cqw">Mi partida</button></div>
+  <button class="btn gbtn" id="bGoogleM"><span class="gdot"></span>Continuar con Google</button>
+  <button class="acctpill" id="bAcct" hidden><span class="av" id="mAv">A</span><span id="mAcct">Conectado</span></button>
+  <button class="lnk" id="bCloud">¿Sin cuenta de Google? Usa un código de partida</button>
   <span class="wallet"><i class="coin"></i><span id="mCoins">0</span></span>
   <span class="cloudst chip">Conectando…</span>
   <div style="flex:.3"></div>
@@ -713,7 +719,7 @@ $('#bMute').onclick=$('#bMute2').onclick=()=>{audio();D.muted=!D.muted;save();se
 $('#bResume').onclick=resume;
 /* ---- Cuenta de Google ---- */
 let sb=null,acctUser=null,acctPending=null;
-function acctUI(){const u=acctUser;$('#bGoogle').hidden=!!u;$('#bLogout').hidden=!u;
+function acctUI(){const u=acctUser;$('#bGoogle').hidden=!!u;$('#bLogout').hidden=!u;$('#bGoogleM').hidden=!!u;$('#bAcct').hidden=!u;$('#bCloud').hidden=!!u;if(u){const nm=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||'Google';$('#mAcct').textContent='Conectado como '+nm.split(' ')[0];$('#mAv').textContent=(nm[0]||'G').toUpperCase()}
  $('#aTxt').innerHTML=u?`<b>Cuenta vinculada</b><br>${String(u.email||'Google').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`:'<b>Vincula tu cuenta de Google</b> y recupera tu partida en cualquier dispositivo solo con iniciar sesión.';
  document.querySelectorAll('.cloudst').forEach(e=>{e.dataset.acct=u?'1':''})}
 async function linkAccount(user){acctUser=user;acctUI();
@@ -727,10 +733,11 @@ async function linkAccount(user){acctUser=user;acctUI();
   $('#aChoice').hidden=false;$('#cCode').textContent=D.code;$('#cloudM').hidden=false}catch(e){$('#aMsg').textContent='No se pudo vincular la cuenta. Inténtalo de nuevo.'}}
 $('#bUseAcct').onclick=()=>{if(!acctPending)return;applyRemote(acctPending.data,acctPending.code);acctPending=null;$('#aChoice').hidden=true;$('#cCode').textContent=D.code;$('#aMsg').textContent='Partida de tu cuenta cargada.';sfx('buy');menuScene()};
 $('#bUseDev').onclick=async()=>{if(!acctPending||!acctUser)return;const r=await sb.from('account_links').update({code:D.code}).eq('user_id',acctUser.id);if(r.error){$('#aMsg').textContent='No se pudo guardar. Inténtalo de nuevo.';return}acctPending=null;$('#aChoice').hidden=true;await cloudSave();$('#aMsg').textContent='Tu cuenta usa ahora la partida de este dispositivo.';sfx('buy')};
-$('#bGoogle').onclick=async()=>{audio();if(!sb){$('#aMsg').textContent='No se pudo cargar el inicio de sesión. Revisa tu conexión.';return}
+async function googleLogin(){audio();if(!sb){$('#aMsg').textContent='No se pudo cargar el inicio de sesión. Revisa tu conexión.';$('#cloudM').hidden=false;return}
  $('#aMsg').textContent='Abriendo Google…';save(true);await cloudSave();
  const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
- if(error)$('#aMsg').textContent=/not enabled|provider/i.test(error.message)?'El inicio de sesión con Google aún no está activado.':'No se pudo abrir Google. Inténtalo de nuevo.'};
+ if(error){$('#aMsg').textContent='No se pudo abrir Google. Inténtalo de nuevo.';$('#cloudM').hidden=false}}
+$('#bGoogle').onclick=googleLogin;$('#bGoogleM').onclick=googleLogin;$('#bAcct').onclick=()=>$('#bCloud').onclick();
 $('#bLogout').onclick=async()=>{if(sb)await sb.auth.signOut();acctUser=null;acctUI();$('#aMsg').textContent='Sesión cerrada. Tu progreso sigue guardado en este dispositivo y en tu cuenta.'};
 function initAuth(){if(!window.supabase||!window.supabase.createClient){acctUI();return}
  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
