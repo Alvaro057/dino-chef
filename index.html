@@ -166,7 +166,7 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
   <div style="flex:.6"></div>
   <button class="btn big" id="bPlay">Jugar · Día 1</button>
   <div class="row"><button class="btn t" id="bDays">Días</button><button class="btn y" id="bShop">Tienda</button><button class="btn" id="bMis">Misiones<span class="badge" id="misBadge" hidden>0</span></button></div>
-  <div class="row"><button class="btn t" id="bRank">Ranking</button><button class="btn w" id="bMute">Sonido: sí</button></div>
+  <div class="row"><button class="btn t" id="bRank">Ranking</button><button class="btn y" id="bAlbum">Álbum</button><button class="btn w" id="bMute">Sonido: sí</button></div>
   <button class="btn gbtn" id="bGoogleM"><span class="gdot"></span>Continuar con Google</button>
   <button class="acctpill" id="bAcct" hidden><span class="av" id="mAv">A</span><span id="mAcct">Conectado</span></button>
   <button class="btn y" id="bInstall" hidden style="font-size:3.8cqw;padding:2.4cqw 5cqw">Instalar la app</button>
@@ -226,6 +226,13 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT">
    <div class="sh-h"><h2 id="mT">Misiones</h2><button class="x" id="bCloseM" aria-label="Cerrar">×</button></div>
    <div class="cbody"><p class="note">Se renuevan cada día a medianoche.</p><div class="mlist" id="mList"></div></div>
+  </div>
+ </div>
+
+ <div class="modal" id="albM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alT">
+   <div class="sh-h"><h2 id="alT">Álbum de dinos</h2><button class="x" id="bCloseA" aria-label="Cerrar">×</button></div>
+   <div class="sh-b" id="alBody"></div>
   </div>
  </div>
 
@@ -494,7 +501,8 @@ function drawBin(b,i){const x=COLX[i],y=BIN_Y,s=1+b.bump*.14,locked=day<b.day&&s
  rr(x-36,y+44,72,22,11);fs('#fff',OUT,2.5);txt(b.n,x,y+55,13,OUT,{stroke:null});
  if(locked){rr(x-48,y-48,96,116,14);ctx.fillStyle='rgba(60,40,30,.55)';ctx.fill();lock(x,y-6);txt('Día '+b.day,x,y+26,14,'#fff',{lw:4})}
  ctx.restore()}
-function drawTray(tr,i){const x=trayX(i),y=TRAY_Y,P=PL(),s=1+tr.bump*.12,sh=tr.shake>0?Math.sin(tr.shake*60)*5*tr.shake*3:0;ctx.save();ctx.translate(x+sh,y);ctx.scale(s,s);
+function drawTray(tr,i){if(drag&&drag.moved&&drag.i===i){ctx.save();ctx.globalAlpha=.35;drawTrayBody(tr,i);ctx.restore();return}drawTrayBody(tr,i)}
+function drawTrayBody(tr,i){const x=trayX(i),y=TRAY_Y,P=PL(),s=1+tr.bump*.12,sh=tr.shake>0?Math.sin(tr.shake*60)*5*tr.shake*3:0;ctx.save();ctx.translate(x+sh,y);ctx.scale(s,s);
  if(tr.ready){glow(0,0,80,'120,255,160',.45+.2*Math.sin(T*8));ell(0,0,64,36);ctx.lineWidth=5;ctx.strokeStyle=`rgba(56,176,0,${.6+.4*Math.sin(T*8)})`;ctx.stroke()}
  ctx.fillStyle='rgba(0,0,0,.18)';ell(0,10,58,26);ctx.fill();ell(0,0,58,30);fs(lg(0,-30,0,30,P.c[0],P.c[1]));ell(0,-2,42,20);ctx.strokeStyle=P.rim;ctx.lineWidth=2.5;ctx.stroke();
  if(P.id==='oro'){ctx.fillStyle='rgba(255,255,255,.6)';ell(-30,-12,8,3,-.4);ctx.fill()}
@@ -509,7 +517,7 @@ function drawBubble(c){const n=c.order.length,w=n*44+20,h=60,cx=SLOTS[c.slot]+c.
  ctx.beginPath();ctx.roundRect(x,y,w,h,18);ctx.moveTo(cx-10,y+h);ctx.lineTo(cx,y+h+14);ctx.lineTo(cx+10,y+h);fs('#fff');ctx.fillStyle='#fff';ctx.fillRect(cx-8.5,y+h-3,17,5);
  c.order.forEach((k,i)=>drawItem(k,k==='meat'||k==='egg'?'cooked':'',x+32+i*44,y+25,.82));
  const f=Math.max(0,c.pat/c.patMax);rr(x+12,y+h-14,w-24,8,4);ctx.fillStyle='#ede3d3';ctx.fill();if(f>0){rr(x+12,y+h-14,(w-24)*f,8,4);ctx.fillStyle=`hsl(${f*120},85%,${f<.3?50:42}%)`;ctx.fill()}
- if(c.sp==='vip'){txt('VIP',x+w-10,y+4,13,'#ffd23f')}
+ if(c.sp==='vip'){txt('VIP',x+w-10,y+4,13,'#ffd23f')}if(c.rush){ctx.save();ctx.translate(x+6,y+2);ctx.rotate(-.15);ctx.beginPath();ctx.moveTo(4,-12);ctx.lineTo(-6,2);ctx.lineTo(0,2);ctx.lineTo(-4,14);ctx.lineTo(8,-2);ctx.lineTo(2,-2);ctx.closePath();fs('#ffd23f',OUT,2.5);ctx.restore();txt('x2',x+w-8,y+4,13,'#ff8c42')}
  ctx.restore()}
 
 /* ============ Lógica ============ */
@@ -524,13 +532,14 @@ function setupKitchen(){trays=Array.from({length:D.up.tray3?3:2},()=>({items:[],
  grills=[0,1,2].map(i=>({x:COLX[i],item:null,bump:0,locked:i===2&&!D.up.grill3,lockTxt:'Tienda'}));
  juicer={x:COLX[3],item:null,bump:0,locked:day<3}}
 function startDay(d){day=d;setupKitchen();custs=[];tweens=[];parts=[];texts=[];money=0;shownMoney=0;combo=0;bestCombo=0;served=0;lost=0;perfects=0;starsGot=0;starPop=[0,0,0];
- timeLeft=85;spawnT=1;warned=false;lastTick=99;state='play';showOv(null);audio();sfx('start');bigText('¡A COCINAR!','#ffd23f')}
-function spawnInterval(){return Math.max(2.6,6.4-day*.38)}
+ timeLeft=85;spawnT=1;rushHour=0;rushDone=day<2;rushAt=rnd(22,55);warned=false;lastTick=99;state='play';showOv(null);audio();sfx('start');bigText('¡A COCINAR!','#ffd23f')}
+let rushHour=0,rushDone=false,rushAt=0;
+function spawnInterval(){return Math.max(2.6,6.4-day*.38)*(rushHour>0?.45:1)}
 function spawnCust(slot){const av=Object.keys(SPECIES).filter(k=>SPECIES[k].day<=day&&!SPECIES[k].vip);let sp=pick(av);if(day>=8&&Math.random()<.07)sp='vip';
  const S=SPECIES[sp],U=unlockedItems();let size=1;const r=Math.random();if(day>=2&&r<.45)size=2;if(day>=4&&r<.16)size=3;if(S.big)size=Math.max(2,size);size=Math.min(size,U.length);
  const set=new Set();if(S.must&&U.includes(S.must))set.add(S.must);if(sp==='trici'&&Math.random()<.6)set.add('fern');while(set.size<size)set.add(pick(U));
  const order=ORDER.filter(k=>set.has(k));const pm=S.pat*(1+.12*D.up.decor)*Math.max(.72,1-day*.02);
- const from=slot===0?-1:slot===2?1:pick([-1,1]);custs.push({sp,slot,order,pat:pm,patMax:pm,state:'in',t:0,ox:from*300,from:from*300,hop:0,seed:seedN++*1.7,match:false});sfx('arrive')}
+ const from=slot===0?-1:slot===2?1:pick([-1,1]);const rush=day>=3&&sp!=='vip'&&Math.random()<.15,pf=rush?pm*.6:pm;custs.push({sp,slot,order,pat:pf,patMax:pf,rush,state:'in',t:0,ox:from*300,from:from*300,hop:0,seed:seedN++*1.7,match:false});sfx('arrive')}
 function routeTray(type){let best=-1,bp=-1;trays.forEach((tr,i)=>{const ty=tr.items.map(x=>x.type);if(ty.includes(type)||ty.length>=3)return;const ns=[...ty,type];
  const fit=custs.some(c=>c.state==='wait'&&ns.every(k=>c.order.includes(k)));const p=fit?10+ty.length:ty.length===0?5:0;if(p>bp){bp=p;best=i}});return best}
 function tween(fx,fy,tx,ty,draw,done,d=.28){tweens.push({fx,fy,tx,ty,draw,done,t:0,d})}
@@ -556,14 +565,14 @@ function tapJuicer(){const j=juicer;if(j.locked){j.bump=1;floatT('Llega el día 
  const ti=routeTray('juice');if(ti<0){floatT('¡Bandejas llenas!',j.x,A(ST_Y-80),'#ff8fa3',16);sfx('err');return}
  const ni={type:'juice',perfect:false,hide:true};trays[ti].items.push(ni);j.item=null;j.bump=1;sfx('pop');tween(j.x,A(ST_Y-52),trayX(ti),A(TRAY_Y-8),(x,y)=>drawItem('juice','',x,y,.95),()=>{ni.hide=false;trays[ti].bump=1;sfx('plop')})}
 const sameSet=(a,b)=>a.length===b.length&&a.every(k=>b.includes(k));
-function serveTray(i){const tr=trays[i];if(!tr.items.length||tr.items.some(x=>x.hide)){tr.bump=.5;return}
- const ty=tr.items.map(x=>x.type),cands=custs.filter(c=>c.state==='wait'&&sameSet(c.order,ty));
- if(!cands.length){tr.shake=.35;floatT('Nadie ha pedido esto',trayX(i),A(TRAY_Y-50),'#fff',15);sfx('err');buzz(40);return}
+function serveTray(i,target){const tr=trays[i];if(!tr.items.length||tr.items.some(x=>x.hide)){tr.bump=.5;return}
+ const ty=tr.items.map(x=>x.type),cands=custs.filter(c=>c.state==='wait'&&sameSet(c.order,ty)&&(!target||c===target));
+ if(!cands.length){tr.shake=.35;floatT(target?'Ese dino no ha pedido esto':'Nadie ha pedido esto',trayX(i),A(TRAY_Y-50),'#fff',15);sfx('err');buzz(40);return}
  const c=cands.sort((a,b)=>a.pat/a.patMax-b.pat/b.patMax)[0],items=tr.items.slice();tr.items=[];tr.bump=1;c.state='eating';c.t=0;sfx('whoosh');
  const P=PL();tween(trayX(i),A(TRAY_Y),SLOTS[c.slot],A(CY-40),(x,y,p)=>{ctx.save();ctx.translate(x,y);ctx.rotate(p*Math.PI*2*.25);ell(0,0,40,20);fs(P.c[0]);items.forEach((it,k)=>drawItem(it.type,it.type==='meat'||it.type==='egg'?'cooked':'',(k-(items.length-1)/2)*22,-6,.6));ctx.restore()},()=>happy(c,items),.42)}
 function happy(c,items){const S=SPECIES[c.sp];const base=items.reduce((s,it)=>s+ITEMS[it.type].price,0),pf=items.filter(x=>x.perfect).length;
  combo=T-lastServe<8?combo+1:1;lastServe=T;bestCombo=Math.max(bestCombo,combo);const cm=1+Math.min(1,(combo-1)*.15);
- mis('serve',1);if(c.sp==='rex'||c.sp==='vip')mis('rex',1);const earn=Math.round(base*S.tip*(1+.1*D.up.tips)*(.65+.6*c.pat/c.patMax)*cm+pf*4);money+=earn;served++;
+ mis('serve',1);if(c.sp==='rex'||c.sp==='vip')mis('rex',1);D.album=D.album||{};D.album[c.sp]=(D.album[c.sp]||0)+1;const earn=Math.round((c.rush?2:1)*base*S.tip*(1+.1*D.up.tips)*(.65+.6*c.pat/c.patMax)*cm+pf*4);money+=earn;served++;
  c.state='happy';c.t=0;const x=SLOTS[c.slot],y=A(CY-110);
  floatT('+'+earn,x,y-20,'#ffd23f',30,1);for(let k=0;k<Math.min(14,Math.ceil(earn/3));k++)parts.push({kind:'coin',x:x+rnd(-20,20),y:y+rnd(-10,10),vx:rnd(-120,120),vy:rnd(-220,-80),t:0,delay:.25+k*.04,L:1.4});
  for(let k=0;k<6;k++)parts.push({kind:'heart',x:x+rnd(-30,30),y:y+rnd(-10,20),vx:rnd(-20,20),vy:rnd(-70,-40),t:0,L:1.2,s:rnd(.6,1)});
@@ -575,6 +584,7 @@ function updateGame(dt){
  timeLeft-=dt;if(timeLeft<=10&&!warned){warned=true;bigText('¡ÚLTIMOS 10 SEGUNDOS!','#ff4d6d',225,A(250),1);sfx('warn')}
  if(timeLeft<=5&&Math.ceil(timeLeft)!==lastTick){lastTick=Math.ceil(timeLeft);sfx('tick')}
  if(timeLeft<=0){timeLeft=0;state='closing';closeT=0;bigText('¡CIERRE!','#ffd23f',225,A(250),1.4);sfx('bell');for(const c of custs)if(c.state==='wait'||c.state==='in'){c.state='out';c.t=0;c.dir=c.slot===0?-1:1}return}
+ if(!rushDone&&timeLeft<rushAt){rushDone=true;rushHour=14;bigText('¡HORA PUNTA!','#ff4d6d',225,A(250),1.4);sfx('warn');shake=.15;spawnT=Math.min(spawnT,.6)}if(rushHour>0)rushHour-=dt;
  spawnT-=dt;const free=[0,1,2].filter(s=>!custs.some(c=>c.slot===s));
  if(!custs.some(c=>c.state==='wait'||c.state==='in'))spawnT=Math.min(spawnT,1);
  if(spawnT<=0&&timeLeft>7){if(free.length){spawnCust(pick(free));spawnT=spawnInterval()*rnd(.75,1.25)}else spawnT=.4}
@@ -627,7 +637,7 @@ function drawHUD(){
  rr(328,10,112,42,21);fs('#fff',OUT,3.5);const mb=1+moneyBump*.25;ctx.save();ctx.translate(352,31);ctx.scale(mb,mb);drawCoin(0,0,12);ctx.restore();txt(String(Math.round(shownMoney)),428,31,20,OUT,{stroke:null,al:'right'});
  const th=thr(day),f=Math.min(1,shownMoney/th[2]);rr(70,64,318,18,9);fs('rgba(59,36,22,.45)',OUT,3);if(f>0){rr(72,66,Math.max(14,314*f),14,7);ctx.fillStyle=lg(72,0,386,0,'#38b000','#ffd23f');ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';rr(76,67,Math.max(8,306*f),4,2);ctx.fill()}
  for(let i=0;i<3;i++){const x=70+318*th[i]/th[2],on=starsGot>i,p=starPop[i],s=(i===2?15:12)*(1+p*.8);if(on&&p>0)glow(x,73,40,'255,215,60',p*.8);star(Math.min(x,388),73,s,on?lg(0,55,0,82,'#fff6c7','#ffd23f','#f4a300'):'#cbb89d',OUT,2.6)}
- if(combo>=2&&T-lastServe<8){const a=Math.min(1,(8-(T-lastServe))/1.5);ctx.globalAlpha=a;txt('COMBO x'+combo,384,100,15,'#ff8c42',{lw:4});ctx.globalAlpha=1}}
+ if(rushHour>0&&state==='play'){ctx.globalAlpha=.6+.4*Math.abs(Math.sin(T*5));txt('HORA PUNTA '+Math.ceil(rushHour)+'s',66,100,14,'#ff4d6d',{lw:4});ctx.globalAlpha=1}if(combo>=2&&T-lastServe<8){const a=Math.min(1,(8-(T-lastServe))/1.5);ctx.globalAlpha=a;txt('COMBO x'+combo,384,100,15,'#ff8c42',{lw:4});ctx.globalAlpha=1}}
 function hint(){if(day!==1||D.tut||state!=='play')return null;
  for(let i=0;i<trays.length;i++)if(trays[i].ready)return[trayX(i),TRAY_Y-10,'¡Toca la bandeja para servir!'];
  const g=grills.find(g=>g.item&&!g.item.hide&&stateOf(g.item)==='cooked');if(g)return[g.x,ST_Y-50,'¡Está lista! Tócala'];
@@ -649,6 +659,7 @@ function render(){
  drawKitchen(th);trays.forEach(drawTray);grills.forEach(drawGrill);if(juicer)drawJuicer(juicer);binsS.forEach(drawBin);
  ctx.restore();
  drawFx();
+ if(drag&&drag.moved&&trays[drag.i]){const P=PL(),its=trays[drag.i].items;ctx.save();ctx.translate(drag.x,drag.y-30);ctx.rotate(Math.sin(T*10)*.05);ctx.fillStyle='rgba(0,0,0,.2)';ell(0,14,50,20);ctx.fill();ell(0,0,54,28);fs(lg(0,-28,0,28,P.c[0],P.c[1]));its.forEach((it,k)=>drawItem(it.type,it.type==='meat'||it.type==='egg'?'cooked':'',(k-(its.length-1)/2)*24,-8,.8));ctx.restore();const y=drag.y-EX;if(y<CY+20){const c=custs.filter(c=>c.state==='wait').sort((a,b)=>Math.abs(SLOTS[a.slot]-drag.x)-Math.abs(SLOTS[b.slot]-drag.x))[0];if(c&&Math.abs(SLOTS[c.slot]-drag.x)<80){ctx.lineWidth=5;ctx.strokeStyle='rgba(56,176,0,.8)';ell(SLOTS[c.slot],A(CY-100),70,90);ctx.stroke()}}}
  const h=hint();if(h){if(h[0]!=null)drawHand(h[0],A(h[1]));const hy=h[0]!=null?A(h[1])-58:A(TRAY_Y+80);ctx.font='700 16px Fredoka';const w=ctx.measureText(h[2]).width+28,hx=clamp(h[0]??225,w/2+6,LW-w/2-6);rr(hx-w/2,hy-17,w,34,17);fs('#fff',OUT,3);txt(h[2],hx,hy,16,OUT,{stroke:null})}
  drawAwning();if(state==='play'||state==='closing'||state==='pause')drawHUD();
  if(state==='menu'||state==='intro'){ctx.save();ctx.translate(225,24);txt('DINO CHEF',0,0,22,'#fff',{ff:'Lilita One',font:'400',lw:7});ctx.restore()}}
@@ -762,10 +773,14 @@ function renderDays(){const n=Math.max(12,D.day+3);let h='';for(let d=1;d<=n;d++
 /* ============ Entrada ============ */
 function toLogical(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/SC-OX,(e.clientY-r.top)/SC]}
 const inR=(x,y,cx,cy,w,h)=>Math.abs(x-cx)<=w/2&&Math.abs(y-cy)<=h/2;
+let drag=null;
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,ly]=toLogical(e);drag.x=x;drag.y=ly;if(Math.hypot(x-drag.sx,ly-drag.sy)>14)drag.moved=true});
+function endDrag(e){if(!drag)return;const d=drag;drag=null;if(state!=='play')return;if(!d.moved)return serveTray(d.i);const y=d.y-EX;if(y<CY+20){const c=custs.filter(c=>c.state==='wait').sort((a,b)=>Math.abs(SLOTS[a.slot]-d.x)-Math.abs(SLOTS[b.slot]-d.x))[0];if(c&&Math.abs(SLOTS[c.slot]-d.x)<80)return serveTray(d.i,c)}trays[d.i].bump=.6;sfx('plop')}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',()=>{drag=null});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(state!=='play')return;const[x,ly]=toLogical(e);
  if(Math.hypot(x-34,ly-30)<30)return pause();const y=ly-EX;
  for(let i=0;i<trays.length;i++)if(trays[i].items.length&&Math.hypot(x-trayX(i)-52,y-TRAY_Y+28)<20){trays[i].items=[];trays[i].bump=1;sfx('trash');puff(trayX(i),A(TRAY_Y),'#ffffff',8);return}
- for(let i=0;i<trays.length;i++)if(inR(x,y,trayX(i),TRAY_Y,trays.length===3?140:170,84))return serveTray(i);
+ for(let i=0;i<trays.length;i++)if(inR(x,y,trayX(i),TRAY_Y,trays.length===3?140:170,84)){if(!trays[i].items.length||trays[i].items.some(q=>q.hide))return serveTray(i);drag={i,x,y:ly,sx:x,sy:ly,moved:false,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(er){}return}
  for(const g of grills)if(inR(x,y,g.x,ST_Y-6,104,118))return tapGrill(g);
  if(inR(x,y,juicer.x,ST_Y-6,104,118))return tapJuicer();
  for(let i=0;i<4;i++)if(inR(x,y,COLX[i],BIN_Y+8,104,124))return tapBin(i)});
@@ -802,6 +817,16 @@ function misBadge(){ensureMis();const n=D.mis.list.filter(m=>m.p>=m.n&&!m.claime
 function renderMis(){ensureMis();$('#mList').innerHTML=D.mis.list.map((m,i)=>{const done=m.p>=m.n;return`<div class="mi${done?' done':''}${m.claimed?' claimed':''}"><b>${MT[m.k][0].replace('{n}',m.n)}</b><span class="rw"><i class="coin"></i>${m.r}</span><div class="pb"><i style="width:${Math.round(100*m.p/m.n)}%"></i></div><small class="note">${m.p} / ${m.n}</small>${m.claimed?'<span class="note">Recogida</span>':done?`<button class="btn y" data-m="${i}">Recoger</button>`:'<span></span>'}</div>`}).join('')}
 $('#mList').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=D.mis.list[+b.dataset.m];if(!m||m.claimed||m.p<m.n)return;m.claimed=true;D.coins+=m.r;save();sfx('buy');buzz(20);renderMis();misBadge();refreshMenu()};
 $('#bMis').onclick=()=>{audio();renderMis();$('#misM').hidden=false;sfx('pop')};$('#bCloseM').onclick=()=>$('#misM').hidden=true;$('#misM').addEventListener('click',e=>{if(e.target.id==='misM')$('#misM').hidden=true});
+/* ---- Álbum ---- */
+const FACTS={trici:['Triceratops','Vivió en Norteamérica a finales del Cretácico, hace unos 68-66 millones de años. Su gorguera de hueso y sus tres cuernos le servían para defenderse y para lucirse.'],
+ rex:['Tyrannosaurus rex','Medía hasta unos 12 metros y tenía una de las mordidas más fuertes de cualquier animal terrestre conocido. Sus brazos eran cortos, con solo dos dedos.'],
+ bronti:['Saurópodo (como Brontosaurus)','Los saurópodos de cuello larguísimo vivieron sobre todo en el Jurásico. Eran herbívoros y algunos superaban los 20 metros de largo.'],
+ ptera:['Pterosaurio','¡No era un dinosaurio! Los pterosaurios eran reptiles voladores, primos de los dinosaurios. Sus alas eran una membrana de piel sujeta a un cuarto dedo muy largo.'],
+ raptor:['Velociraptor','Era del tamaño de un pavo grande y tenía plumas. Vivió en lo que hoy es Mongolia hace unos 75 millones de años: las películas lo hicieron mucho más grande.'],
+ vip:['Rex Dorado','Este no existió de verdad: es el cliente más exclusivo de tu restaurante. Si aparece, ¡sírvele rápido, paga el triple!']};
+function renderAlbum(){const al=D.album||{};$('#alBody').innerHTML=Object.keys(SPECIES).map(k=>{const n=al[k]||0,S=SPECIES[k],F=FACTS[k];return`<div class="it"><canvas width="300" height="200" data-sp="${k}" data-own="${n?1:0}"></canvas><h4>${n?S.n:'???'}</h4><span class="tag" style="font:600 3cqw Fredoka;color:#8a6a52">${n?F[0]:'Aparece desde el día '+S.day}</span><p>${n?F[1]:'Atiéndelo en tu restaurante para descubrir su ficha.'}</p><span class="note">Atendidos: ${n}</span></div>`}).join('');
+ document.querySelectorAll('#alBody canvas').forEach(c=>withCtx(c.getContext('2d'),()=>{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=lg(0,0,0,200,'#62d2f0','#d6f6ff');ctx.fillRect(0,0,300,200);ctx.save();ctx.translate(150,c.dataset.sp==='bronti'?235:c.dataset.sp==='ptera'?195:185);ctx.scale(1.25,1.25);drawDino(c.dataset.sp,c.dataset.own==='1'?'happy':'wait',T,1);ctx.restore();if(c.dataset.own!=='1'){ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(40,25,15,.92)';ctx.fillRect(0,0,300,200);ctx.globalCompositeOperation='source-over';txt('?',150,100,90,'#fff',{ff:'Lilita One',font:'400',lw:14})}}))}
+$('#bAlbum').onclick=()=>{audio();renderAlbum();$('#albM').hidden=false;sfx('pop')};$('#bCloseA').onclick=()=>$('#albM').hidden=true;$('#albM').addEventListener('click',e=>{if(e.target.id==='albM')$('#albM').hidden=true});
 /* ---- Ranking ---- */
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function playerName(){if(D.name)return D.name;const u=acctUser,nm=u&&u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name);return nm?nm.split(' ')[0]:'Chef '+(D.code||'').slice(-4)}
@@ -863,7 +888,7 @@ $('#bLoad').onclick=async()=>{const c=$('#cIn').value.trim().toUpperCase().repla
 $('#bYes').onclick=()=>{if(!pendingData)return;applyRemote(pendingData,pendingCode);pendingData=null;$('#cConfirm').hidden=true;$('#cCode').textContent=D.code;$('#cMsg').textContent='¡Partida cargada!';setCloud('ok');sfx('buy');menuScene()};
 $('#bNo').onclick=()=>{pendingData=null;$('#cConfirm').hidden=true;$('#cMsg').textContent=''};$('#bQuit').onclick=menuScene;
 $('#bNext').onclick=()=>intro(day+1);$('#bRetry').onclick=()=>intro(day);$('#bMenu').onclick=menuScene;
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.code!=='Escape')return;if(e.code==='Escape'||e.code==='KeyP'){if(!$('#fx').hidden)return closeFx();if(!$('#shop').hidden)return closeShop();if(!$('#daysM').hidden)return $('#daysM').hidden=true;if(!$('#cloudM').hidden)return $('#cloudM').hidden=true;for(const id of['misM','rankM','dailyM','iosM'])if(!$('#'+id).hidden)return $('#'+id).hidden=true;state==='play'?pause():resume()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.code!=='Escape')return;if(e.code==='Escape'||e.code==='KeyP'){if(!$('#fx').hidden)return closeFx();if(!$('#shop').hidden)return closeShop();if(!$('#daysM').hidden)return $('#daysM').hidden=true;if(!$('#cloudM').hidden)return $('#cloudM').hidden=true;for(const id of['misM','rankM','dailyM','iosM','albM'])if(!$('#'+id).hidden)return $('#'+id).hidden=true;state==='play'?pause():resume()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 function resize(){const fr=$('#frame'),iw=innerWidth,ih=innerHeight;let w,h;
