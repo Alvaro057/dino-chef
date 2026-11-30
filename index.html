@@ -135,6 +135,23 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
 .gbtn{background:#fff;color:#3c4043;text-shadow:none;font-weight:600}
 .gdot{width:5cqw;height:5cqw;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);box-shadow:inset 0 0 0 1.3cqw #fff;flex:none}
 .choice{display:flex;flex-direction:column;gap:2.4cqw;align-items:center;background:#fff6e0;border-radius:4cqw;padding:3cqw}
+.badge{display:inline-grid;place-items:center;min-width:5.6cqw;height:5.6cqw;padding:0 1.2cqw;border-radius:99px;background:#fff;color:var(--r);border:.5cqw solid var(--d);font:700 3.2cqw 'Fredoka';text-shadow:none;margin-left:1cqw;animation:wig 1s ease-in-out infinite}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw;width:100%}
+.dt{background:#fff;border:.6cqw solid var(--d);border-radius:3cqw;padding:2cqw 1cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;font:700 3.6cqw 'Fredoka'}
+.dt small{font:600 2.8cqw 'Fredoka';color:#8a6a52}
+.dt.got{background:#d8f3dc;opacity:.75}.dt.now{background:linear-gradient(#ffe16b,#ffb703);animation:pulse 1s ease-in-out infinite;box-shadow:0 0 0 1cqw rgba(255,183,3,.4)}
+.dt.big{grid-column:span 2}
+.mlist,.rlist{width:100%;display:flex;flex-direction:column;gap:3cqw}
+.mi{background:#fff;border:.7cqw solid var(--d);border-radius:4cqw;box-shadow:0 1cqw 0 var(--d);padding:3cqw;display:grid;grid-template-columns:1fr auto;gap:1.6cqw 3cqw;align-items:center;text-align:left}
+.mi b{font:700 4cqw 'Fredoka'}.mi .rw{display:inline-flex;align-items:center;gap:1cqw;font:700 3.8cqw 'Fredoka'}
+.mi .pb{grid-column:1/-1;height:3.4cqw;background:#ede3d3;border-radius:2cqw;overflow:hidden;border:.5cqw solid var(--d)}.mi .pb i{display:block;height:100%;background:linear-gradient(90deg,#38b000,#ffd23f)}
+.mi.done{background:#fff6d6}.mi.claimed{opacity:.55}
+.mi .btn{font-size:3.6cqw;padding:2cqw 3cqw;min-height:40px}
+.nrow{display:flex;gap:2cqw;width:100%}.nrow .cin{flex:1;text-transform:none}
+.rr{display:grid;grid-template-columns:10cqw 1fr auto;gap:2cqw;align-items:center;background:#fff;border:.6cqw solid var(--d);border-radius:3cqw;padding:2cqw 3cqw;font:600 4cqw 'Fredoka';text-align:left}
+.rr .p{font:9px 'Lilita One';font-size:5cqw;text-align:center}.rr.me{background:#d3f8f4;box-shadow:0 0 0 .8cqw var(--t)}
+.rr:nth-child(1) .p{color:#e09f00}.rr:nth-child(2) .p{color:#8d99ae}.rr:nth-child(3) .p{color:#b5651d}
+.rr .sc{display:inline-flex;align-items:center;gap:1cqw;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -148,7 +165,8 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
   <p class="tagl">Cocina para dinosaurios hambrientos</p>
   <div style="flex:.6"></div>
   <button class="btn big" id="bPlay">Jugar · Día 1</button>
-  <div class="row"><button class="btn t" id="bDays">Días</button><button class="btn y" id="bShop">Tienda</button><button class="btn w" id="bMute">Sonido: sí</button></div>
+  <div class="row"><button class="btn t" id="bDays">Días</button><button class="btn y" id="bShop">Tienda</button><button class="btn" id="bMis">Misiones<span class="badge" id="misBadge" hidden>0</span></button></div>
+  <div class="row"><button class="btn t" id="bRank">Ranking</button><button class="btn w" id="bMute">Sonido: sí</button></div>
   <button class="btn gbtn" id="bGoogleM"><span class="gdot"></span>Continuar con Google</button>
   <button class="acctpill" id="bAcct" hidden><span class="av" id="mAv">A</span><span id="mAcct">Conectado</span></button>
   <button class="btn y" id="bInstall" hidden style="font-size:3.8cqw;padding:2.4cqw 5cqw">Instalar la app</button>
@@ -197,6 +215,28 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT">
    <div class="sh-h"><h2 id="dT">Días</h2><button class="x" id="bCloseD" aria-label="Cerrar">×</button></div>
    <div class="sh-b days" id="dBody"></div>
+  </div>
+ </div>
+
+ <div class="ov shade" id="dailyM" hidden style="z-index:9">
+  <div class="card"><h2>¡RECOMPENSA DIARIA!</h2><p id="dTxt">Entra cada día para conseguir más. El séptimo día, cofre de plata gratis.</p><div class="dgrid" id="dGrid"></div><button class="btn big" id="bClaim">Recoger</button></div>
+ </div>
+
+ <div class="modal" id="misM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT">
+   <div class="sh-h"><h2 id="mT">Misiones</h2><button class="x" id="bCloseM" aria-label="Cerrar">×</button></div>
+   <div class="cbody"><p class="note">Se renuevan cada día a medianoche.</p><div class="mlist" id="mList"></div></div>
+  </div>
+ </div>
+
+ <div class="modal" id="rankM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rT">
+   <div class="sh-h"><h2 id="rT">Ranking</h2><button class="x" id="bCloseR" aria-label="Cerrar">×</button></div>
+   <div class="cbody">
+    <p class="note">Tu mejor día de la semana: las monedas que ganas en un solo día. Se reinicia cada lunes.</p>
+    <div class="nrow"><input id="rName" class="cin" maxlength="16" placeholder="Tu nombre de chef" aria-label="Tu nombre en el ranking" autocomplete="nickname"><button class="btn y" id="bName">Guardar</button></div>
+    <div class="rlist" id="rList"><p class="note">Cargando…</p></div>
+   </div>
   </div>
  </div>
 
@@ -299,7 +339,7 @@ const BINS=[{k:'meat',n:'Carne',day:1},{k:'fern',n:'Helecho',day:1},{k:'berry',n
 const NOVEL={1:['¡Abre tu cocina!','Mira el bocadillo de cada dino. Toca la carne para ponerla en la parrilla, recógela cuando brille y toca la bandeja para servir.'],2:['¡Llega Bronti!','Es muy paciente, pero pide platos más grandes.'],3:['¡Nuevo: zumo de bayas!','Toca las bayas, espera al exprimidor y recoge el vaso.'],4:['¡Llega Ptera!','Tiene prisa, pero deja buenas propinas.'],5:['¡Nuevo: huevo frito!','Se hace muy rápido en la parrilla… y también se quema rápido.'],6:['¡Cuidado con los Raptores!','Son muy impacientes, pero sus propinas son enormes.'],8:['¡Clientes VIP!','El Rex Dorado paga el triple. ¡No lo hagas esperar!']};
 
 const KEY='dino-chef-v1';
-const D={coins:0,day:1,stars:{},up:{fire:0,grill3:0,tray3:0,juicer:0,decor:0,tips:0},themes:['jungla'],plates:['piedra'],theme:'jungla',plate:'piedra',muted:false,tut:false,code:'',ts:0};
+const D={coins:0,day:1,stars:{},up:{fire:0,grill3:0,tray3:0,juicer:0,decor:0,tips:0},themes:['jungla'],plates:['piedra'],theme:'jungla',plate:'piedra',muted:false,tut:false,code:'',ts:0,daily:{last:'',streak:0},mis:{date:'',list:[]},name:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){Object.assign(D,s);D.up=Object.assign({fire:0,grill3:0,tray3:0,juicer:0,decor:0,tips:0},s.up||{})}}catch(e){}
 const SB_URL='https://svcwwtdosowdjwoqxmtq.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2Y3d3dGRvc293ZGp3b3F4bXRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjIyMzYsImV4cCI6MjExMTYzODIzNn0.wLFlEPgMkw4jSCwjmxayQ2ZijjgGee596qFLZSHQ1iM';
 const CODE_RE=/^DINO(-[A-Z2-9]{4}){4}$/;
@@ -509,7 +549,7 @@ function tapGrill(g){if(g.locked){g.bump=1;floatT('Cómprala en la tienda',g.x,A
  if(s==='burnt'){g.item=null;g.bump=1;sfx('trash');puff(g.x,A(ST_Y-44),'#555555',12);floatT('A la basura',g.x,A(ST_Y-80),'#ccc',15);return}
  const ti=routeTray(it.type);if(ti<0){floatT('¡Bandejas llenas!',g.x,A(ST_Y-80),'#ff8fa3',16);sfx('err');buzz(30);return}
  const per=it.t<ITEMS[it.type].cook*cookMul()+1.6*cookMul()+.4,ni={type:it.type,perfect:per,hide:true};trays[ti].items.push(ni);g.item=null;g.bump=1;
- if(per){perfects++;bigText('¡PERFECTO!','#ffd23f',g.x,A(ST_Y-90),.8);sparks(g.x,A(ST_Y-44),'255,215,60',16);sfx('perfect')}else sfx('pop');
+ if(per){perfects++;mis('perfect',1);bigText('¡PERFECTO!','#ffd23f',g.x,A(ST_Y-90),.8);sparks(g.x,A(ST_Y-44),'255,215,60',16);sfx('perfect')}else sfx('pop');
  tween(g.x,A(ST_Y-44),trayX(ti),A(TRAY_Y-8),(x,y)=>drawItem(it.type,'cooked',x,y,.95),()=>{ni.hide=false;trays[ti].bump=1;sfx('plop')})}
 function tapJuicer(){const j=juicer;if(j.locked){j.bump=1;floatT('Llega el día 3',j.x,A(ST_Y-70),'#fff',15);sfx('err');return}
  if(!j.item||j.item.hide){j.bump=.6;return}if(j.item.t<juiceT()){j.bump=.5;floatT('Exprimiendo…',j.x,A(ST_Y-80),'#fff',14);return}
@@ -523,12 +563,12 @@ function serveTray(i){const tr=trays[i];if(!tr.items.length||tr.items.some(x=>x.
  const P=PL();tween(trayX(i),A(TRAY_Y),SLOTS[c.slot],A(CY-40),(x,y,p)=>{ctx.save();ctx.translate(x,y);ctx.rotate(p*Math.PI*2*.25);ell(0,0,40,20);fs(P.c[0]);items.forEach((it,k)=>drawItem(it.type,it.type==='meat'||it.type==='egg'?'cooked':'',(k-(items.length-1)/2)*22,-6,.6));ctx.restore()},()=>happy(c,items),.42)}
 function happy(c,items){const S=SPECIES[c.sp];const base=items.reduce((s,it)=>s+ITEMS[it.type].price,0),pf=items.filter(x=>x.perfect).length;
  combo=T-lastServe<8?combo+1:1;lastServe=T;bestCombo=Math.max(bestCombo,combo);const cm=1+Math.min(1,(combo-1)*.15);
- const earn=Math.round(base*S.tip*(1+.1*D.up.tips)*(.65+.6*c.pat/c.patMax)*cm+pf*4);money+=earn;served++;
+ mis('serve',1);if(c.sp==='rex'||c.sp==='vip')mis('rex',1);const earn=Math.round(base*S.tip*(1+.1*D.up.tips)*(.65+.6*c.pat/c.patMax)*cm+pf*4);money+=earn;served++;
  c.state='happy';c.t=0;const x=SLOTS[c.slot],y=A(CY-110);
  floatT('+'+earn,x,y-20,'#ffd23f',30,1);for(let k=0;k<Math.min(14,Math.ceil(earn/3));k++)parts.push({kind:'coin',x:x+rnd(-20,20),y:y+rnd(-10,10),vx:rnd(-120,120),vy:rnd(-220,-80),t:0,delay:.25+k*.04,L:1.4});
  for(let k=0;k<6;k++)parts.push({kind:'heart',x:x+rnd(-30,30),y:y+rnd(-10,20),vx:rnd(-20,20),vy:rnd(-70,-40),t:0,L:1.2,s:rnd(.6,1)});
  sfx('serve');setTimeout(()=>sfx('chirp',S.pitch),120);buzz(15);
- if(combo>=2){bigText('COMBO x'+combo,combo>=5?'#ff4d6d':'#ff8c42',225,A(250),.9);sfx('combo',combo)}
+ mis('combo',combo,1);if(combo>=2){bigText('COMBO x'+combo,combo>=5?'#ff4d6d':'#ff8c42',225,A(250),.9);sfx('combo',combo)}
  const th=thr(day);while(starsGot<3&&money>=th[starsGot]){starPop[starsGot]=1;starsGot++;sfx('star',starsGot);sparks(hudStarX(starsGot-1),73,'255,215,60',20)}}
 function angry(c){c.state='angry';c.t=0;lost++;combo=0;shake=.25;sfx('growl');buzz(60);const x=SLOTS[c.slot];for(let k=0;k<8;k++)parts.push({kind:'smoke',x:x+rnd(-30,30),y:A(CY-150),vx:rnd(-30,30),vy:rnd(-80,-40),t:0,L:1,s:rnd(8,14),c:'#ffffff'});floatT('¡Grrr!',x,A(CY-170),'#ff4d6d',26,1)}
 function updateGame(dt){
@@ -655,7 +695,7 @@ function intro(d){audio();day=d;state='intro';setupKitchen();custs=[];const nv=N
  const th=thr(d),best=D.stars[d]||0;$('#iGoals').innerHTML=th.map((v,i)=>`<div class="goal"><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<=i?'':' off'}"></i>`).join('')}</span><span><i class="coin" style="font-size:.8em;vertical-align:-.15em"></i> ${v}</span></div>`).join('')+(best?`<div class="goal" style="background:#e6fff5"><span>Tu mejor</span><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<best?'':' off'}"></i>`).join('')}</span></div>`:'');
  showOv('intro');sfx('pop')}
 function results(){state='results';const th=thr(day),st=starsGot,prev=D.stars[day]||0,bonus=Math.max(0,st-prev)*20,total=money+bonus;
- D.coins+=total;if(st>prev)D.stars[day]=st;if(st>=1&&day>=D.day)D.day=day+1;if(day===1)D.tut=true;save();
+ D.coins+=total;mis('coins',money);mis('stars',st);if(!lost&&served>0)mis('nolost',1);submitScore(money);if(st>prev)D.stars[day]=st;if(st>=1&&day>=D.day)D.day=day+1;if(day===1)D.tut=true;save();
  $('#rTitle').textContent=st?`¡DÍA ${day} SUPERADO!`:'¡CASI!';$('#rTitle').className=st?'':'o';
  [1,2,3].forEach(i=>{const e=$('#s'+i);e.className='st'+(i===2?' mid':'');if(i<=st){void e.offsetWidth;e.classList.add('on');e.style.animationDelay=(.25+i*.35)+'s'}});
  $('#rServed').textContent=served+(lost?` / ${served+lost}`:'');$('#rCombo').textContent='x'+bestCombo;$('#rPerf').textContent=perfects;
@@ -696,7 +736,7 @@ function drawPreview(c2,k,id){withCtx(c2.getContext('2d'),()=>{const w=c2.width,
 function drawPreviews(){document.querySelectorAll('#shBody canvas').forEach(c=>drawPreview(c,c.dataset.k,c.dataset.id))}
 function openShop(){audio();if(state==='play')pause();$('#shop').hidden=false;renderShop();sfx('pop')}
 function closeShop(){$('#shop').hidden=true;refreshMenu()}
-function openChest(id){const c=CHESTS.find(x=>x.id===id);if(D.coins<c.p)return;D.coins-=c.p;audio();
+function openChest(id,free){const c=CHESTS.find(x=>x.id===id);if(!free){if(D.coins<c.p)return;D.coins-=c.p}audio();
  let roll=Math.random()*100,r=0;for(let i=0;i<4;i++){if(roll<c.odds[i]){r=i;break}roll-=c.odds[i]}
  const pool=[...THEMES.filter(t=>t.r===r&&t.id!=='jungla').map(o=>({o,k:'th'})),...PLATES.filter(t=>t.r===r&&t.id!=='piedra').map(o=>({o,k:'pl'}))],w=pick(pool),list=w.k==='th'?D.themes:D.plates,dup=list.includes(w.o.id),refund=dup?Math.floor(c.p*.4):0;
  if(dup)D.coins+=refund;else list.push(w.o.id);save();fx={c,w,dup,refund,t:0,fl:0};fxParts=[];$('#fxInfo').innerHTML='';$('#fxBtns').hidden=true;$('#fx').hidden=false;sfx('rumble');renderShop()}
@@ -742,6 +782,39 @@ $('#shBody').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return
 $('#fxOk').onclick=closeFx;$('#fxEq').onclick=()=>{if(fx.w.k==='th')D.theme=fx.w.o.id;else D.plate=fx.w.o.id;save();closeFx()};
 $('#bMute').onclick=$('#bMute2').onclick=()=>{audio();D.muted=!D.muted;save();setMute()};
 $('#bResume').onclick=resume;
+/* ---- Recompensa diaria ---- */
+const today=()=>new Date().toLocaleDateString('sv'),dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const DR=[30,40,50,70,90,120,'chest'];
+function checkDaily(){if(!D.daily)D.daily={last:'',streak:0};const t=today();if(D.daily.last===t||!$('#shop').hidden)return;
+ const next=D.daily.last&&dayDiff(D.daily.last,t)===1?(D.daily.streak%7)+1:1;
+ $('#dGrid').innerHTML=DR.map((r,i)=>`<div class="dt${i+1<next?' got':''}${i+1===next?' now':''}${i===6?' big':''}"><small>Día ${i+1}</small>${r==='chest'?'Cofre de plata':`<span><i class="coin" style="font-size:.9em;vertical-align:-.15em"></i> ${r}</span>`}</div>`).join('');
+ $('#dTxt').textContent=next>1?`¡Llevas ${next} días seguidos! Vuelve mañana para seguir la racha.`:'Entra cada día para conseguir más. El séptimo día, cofre de plata gratis.';
+ $('#bClaim').onclick=()=>{const r=DR[next-1];D.daily={last:t,streak:next};$('#dailyM').hidden=true;
+  if(r==='chest'){save();$('#shop').hidden=false;tab='chest';renderShop();openChest('plata',true)}else{D.coins+=r;save();refreshMenu();sfx('win');for(let k=0;k<20;k++)parts.push({kind:'coin',x:225+rnd(-60,60),y:A(400),vx:rnd(-160,160),vy:rnd(-300,-120),t:0,delay:.3+k*.03,L:1.4})}};
+ $('#dailyM').hidden=false;sfx('star',1)}
+/* ---- Misiones ---- */
+const MT={serve:['Sirve {n} platos',[15,25,40],[40,60,90]],perfect:['Saca {n} platos perfectos',[5,10,15],[50,70,100]],combo:['Consigue un combo x{n}',[4,6,8],[50,80,120]],coins:['Gana {n} monedas sirviendo',[150,300,500],[40,70,110]],stars:['Consigue {n} estrellas',[3,6,9],[50,80,120]],rex:['Atiende a {n} Rex',[5,10,15],[40,60,90]],nolost:['Termina un día sin que se vaya ningún dino',[1,1,1],[60,80,100]]};
+function ensureMis(){const t=today();if(D.mis&&D.mis.date===t&&D.mis.list.length)return;let sd=[...t].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;const rr2=()=>(sd=(sd*1103515245+12345)>>>0)/4294967296;
+ const keys=Object.keys(MT),pickd=[];while(pickd.length<3){const k=keys[Math.floor(rr2()*keys.length)];if(!pickd.includes(k))pickd.push(k)}const tier=D.day<4?0:D.day<9?1:2;
+ D.mis={date:t,list:pickd.map(k=>({k,n:MT[k][1][tier],r:MT[k][2][tier],p:0,claimed:false}))};save(true)}
+function mis(k,v,isMax){ensureMis();for(const m of D.mis.list)if(m.k===k&&m.p<m.n){const before=m.p;m.p=Math.min(m.n,isMax?Math.max(m.p,v):m.p+v);if(before<m.n&&m.p>=m.n&&state==='play'){floatT('¡Misión completada!',225,A(200),'#2ec4b6',22,1);sfx('combo',6)}}misBadge()}
+function misBadge(){ensureMis();const n=D.mis.list.filter(m=>m.p>=m.n&&!m.claimed).length;$('#misBadge').hidden=!n;$('#misBadge').textContent=n}
+function renderMis(){ensureMis();$('#mList').innerHTML=D.mis.list.map((m,i)=>{const done=m.p>=m.n;return`<div class="mi${done?' done':''}${m.claimed?' claimed':''}"><b>${MT[m.k][0].replace('{n}',m.n)}</b><span class="rw"><i class="coin"></i>${m.r}</span><div class="pb"><i style="width:${Math.round(100*m.p/m.n)}%"></i></div><small class="note">${m.p} / ${m.n}</small>${m.claimed?'<span class="note">Recogida</span>':done?`<button class="btn y" data-m="${i}">Recoger</button>`:'<span></span>'}</div>`}).join('')}
+$('#mList').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=D.mis.list[+b.dataset.m];if(!m||m.claimed||m.p<m.n)return;m.claimed=true;D.coins+=m.r;save();sfx('buy');buzz(20);renderMis();misBadge();refreshMenu()};
+$('#bMis').onclick=()=>{audio();renderMis();$('#misM').hidden=false;sfx('pop')};$('#bCloseM').onclick=()=>$('#misM').hidden=true;$('#misM').addEventListener('click',e=>{if(e.target.id==='misM')$('#misM').hidden=true});
+/* ---- Ranking ---- */
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function playerName(){if(D.name)return D.name;const u=acctUser,nm=u&&u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name);return nm?nm.split(' ')[0]:'Chef '+(D.code||'').slice(-4)}
+function submitScore(sc){if(!D.code||!(sc>0))return;rpc('submit_score',{p_code:D.code,p_name:playerName(),p_score:Math.min(5000,Math.round(sc))}).catch(()=>{})}
+async function renderRank(){$('#rName').value=D.name||playerName();$('#rList').innerHTML='<p class="note">Cargando…</p>';
+ try{const r=await rpc('get_leaderboard',{p_code:D.code||null});const me=r.me;
+  if(!r.top.length){$('#rList').innerHTML='<p class="note">Aún no hay nadie esta semana. ¡Juega un día y sé el primero!</p>';return}
+  let h=r.top.map(x=>`<div class="rr${me&&me.pos===x.pos&&me.score===x.score?' me':''}"><span class="p">${x.pos}</span><span>${esc(x.name)}</span><span class="sc"><i class="coin"></i>${x.score}</span></div>`).join('');
+  if(me&&me.pos>20)h+=`<div class="rr me"><span class="p">${me.pos}</span><span>${esc(playerName())} (tú)</span><span class="sc"><i class="coin"></i>${me.score}</span></div>`;
+  if(!me)h+='<p class="note">Juega un día esta semana para aparecer en el ranking.</p>';
+  $('#rList').innerHTML=h+`<p class="note">${r.players} ${r.players===1?'chef':'chefs'} esta semana</p>`}catch(e){$('#rList').innerHTML='<p class="note">No se pudo cargar el ranking. Revisa tu conexión.</p>'}}
+$('#bRank').onclick=()=>{audio();$('#rankM').hidden=false;renderRank();sfx('pop')};$('#bCloseR').onclick=()=>$('#rankM').hidden=true;$('#rankM').addEventListener('click',e=>{if(e.target.id==='rankM')$('#rankM').hidden=true});
+$('#bName').onclick=async()=>{const v=$('#rName').value.trim().slice(0,16);if(v.length<2)return;D.name=v;save();const r=await rpc('get_leaderboard',{p_code:D.code}).catch(()=>null);if(r&&r.me)await rpc('submit_score',{p_code:D.code,p_name:v,p_score:r.me.score}).catch(()=>{});sfx('buy');renderRank()};
 /* ---- App instalable ---- */
 let installEvt=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -790,7 +863,7 @@ $('#bLoad').onclick=async()=>{const c=$('#cIn').value.trim().toUpperCase().repla
 $('#bYes').onclick=()=>{if(!pendingData)return;applyRemote(pendingData,pendingCode);pendingData=null;$('#cConfirm').hidden=true;$('#cCode').textContent=D.code;$('#cMsg').textContent='¡Partida cargada!';setCloud('ok');sfx('buy');menuScene()};
 $('#bNo').onclick=()=>{pendingData=null;$('#cConfirm').hidden=true;$('#cMsg').textContent=''};$('#bQuit').onclick=menuScene;
 $('#bNext').onclick=()=>intro(day+1);$('#bRetry').onclick=()=>intro(day);$('#bMenu').onclick=menuScene;
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.code!=='Escape')return;if(e.code==='Escape'||e.code==='KeyP'){if(!$('#fx').hidden)return closeFx();if(!$('#shop').hidden)return closeShop();if(!$('#daysM').hidden)return $('#daysM').hidden=true;if(!$('#cloudM').hidden)return $('#cloudM').hidden=true;state==='play'?pause():resume()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.code!=='Escape')return;if(e.code==='Escape'||e.code==='KeyP'){if(!$('#fx').hidden)return closeFx();if(!$('#shop').hidden)return closeShop();if(!$('#daysM').hidden)return $('#daysM').hidden=true;if(!$('#cloudM').hidden)return $('#cloudM').hidden=true;for(const id of['misM','rankM','dailyM','iosM'])if(!$('#'+id).hidden)return $('#'+id).hidden=true;state==='play'?pause():resume()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 function resize(){const fr=$('#frame'),iw=innerWidth,ih=innerHeight;let w,h;
@@ -798,7 +871,7 @@ function resize(){const fr=$('#frame'),iw=innerWidth,ih=innerHeight;let w,h;
  fr.style.width=w+'px';fr.style.height=h+'px';DPR=Math.min(2.5,devicePixelRatio||1);cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);
  SC=w/LW;OX=0;if(h/SC<800){SC=h/800;OX=(w/SC-LW)/2}LH=Math.min(1000,h/SC);EX=Math.max(0,LH-800)*.5}
 addEventListener('resize',resize);resize();
-menuScene();cloudInit().finally(()=>{if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth)});
+menuScene();cloudInit().finally(()=>{ensureMis();misBadge();setTimeout(checkDaily,700);if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth)});
 if(document.fonts)document.fonts.ready.then(()=>{});
 let last=performance.now();
 function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;T+=dt;
