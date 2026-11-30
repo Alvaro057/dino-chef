@@ -3,8 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#1b4332">
+<meta name="theme-color" content="#ff4d6d">
 <title>Dino Chef</title>
+<meta name="description" content="Cocina para dinosaurios hambrientos: sirve rápido, consigue las tres estrellas y desbloquea tu restaurante prehistórico. Gratis en el móvil y el ordenador.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dino Chef">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dino Chef: cocina para dinosaurios">
+<meta property="og:description" content="Sirve a los dinos antes de que se enfaden, consigue las tres estrellas y abre cofres. ¡Juega gratis!">
+<meta property="og:url" content="https://alvaro057.github.io/dino-chef/">
+<meta property="og:image" content="https://alvaro057.github.io/dino-chef/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dino Chef: cocina para dinosaurios">
+<meta name="twitter:description" content="Sirve a los dinos antes de que se enfaden, consigue las tres estrellas y abre cofres. ¡Juega gratis!">
+<meta name="twitter:image" content="https://alvaro057.github.io/dino-chef/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
@@ -131,6 +151,7 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
   <div class="row"><button class="btn t" id="bDays">Días</button><button class="btn y" id="bShop">Tienda</button><button class="btn w" id="bMute">Sonido: sí</button></div>
   <button class="btn gbtn" id="bGoogleM"><span class="gdot"></span>Continuar con Google</button>
   <button class="acctpill" id="bAcct" hidden><span class="av" id="mAv">A</span><span id="mAcct">Conectado</span></button>
+  <button class="btn y" id="bInstall" hidden style="font-size:3.8cqw;padding:2.4cqw 5cqw">Instalar la app</button>
   <button class="lnk" id="bCloud">¿Sin cuenta de Google? Usa un código de partida</button>
   <span class="wallet"><i class="coin"></i><span id="mCoins">0</span></span>
   <span class="cloudst chip">Conectando…</span>
@@ -177,6 +198,10 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
    <div class="sh-h"><h2 id="dT">Días</h2><button class="x" id="bCloseD" aria-label="Cerrar">×</button></div>
    <div class="sh-b days" id="dBody"></div>
   </div>
+ </div>
+
+ <div class="ov shade" id="iosM" hidden style="z-index:9">
+  <div class="card"><h2 class="o">Instálala</h2><p>En el iPhone o iPad, pulsa el botón <b>Compartir</b> de Safari (el cuadrado con la flecha hacia arriba) y después <b>«Añadir a pantalla de inicio»</b>.</p><p>Tendrás Dino Chef con su icono, a pantalla completa.</p><button class="btn" id="bIosOk">Entendido</button></div>
  </div>
 
  <div class="modal" id="cloudM" hidden>
@@ -717,6 +742,16 @@ $('#shBody').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return
 $('#fxOk').onclick=closeFx;$('#fxEq').onclick=()=>{if(fx.w.k==='th')D.theme=fx.w.o.id;else D.plate=fx.w.o.id;save();closeFx()};
 $('#bMute').onclick=$('#bMute2').onclick=()=>{audio();D.muted=!D.muted;save();setMute()};
 $('#bResume').onclick=resume;
+/* ---- App instalable ---- */
+let installEvt=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installUI(){$('#bInstall').hidden=standalone||!(installEvt||isIOS)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;installUI()});
+addEventListener('appinstalled',()=>{installEvt=null;$('#bInstall').hidden=true});
+$('#bInstall').onclick=async()=>{audio();if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')$('#bInstall').hidden=true;installEvt=null;installUI()}else if(isIOS)$('#iosM').hidden=false};
+$('#bIosOk').onclick=()=>$('#iosM').hidden=true;
+installUI();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---- Cuenta de Google ---- */
 let sb=null,acctUser=null,acctPending=null;
 function acctUI(){const u=acctUser;$('#bGoogle').hidden=!!u;$('#bLogout').hidden=!u;$('#bGoogleM').hidden=!!u;$('#bAcct').hidden=!u;$('#bCloud').hidden=!!u;if(u){const nm=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||'Google';$('#mAcct').textContent='Conectado como '+nm.split(' ')[0];$('#mAv').textContent=(nm[0]||'G').toUpperCase()}
