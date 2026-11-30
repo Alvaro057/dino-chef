@@ -117,6 +117,7 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
 .zpath svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .zpath polyline{fill:none;stroke:#fff4e0;stroke-width:9;stroke-dasharray:4 14;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.95}
 .zpath .dy{position:relative;width:17cqw;justify-self:center;align-self:center}
+.dy.boss{background:linear-gradient(#ff8fa3,#ff4d6d);color:#fff;-webkit-text-stroke:.3cqw var(--d);width:19cqw!important}.dy.boss::before{content:'JEFE';position:absolute;top:-3.4cqw;left:50%;transform:translateX(-50%);font:700 2.8cqw 'Fredoka';-webkit-text-stroke:0;color:#fff;background:var(--d);border-radius:99px;padding:.4cqw 2cqw}.dy.boss.lock{background:linear-gradient(#e8c4c4,#c9a2a2)}
 .zlock{filter:grayscale(.75) brightness(.85)}
 .zl{display:flex;align-items:center;gap:2cqw;font:700 4cqw 'Fredoka';color:#fff;text-shadow:0 .5cqw 0 var(--d)}
 .zlk{width:6cqw;height:5cqw;background:#ffd23f;border:.6cqw solid var(--d);border-radius:1.4cqw;position:relative;margin-top:2cqw}.zlk::before{content:'';position:absolute;left:.6cqw;right:.6cqw;top:-3.4cqw;height:3.6cqw;border:.8cqw solid var(--d);border-bottom:0;border-radius:3cqw 3cqw 0 0}
@@ -368,13 +369,17 @@ const SPECIES={
  rex:{n:'Rex',c:'#ff7b7b',c2:'#d64545',belly:'#ffdcb0',pat:15,tip:1.45,day:1,must:'meat',pitch:260},
  bronti:{n:'Bronti',c:'#a99bff',c2:'#6f5fd6',belly:'#e8e1ff',pat:30,tip:1.2,day:2,big:1,pitch:200},
  ptera:{n:'Ptera',c:'#ffb057',c2:'#e8590c',belly:'#ffe8cc',pat:16,tip:1.3,day:4,pitch:760},
- raptor:{n:'Raptor',c:'#3dd6c8',c2:'#168a80',belly:'#d3f8f4',pat:12,tip:1.6,day:6,pitch:640},
+ raptor:{n:'Raptor',c:'#3dd6c8',c2:'#168a80',belly:'#d3f8f4',pat:12,tip:1.6,day:7,pitch:640},
  estus:{n:'Estus',c:'#5b9bf0',c2:'#2552a3',belly:'#c4e2ff',pat:26,tip:2,day:1,rare:1,must:'fern',pitch:440},
+ bossJ:{n:'Rex Gigante',c:'#ff8a5b',c2:'#c0392b',belly:'#ffe0b2',pat:20,tip:1.5,day:999,boss:1,pitch:120},
+ bossV:{n:'Rex de Lava',c:'#ff5722',c2:'#5a1a12',belly:'#ffb347',pat:20,tip:1.5,day:999,boss:1,lava:1,pitch:100},
+ bossG:{n:'Rex de Hielo',c:'#bde0fe',c2:'#4a7fb5',belly:'#f0f8ff',pat:20,tip:1.5,day:999,boss:1,ice:1,pitch:150},
+ bossT:{n:'Rey Dorado',c:'#ffe066',c2:'#c98a00',belly:'#fff6c7',pat:20,tip:1.5,day:999,boss:1,crown:1,pitch:110},
  vip:{n:'Rex Dorado',c:'#ffe066',c2:'#e09f00',belly:'#fff6c7',pat:16,tip:3,day:8,vip:1,pitch:330}};
-const ITEMS={meat:{n:'Chuleta',price:12,day:1,cook:3,burn:7.5},fern:{n:'Helecho',price:6,day:1},juice:{n:'Zumo de bayas',price:9,day:3,cook:2.6},egg:{n:'Huevo frito',price:8,day:5,cook:2,burn:5.2}};
+const ITEMS={meat:{n:'Chuleta',price:12,day:1,cook:3,burn:7.5},fern:{n:'Helecho',price:6,day:1},juice:{n:'Zumo de bayas',price:9,day:3,cook:2.6},egg:{n:'Huevo frito',price:8,day:6,cook:2,burn:5.2}};
 const ORDER=['meat','egg','fern','juice'];
-const BINS=[{k:'meat',n:'Carne',day:1},{k:'fern',n:'Helecho',day:1},{k:'berry',n:'Bayas',day:3},{k:'egg',n:'Huevos',day:5}];
-const NOVEL={1:['¡Abre tu cocina!','Mira el bocadillo de cada dino. Toca la carne para ponerla en la parrilla, recógela cuando brille y toca la bandeja para servir.'],2:['¡Llega Bronti!','Es muy paciente, pero pide platos más grandes.'],3:['¡Nuevo: zumo de bayas!','Toca las bayas, espera al exprimidor y recoge el vaso.'],4:['¡Llega Ptera!','Tiene prisa, pero deja buenas propinas.'],5:['¡Nuevo: huevo frito!','Se hace muy rápido en la parrilla… y también se quema rápido.'],6:['¡Cuidado con los Raptores!','Son muy impacientes, pero sus propinas son enormes.'],8:['¡Clientes VIP!','El Rex Dorado paga el triple. ¡No lo hagas esperar!']};
+const BINS=[{k:'meat',n:'Carne',day:1},{k:'fern',n:'Helecho',day:1},{k:'berry',n:'Bayas',day:3},{k:'egg',n:'Huevos',day:6}];
+const NOVEL={1:['¡Abre tu cocina!','Mira el bocadillo de cada dino. Toca la carne para ponerla en la parrilla, recógela cuando brille y toca la bandeja para servir.'],2:['¡Llega Bronti!','Es muy paciente, pero pide platos más grandes.'],3:['¡Nuevo: zumo de bayas!','Toca las bayas, espera al exprimidor y recoge el vaso.'],4:['¡Llega Ptera!','Tiene prisa, pero deja buenas propinas.'],6:['¡Nuevo: huevo frito!','Se hace muy rápido en la parrilla… y también se quema rápido.'],7:['¡Cuidado con los Raptores!','Son muy impacientes, pero sus propinas son enormes.'],8:['¡Clientes VIP!','El Rex Dorado paga el triple. ¡No lo hagas esperar!']};
 
 const KEY='dino-chef-v1';
 const D={coins:0,day:1,stars:{},up:{fire:0,grill3:0,tray3:0,juicer:0,decor:0,tips:0},themes:['jungla'],plates:['piedra'],theme:'jungla',plate:'piedra',muted:false,tut:false,code:'',ts:0,daily:{last:'',streak:0},mis:{date:'',list:[]},name:''};
@@ -461,10 +466,12 @@ function drawDino(sp,mood,t,seed){
   face(0,-78,mood,blink,t,{sep:16,er:10.5,my:22,mw:12});return}
  if(sp==='trici'){ell(0,-88,66,52);fs(lg(0,-140,0,-40,S.c2,'#3f6d0e'));ctx.fillStyle='rgba(255,255,255,.28)';for(let i=0;i<7;i++){const a=Math.PI*(1.05+i*.15);ell(Math.cos(a)*54,-88+Math.sin(a)*42,6,6);ctx.fill()}}
  ell(0,15,sp==='rex'||sp==='vip'?58:52,50);fs(body);ell(0,26,34,32);ctx.fillStyle=S.belly;ctx.fill();
- if(sp==='rex'||sp==='vip'){ell(-36,-8,10,6,.7);fs(body);ell(36,-8,10,6,-.7);fs(body);ell(0,-70,52,42);fs(body);ell(0,-50,38,19);ctx.fillStyle='rgba(255,255,255,.22)';ctx.fill();
+ if(sp==='rex'||sp==='vip'||S.boss){ell(-36,-8,10,6,.7);fs(body);ell(36,-8,10,6,-.7);fs(body);ell(0,-70,52,42);fs(body);ell(0,-50,38,19);ctx.fillStyle='rgba(255,255,255,.22)';ctx.fill();
   ctx.fillStyle=OUT;ell(-9,-60,2.4,2);ctx.fill();ell(9,-60,2.4,2);ctx.fill();face(0,-80,mood,blink,t,{sep:21,er:11.5,my:30,mw:24,teeth:1});
   ctx.fillStyle='rgba(255,255,255,.2)';ell(-20,-100,12,6,-.4);ctx.fill();
-  if(sp==='vip'){ctx.beginPath();const cy=-106;ctx.moveTo(-26,cy);ctx.lineTo(-30,cy-26);ctx.lineTo(-14,cy-12);ctx.lineTo(0,cy-32);ctx.lineTo(14,cy-12);ctx.lineTo(30,cy-26);ctx.lineTo(26,cy);ctx.closePath();fs(lg(0,cy-32,0,cy,'#fff6c7','#ffc300','#e09f00'));for(const[a,b,c]of[[0,cy-8,'#ff4d6d'],[-17,cy-6,'#3a86ff'],[17,cy-6,'#38b000']]){ell(a,b,3.6,3.6);fs(c,OUT,1.6)}}
+  if(S.lava){ctx.strokeStyle='#ffb347';ctx.lineWidth=2.5;ctx.lineCap='round';for(const[a,b,c2,d2]of[[-30,-90,-18,-78],[22,-96,32,-82],[-40,10,-28,24],[30,0,40,16]]){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo((a+c2)/2+4,(b+d2)/2);ctx.lineTo(c2,d2);ctx.stroke()}}
+  if(S.ice){ctx.fillStyle='rgba(255,255,255,.7)';for(const[a,b]of[[-34,-96],[30,-100],[-44,6],[40,0]]){ctx.beginPath();ctx.moveTo(a,b-8);ctx.lineTo(a+5,b);ctx.lineTo(a,b+8);ctx.lineTo(a-5,b);ctx.closePath();ctx.fill()}}
+  if(sp==='vip'||S.crown){ctx.beginPath();const cy=-106;ctx.moveTo(-26,cy);ctx.lineTo(-30,cy-26);ctx.lineTo(-14,cy-12);ctx.lineTo(0,cy-32);ctx.lineTo(14,cy-12);ctx.lineTo(30,cy-26);ctx.lineTo(26,cy);ctx.closePath();fs(lg(0,cy-32,0,cy,'#fff6c7','#ffc300','#e09f00'));for(const[a,b,c]of[[0,cy-8,'#ff4d6d'],[-17,cy-6,'#3a86ff'],[17,cy-6,'#38b000']]){ell(a,b,3.6,3.6);fs(c,OUT,1.6)}}
   return}
  if(sp==='trici'){ell(0,-70,42,38);fs(body);
   for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*14,-96);ctx.quadraticCurveTo(s*22,-122,s*30,-140);ctx.quadraticCurveTo(s*30,-116,s*28,-94);ctx.closePath();fs(lg(0,-140,0,-94,'#fffdf2','#f1dcae'))}
@@ -553,7 +560,7 @@ function drawTrayBody(tr,i){const x=trayX(i),y=TRAY_Y,P=PL(),s=1+tr.bump*.12,sh=
  ctx.restore();
  if(tr.items.length){ell(x+52,y-28,13,13);fs('#ff4d6d',OUT,2.6);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+47,y-33);ctx.lineTo(x+57,y-23);ctx.moveTo(x+57,y-33);ctx.lineTo(x+47,y-23);ctx.stroke()}
  if(tr.ready)txt('¡SIRVE!',x,y+48,14,'#38b000',{stroke:'#fff',lw:5})}
-function drawBubble(c){const n=c.order.length,w=n*44+20,h=60,cx=SLOTS[c.slot]+c.ox,x=cx-w/2,y=98,pop=c.state==='wait'?easeB(Math.min(1,c.t/.3)):1;
+function drawBubble(c){const n=c.order.length,w=n*44+20,h=60,cx=c.bx!=null?c.bx:SLOTS[c.slot]+c.ox,x=cx-w/2,y=98,pop=c.state==='wait'?easeB(Math.min(1,c.t/.3)):1;
  ctx.save();ctx.translate(cx,y+h);ctx.scale(pop,pop);ctx.translate(-cx,-(y+h));
  if(c.match){glow(cx,y+h/2,70,'120,255,160',.5)}
  ctx.beginPath();ctx.roundRect(x,y,w,h,18);ctx.moveTo(cx-10,y+h);ctx.lineTo(cx,y+h+14);ctx.lineTo(cx+10,y+h);fs('#fff');ctx.fillStyle='#fff';ctx.fillRect(cx-8.5,y+h-3,17,5);
@@ -573,8 +580,44 @@ const A=y=>y+EX;
 function setupKitchen(){trays=Array.from({length:D.up.tray3?3:2},()=>({items:[],bump:0,shake:0,ready:false}));
  grills=[0,1,2].map(i=>({x:COLX[i],item:null,bump:0,locked:i===2&&!D.up.grill3,lockTxt:'Tienda'}));
  juicer={x:COLX[3],item:null,bump:0,locked:day<3}}
+/* ============ Jefes ============ */
+const isBoss=d=>d%5===0;
+const BOSS_OF={jungla:'bossJ',volcan:'bossV',glaciar:'bossG',templo:'bossT'};
+let bossMode=false,boss=null;
+function bossDish(k){const U=unlockedItems(),set=new Set();k=Math.min(k,U.length);let tries=0;
+ do{set.clear();while(set.size<k)set.add(pick(U));tries++}while(tries<20&&boss&&boss.dishes.some(d=>d&&sameSet(d.order,[...set])));
+ const pm=(boss.phase===2?17:22)*(1+.12*D.up.decor)*Z().pat;return{order:ORDER.filter(q=>set.has(q)),pat:pm,patMax:pm,state:'wait',t:0,match:false}}
+function bossName(d){return SPECIES[BOSS_OF[zoneOf(d).id]].n}
+function startBoss(){const zi=ZONES.indexOf(Z()),hp=6+zi*2+Math.floor(day/10);boss={sp:BOSS_OF[Z().id],hp,max:hp,hearts:3,phase:1,mood:'wait',moodT:0,dishes:[],ox:0,in:0,done:false};
+ boss.dishes=[bossDish(2),null];boss.dishes[1]=bossDish(day>=10?2:1);bigText('¡LLEGA EL JEFE!','#ff4d6d',225,A(250),1.6);sfx('growl');shake=.4}
+function serveBoss(i){const tr=trays[i];if(!tr.items.length||tr.items.some(x=>x.hide)){tr.bump=.5;return}const ty=tr.items.map(x=>x.type),di=boss.dishes.findIndex(d=>d&&!d.eating&&sameSet(d.order,ty));
+ if(di<0){tr.shake=.35;floatT('El jefe no ha pedido esto',trayX(i),A(TRAY_Y-50),'#fff',15);sfx('err');buzz(40);return}
+ const items=tr.items.slice();tr.items=[];tr.bump=1;boss.dishes[di].eating=true;sfx('whoosh');const P=PL();
+ tween(trayX(i),A(TRAY_Y),225,A(CY-130),(x,y,p)=>{ctx.save();ctx.translate(x,y);ctx.rotate(p*Math.PI*.5);ell(0,0,40,20);fs(P.c[0]);items.forEach((it,k)=>drawItem(it.type,it.type==='meat'||it.type==='egg'?'cooked':'',(k-(items.length-1)/2)*22,-6,.6));ctx.restore()},()=>bossFeed(di,items),.42)}
+function bossFeed(di,items){if(boss.done)return;const S=SPECIES[boss.sp],base=items.reduce((a,it)=>a+ITEMS[it.type].price,0),pf=items.filter(x=>x.perfect).length,d=boss.dishes[di];
+ combo=T-lastServe<8?combo+1:1;lastServe=T;bestCombo=Math.max(bestCombo,combo);const cm=1+Math.min(1,(combo-1)*.15);
+ const earn=Math.round(base*S.tip*(1+.1*D.up.tips)*(.65+.6*d.pat/d.patMax)*cm+pf*4);money+=earn;served++;mis('serve',1);mis('combo',combo,1);
+ boss.hp--;boss.mood='happy';boss.moodT=.9;shake=.12;const x=225,y=A(CY-150);floatT('+'+earn,x,y,'#ffd23f',30,1);floatT('¡ÑAM!',x+60,y+30,'#ff4d6d',26,1);
+ for(let k=0;k<Math.min(14,Math.ceil(earn/3));k++)parts.push({kind:'coin',x:x+rnd(-30,30),y:y+rnd(-10,10),vx:rnd(-140,140),vy:rnd(-240,-90),t:0,delay:.25+k*.04,L:1.4});
+ sfx('serve');setTimeout(()=>sfx('chirp',S.pitch*2),120);buzz(20);if(combo>=2){bigText('COMBO x'+combo,'#ff8c42',225,A(260),.9);sfx('combo',combo)}
+ if(boss.hp<=0){bossWin();return}
+ if(boss.phase===1&&boss.hp<=Math.ceil(boss.max/2)){boss.phase=2;bigText('¡FASE 2!','#ff4d6d',225,A(250),1.4);sfx('growl');shake=.35;boss.dishes=[bossDish(Math.min(3,unlockedItems().length)),null];boss.dishes[1]=bossDish(2);return}
+ boss.dishes[di]=bossDish(boss.phase===2?Math.min(3,unlockedItems().length):2)}
+function bossWin(){boss.done=true;boss.mood='happy';boss.moodT=99;const bonus=100+ZONES.indexOf(Z())*60;money+=bonus;starsGot=boss.hearts;
+ bigText('¡JEFE SATISFECHO!','#ffd23f',225,A(240),2);floatT('+'+bonus+' de premio',225,A(300),'#ffd23f',26,1);sfx('win');shake=.3;
+ for(let i=0;i<120;i++)parts.push({kind:'conf',x:rnd(0,LW),y:rnd(-200,0),vx:rnd(-30,30),vy:rnd(120,260),t:0,L:3,col:pick(['#ff4d6d','#ffd23f','#2ec4b6','#9d4edd','#38b000'])});
+ state='closing';closeT=-.8}
+function bossLose(msg){boss.done=true;boss.mood='angry';boss.moodT=99;starsGot=0;bigText(msg,'#ff4d6d',225,A(250),2);sfx('growl');shake=.5;buzz(120);state='closing';closeT=-.5}
+function updateBoss(dt){boss.in=Math.min(1,boss.in+dt*1.2);if(boss.moodT>0){boss.moodT-=dt;if(boss.moodT<=0)boss.mood='wait'}
+ for(let i=0;i<2;i++){const d=boss.dishes[i];if(!d||d.eating)continue;d.t+=dt;d.pat-=dt;if(d.pat<=0){boss.hearts--;boss.mood='angry';boss.moodT=1.2;shake=.35;sfx('growl');buzz(80);lost++;combo=0;floatT('¡GRRR! -1 vida',225,A(CY-200),'#ff4d6d',26,1);
+  if(boss.hearts<=0){bossLose('¡EL JEFE SE ENFADÓ!');return}boss.dishes[i]=bossDish(boss.phase===2?Math.min(3,unlockedItems().length):2)}}
+ if(boss.dishes.every(d=>d&&!d.eating&&d.pat/d.patMax>.33)&&boss.mood==='worry')boss.mood='wait';if(boss.dishes.some(d=>d&&!d.eating&&d.pat/d.patMax<.33)&&boss.mood==='wait')boss.mood='worry'}
+function drawBoss(){const b=boss,e=easeB(Math.min(1,b.in));ctx.save();ctx.translate(225,CY-34+(1-e)*160+Math.sin(T*2.2)*3+(b.mood==='angry'?Math.sin(T*50)*2:0));ctx.scale(1.6,1.6);drawDino(b.sp,b.mood,T,3);ctx.restore()}
+function drawBossUI(){const b=boss;[95,355].forEach((x,i)=>{const d=b.dishes[i];if(d&&!d.eating)drawBubble(Object.assign(d,{bx:x}))});
+ const w=300,x=75,y=CY+18;rr(x,y,w,20,10);fs('rgba(59,36,22,.6)',OUT,3);const f=Math.max(0,b.hp/b.max);if(f>0){rr(x+2,y+2,(w-4)*f,16,8);ctx.fillStyle=lg(x,0,x+w,0,'#ff4d6d','#ff8c42');ctx.fill()}
+ txt(SPECIES[b.sp].n.toUpperCase()+'  ·  HAMBRE '+b.hp+'/'+b.max,225,y+10,12,'#fff',{lw:3.5})}
 function startDay(d){day=d;setupKitchen();custs=[];tweens=[];parts=[];texts=[];money=0;shownMoney=0;combo=0;bestCombo=0;served=0;lost=0;perfects=0;starsGot=0;starPop=[0,0,0];
- timeLeft=85;spawnT=1;rushHour=0;rushDone=day<2;rushAt=rnd(22,55);warned=false;lastTick=99;state='play';showOv(null);audio();sfx('start');bigText('¡A COCINAR!','#ffd23f')}
+ timeLeft=85;spawnT=1;rushHour=0;rushDone=day<2;rushAt=rnd(22,55);bossMode=isBoss(day);boss=null;if(bossMode){rushDone=true;timeLeft=95;setTimeout(()=>{if(bossMode&&state==='play')startBoss()},900)}warned=false;lastTick=99;state='play';showOv(null);audio();sfx('start');bigText('¡A COCINAR!','#ffd23f')}
 let rushHour=0,rushDone=false,rushAt=0;
 function spawnInterval(){return Math.max(2.6,6.4-day*.38)*(rushHour>0?.45:1)}
 function spawnCust(slot){const av=Object.keys(SPECIES).filter(k=>SPECIES[k].day<=day&&!SPECIES[k].vip&&!SPECIES[k].rare);let sp=pick(av);if(day>=8&&Math.random()<(Z().vip||.07))sp='vip';else if(!custs.some(c=>c.sp==='estus')&&Math.random()<(D.album&&D.album.estus?.08:.16))sp='estus';
@@ -607,7 +650,7 @@ function tapJuicer(){const j=juicer;if(j.locked){j.bump=1;floatT('Llega el día 
  const ti=routeTray('juice');if(ti<0){floatT('¡Bandejas llenas!',j.x,A(ST_Y-80),'#ff8fa3',16);sfx('err');return}
  const ni={type:'juice',perfect:false,hide:true};trays[ti].items.push(ni);j.item=null;j.bump=1;sfx('pop');tween(j.x,A(ST_Y-52),trayX(ti),A(TRAY_Y-8),(x,y)=>drawItem('juice','',x,y,.95),()=>{ni.hide=false;trays[ti].bump=1;sfx('plop')})}
 const sameSet=(a,b)=>a.length===b.length&&a.every(k=>b.includes(k));
-function serveTray(i,target){const tr=trays[i];if(!tr.items.length||tr.items.some(x=>x.hide)){tr.bump=.5;return}
+function serveTray(i,target){if(bossMode)return boss&&!boss.done?serveBoss(i):undefined;const tr=trays[i];if(!tr.items.length||tr.items.some(x=>x.hide)){tr.bump=.5;return}
  const ty=tr.items.map(x=>x.type),cands=custs.filter(c=>c.state==='wait'&&sameSet(c.order,ty)&&(!target||c===target));
  if(!cands.length){tr.shake=.35;floatT(target?'Ese dino no ha pedido esto':'Nadie ha pedido esto',trayX(i),A(TRAY_Y-50),'#fff',15);sfx('err');buzz(40);return}
  const c=cands.sort((a,b)=>a.pat/a.patMax-b.pat/b.patMax)[0],items=tr.items.slice();tr.items=[];tr.bump=1;c.state='eating';c.t=0;sfx('whoosh');
@@ -625,8 +668,10 @@ function angry(c){c.state='angry';c.t=0;lost++;combo=0;shake=.25;sfx('growl');bu
 function updateGame(dt){
  timeLeft-=dt;if(timeLeft<=10&&!warned){warned=true;bigText('¡ÚLTIMOS 10 SEGUNDOS!','#ff4d6d',225,A(250),1);sfx('warn')}
  if(timeLeft<=5&&Math.ceil(timeLeft)!==lastTick){lastTick=Math.ceil(timeLeft);sfx('tick')}
+ if(timeLeft<=0&&bossMode&&boss&&!boss.done){timeLeft=0;bossLose('¡SE ACABÓ EL TIEMPO!');return}
  if(timeLeft<=0){timeLeft=0;state='closing';closeT=0;bigText('¡CIERRE!','#ffd23f',225,A(250),1.4);sfx('bell');for(const c of custs)if(c.state==='wait'||c.state==='in'){c.state='out';c.t=0;c.dir=c.slot===0?-1:1}return}
  if(!rushDone&&timeLeft<rushAt){rushDone=true;rushHour=14;bigText('¡HORA PUNTA!','#ff4d6d',225,A(250),1.4);sfx('warn');shake=.15;spawnT=Math.min(spawnT,.6)}if(rushHour>0)rushHour-=dt;
+ if(bossMode){if(boss&&!boss.done)updateBoss(dt);spawnT=99}
  spawnT-=dt;const free=[0,1,2].filter(s=>!custs.some(c=>c.slot===s));
  if(!custs.some(c=>c.state==='wait'||c.state==='in'))spawnT=Math.min(spawnT,1);
  if(spawnT<=0&&timeLeft>7){if(free.length){spawnCust(pick(free));spawnT=spawnInterval()*rnd(.75,1.25)}else spawnT=.4}
@@ -643,6 +688,7 @@ function updCusts(dt){for(const c of custs){c.t+=dt;
  else if(c.state==='angry'){if(c.t>1.1){c.state='out';c.t=0;c.dir=c.slot===0?-1:1}}
  else if(c.state==='out'){const p=Math.min(1,c.t/.8);c.ox=c.dir*ease(p)*320;c.hop=Math.abs(Math.sin(c.t*12))*10;if(p>=1)c.dead=1}}
  custs=custs.filter(c=>!c.dead);
+ if(bossMode&&boss){for(const d of boss.dishes)if(d)d.match=false;for(const tr of trays){tr.ready=false;const ty=tr.items.map(x=>x.type);if(!ty.length||tr.items.some(x=>x.hide))continue;for(const d of boss.dishes)if(d&&!d.eating&&sameSet(d.order,ty)){d.match=true;tr.ready=true}}return}
  for(const c of custs)c.match=false;for(const tr of trays){tr.ready=false;const ty=tr.items.map(x=>x.type);if(!ty.length||tr.items.some(x=>x.hide))continue;for(const c of custs)if(c.state==='wait'&&sameSet(c.order,ty)){c.match=true;tr.ready=true}}}
 
 /* ============ Efectos ============ */
@@ -677,8 +723,9 @@ function drawHUD(){
  const urgent=timeLeft<=10&&state==='play',m=Math.floor(timeLeft/60),s=Math.floor(timeLeft%60);ell(232,31,11,11);fs(urgent?'#ff4d6d':'#2ec4b6',OUT,2.5);ctx.strokeStyle='#fff';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(232,31);ctx.lineTo(232,24);ctx.moveTo(232,31);ctx.lineTo(237,33);ctx.stroke();
  const ts=urgent?1+.12*Math.abs(Math.sin(T*6)):1;ctx.save();ctx.translate(274,31);ctx.scale(ts,ts);txt(`${m}:${String(s).padStart(2,'0')}`,0,0,19,urgent?'#ff4d6d':OUT,{stroke:null});ctx.restore();
  rr(328,10,112,42,21);fs('#fff',OUT,3.5);const mb=1+moneyBump*.25;ctx.save();ctx.translate(352,31);ctx.scale(mb,mb);drawCoin(0,0,12);ctx.restore();txt(String(Math.round(shownMoney)),428,31,20,OUT,{stroke:null,al:'right'});
+ if(bossMode){const hs=boss?boss.hearts:3;for(let i=0;i<3;i++){ctx.save();ctx.translate(195+i*30,74);ctx.scale(1.5,1.5);ctx.beginPath();ctx.moveTo(0,6);ctx.bezierCurveTo(-14,-4,-6,-14,0,-6);ctx.bezierCurveTo(6,-14,14,-4,0,6);fs(i<hs?'#ff4d6d':'#cbb89d',OUT,2);ctx.restore()}txt('JEFE',140,74,14,'#fff',{lw:4})}else{
  const th=thr(day),f=Math.min(1,shownMoney/th[2]);rr(70,64,318,18,9);fs('rgba(59,36,22,.45)',OUT,3);if(f>0){rr(72,66,Math.max(14,314*f),14,7);ctx.fillStyle=lg(72,0,386,0,'#38b000','#ffd23f');ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';rr(76,67,Math.max(8,306*f),4,2);ctx.fill()}
- for(let i=0;i<3;i++){const x=70+318*th[i]/th[2],on=starsGot>i,p=starPop[i],s=(i===2?15:12)*(1+p*.8);if(on&&p>0)glow(x,73,40,'255,215,60',p*.8);star(Math.min(x,388),73,s,on?lg(0,55,0,82,'#fff6c7','#ffd23f','#f4a300'):'#cbb89d',OUT,2.6)}
+ for(let i=0;i<3;i++){const x=70+318*th[i]/th[2],on=starsGot>i,p=starPop[i],s=(i===2?15:12)*(1+p*.8);if(on&&p>0)glow(x,73,40,'255,215,60',p*.8);star(Math.min(x,388),73,s,on?lg(0,55,0,82,'#fff6c7','#ffd23f','#f4a300'):'#cbb89d',OUT,2.6)}}
  if(rushHour>0&&state==='play'){ctx.globalAlpha=.6+.4*Math.abs(Math.sin(T*5));txt('HORA PUNTA '+Math.ceil(rushHour)+'s',66,100,14,'#ff4d6d',{lw:4});ctx.globalAlpha=1}if(combo>=2&&T-lastServe<8){const a=Math.min(1,(8-(T-lastServe))/1.5);ctx.globalAlpha=a;txt('COMBO x'+combo,384,100,15,'#ff8c42',{lw:4});ctx.globalAlpha=1}}
 function hint(){if(day!==1||D.tut||state!=='play')return null;
  for(let i=0;i<trays.length;i++)if(trays[i].ready)return[trayX(i),TRAY_Y-10,'¡Toca la bandeja para servir!'];
@@ -697,7 +744,8 @@ function render(){
  const th=TH();drawSky(th,A(CY));
  ctx.save();ctx.translate(0,EX);drawScene(th);
  for(const c of [...custs].sort((a,b)=>(a.sp==='bronti')-(b.sp==='bronti'))){const mood=c.state==='happy'?'happy':c.state==='angry'?'angry':c.state==='wait'&&c.pat/c.patMax<.33?'worry':'wait';ctx.save();ctx.translate(SLOTS[c.slot]+c.ox,CY-30-c.hop+Math.sin(T*3+c.seed)*2+(mood==='angry'?Math.sin(T*50)*1.5:0));if(mood==='angry'){ctx.filter='saturate(1.3)'}drawDino(c.sp,mood,T,c.seed);ctx.filter='none';ctx.restore()}
- drawCounter();for(const c of custs)if(c.state==='wait')drawBubble(c);
+ if(bossMode&&boss)drawBoss();
+ drawCounter();for(const c of custs)if(c.state==='wait')drawBubble(c);if(bossMode&&boss)drawBossUI();
  drawKitchen(th);trays.forEach(drawTray);grills.forEach(drawGrill);if(juicer)drawJuicer(juicer);binsS.forEach(drawBin);
  ctx.restore();
  drawFx();
@@ -745,15 +793,17 @@ function setMute(){const s='Sonido: '+(D.muted?'no':'sí');$('#bMute').textConte
 function menuScene(){state='menu';day=Math.max(1,D.day);setupKitchen();custs=[];tweens=[];texts=[];['trici','estus','bronti'].forEach((sp,i)=>custs.push({sp,slot:i,order:[],pat:1,patMax:1,state:'menu',t:0,ox:0,hop:0,seed:i*2.1}));showOv('menu');refreshMenu()}
 function intro(d){audio();day=d;state='intro';setupKitchen();custs=[];const nv=NOVEL[d];$('#iTitle').textContent='DÍA '+d;$('#iNew').hidden=!nv;$('#iNew').textContent=nv?nv[0]:'';
  $('#iText').textContent=nv?nv[1]:'Más clientes y pedidos más grandes. ¡A por las tres estrellas!';
- {const z=zoneOf(d);if(d===z.from&&d>1){$('#iNew').hidden=false;$('#iNew').textContent='¡NUEVA ZONA: '+z.n.toUpperCase()+'!';$('#iText').textContent=z.mod}else if(!nv&&z.id!=='jungla'){$('#iText').textContent=z.n+': '+z.mod}}
+ if(isBoss(d)){const nm=bossName(d);$('#iNew').hidden=false;$('#iNew').textContent='¡DÍA DE JEFE!';$('#iText').textContent=`${nm} ocupa toda la barra y pide dos platos a la vez. Llena su barra de hambre antes de que se acabe el tiempo. Si un plato le hace esperar demasiado, pierdes una vida: tienes 3.`}
+ else{const z=zoneOf(d);if(d===z.from&&d>1){$('#iNew').hidden=false;$('#iNew').textContent='¡NUEVA ZONA: '+z.n.toUpperCase()+'!';$('#iText').textContent=z.mod}else if(!nv&&z.id!=='jungla'){$('#iText').textContent=z.n+': '+z.mod}}
  const th=thr(d),best=D.stars[d]||0;$('#iGoals').innerHTML=th.map((v,i)=>`<div class="goal"><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<=i?'':' off'}"></i>`).join('')}</span><span><i class="coin" style="font-size:.8em;vertical-align:-.15em"></i> ${v}</span></div>`).join('')+(best?`<div class="goal" style="background:#e6fff5"><span>Tu mejor</span><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<best?'':' off'}"></i>`).join('')}</span></div>`:'');
+ if(isBoss(d)){const best=D.stars[d]||0;$('#iGoals').innerHTML=[['Derrótalo',1],['Pierde 1 vida como máximo',2],['Sin perder vidas',3]].map(([t,n])=>`<div class="goal"><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<n?'':' off'}"></i>`).join('')}</span><span style="font-size:.8em">${t}</span></div>`).join('')+(best?`<div class="goal" style="background:#e6fff5"><span>Tu mejor</span><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<best?'':' off'}"></i>`).join('')}</span></div>`:'')}
  showOv('intro');sfx('pop')}
 function results(){state='results';const th=thr(day),st=starsGot,prev=D.stars[day]||0,bonus=Math.max(0,st-prev)*20,total=money+bonus;
  D.coins+=total;mis('coins',money);mis('stars',st);if(!lost&&served>0)mis('nolost',1);submitScore(money);if(st>prev)D.stars[day]=st;if(st>=1&&day>=D.day)D.day=day+1;if(day===1)D.tut=true;save();
- $('#rTitle').textContent=st?`¡DÍA ${day} SUPERADO!`:'¡CASI!';$('#rTitle').className=st?'':'o';
+ $('#rTitle').textContent=bossMode?(st?'¡JEFE DERROTADO!':'¡EL JEFE GANÓ!'):st?`¡DÍA ${day} SUPERADO!`:'¡CASI!';$('#rTitle').className=st?'':'o';
  [1,2,3].forEach(i=>{const e=$('#s'+i);e.className='st'+(i===2?' mid':'');if(i<=st){void e.offsetWidth;e.classList.add('on');e.style.animationDelay=(.25+i*.35)+'s'}});
  $('#rServed').textContent=served+(lost?` / ${served+lost}`:'');$('#rCombo').textContent='x'+bestCombo;$('#rPerf').textContent=perfects;
- $('#rNote').textContent=st?(bonus?`Incluye +${bonus} por estrellas nuevas`:st<3?`Te faltan ${th[st]-money} monedas para la siguiente estrella`:'¡Día perfecto!'):`Necesitas ${th[0]} monedas para la primera estrella`;
+ $('#rNote').textContent=bossMode?(st?(st===3?'¡Sin perder ni una vida!':`Perdiste ${3-st} ${3-st===1?'vida':'vidas'}. ¡Repite para las 3 estrellas!`):'El jefe se quedó con hambre. ¡Mejora tu cocina e inténtalo otra vez!'):st?(bonus?`Incluye +${bonus} por estrellas nuevas`:st<3?`Te faltan ${th[st]-money} monedas para la siguiente estrella`:'¡Día perfecto!'):`Necesitas ${th[0]} monedas para la primera estrella`;
  $('#bNext').hidden=!st;$('#bNext').textContent='Día '+(day+1)+' →';
  let k=0;const ev=$('#rEarn'),iv=setInterval(()=>{k=Math.min(1,k+.04);ev.textContent=Math.round(total*ease(k));if(k>=1)clearInterval(iv)},30);
  showOv('results');if(st)setTimeout(()=>sfx('win'),200);for(let i=0;i<st;i++)setTimeout(()=>sfx('star',i+1),600+i*350);if(st===3)for(let i=0;i<90;i++)parts.push({kind:'conf',x:rnd(0,LW),y:rnd(-200,0),vx:rnd(-30,30),vy:rnd(120,260),t:0,L:3,col:pick(['#ff4d6d','#ffd23f','#2ec4b6','#9d4edd','#38b000'])})}
@@ -822,7 +872,7 @@ function renderDays(){let h='';
    ${locked?`<div class="zl"><span class="zlk"></span>Llega al día ${z.from}</div>`:`<span class="zs"><i class="mini"></i> ${earned} / ${n*3}</span>`}
    <div class="zpath" style="--rows:${rows}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>`;
   for(let i=0;i<n;i++){const d=z.from+i,lk=d>D.day,st=D.stars[d]||0,[x,r]=pos[i];
-   h+=`<button class="dy${lk?' lock':''}${d===D.day?' cur':''}" data-d="${d}" ${lk?'disabled':''} style="grid-column:${x/25+.5};grid-row:${r+1}" aria-label="Día ${d}">${d}<span class="ss">${[0,1,2].map(k=>`<i class="mini${k<st?'':' off'}"></i>`).join('')}</span></button>`}
+   h+=`<button class="dy${lk?' lock':''}${d===D.day?' cur':''}${isBoss(d)?' boss':''}" data-d="${d}" ${lk?'disabled':''} style="grid-column:${x/25+.5};grid-row:${r+1}" aria-label="Día ${d}">${d}<span class="ss">${[0,1,2].map(k=>`<i class="mini${k<st?'':' off'}"></i>`).join('')}</span></button>`}
   h+='</div></section>'}
  $('#dBody').innerHTML=h;const cur=$('#dBody .dy.cur');if(cur)setTimeout(()=>cur.scrollIntoView({block:'center'}),60)}
 
