@@ -339,6 +339,7 @@ const SPECIES={
  bronti:{n:'Bronti',c:'#a99bff',c2:'#6f5fd6',belly:'#e8e1ff',pat:30,tip:1.2,day:2,big:1,pitch:200},
  ptera:{n:'Ptera',c:'#ffb057',c2:'#e8590c',belly:'#ffe8cc',pat:16,tip:1.3,day:4,pitch:760},
  raptor:{n:'Raptor',c:'#3dd6c8',c2:'#168a80',belly:'#d3f8f4',pat:12,tip:1.6,day:6,pitch:640},
+ estus:{n:'Estus',c:'#5b9bf0',c2:'#2552a3',belly:'#c4e2ff',pat:26,tip:2,day:1,rare:1,must:'fern',pitch:440},
  vip:{n:'Rex Dorado',c:'#ffe066',c2:'#e09f00',belly:'#fff6c7',pat:16,tip:3,day:8,vip:1,pitch:330}};
 const ITEMS={meat:{n:'Chuleta',price:12,day:1,cook:3,burn:7.5},fern:{n:'Helecho',price:6,day:1},juice:{n:'Zumo de bayas',price:9,day:3,cook:2.6},egg:{n:'Huevo frito',price:8,day:5,cook:2,burn:5.2}};
 const ORDER=['meat','egg','fern','juice'];
@@ -417,6 +418,10 @@ function drawDino(sp,mood,t,seed){
   ell(0,-72,38,34);fs(body);face(0,-80,mood,blink,t,{sep:15,er:10,noMouth:1});
   const op=mood==='happy'||mood==='angry';ctx.beginPath();ctx.moveTo(-14,-62);ctx.lineTo(14,-62);ctx.lineTo(0,-26);ctx.closePath();fs(lg(0,-62,0,-26,'#ffe066','#f4a300'));
   if(op){ctx.beginPath();ctx.moveTo(-9,-54);ctx.lineTo(9,-54);ctx.lineTo(0,-38);ctx.closePath();fs(mood==='happy'?'#8a1c2b':'#5a0f1a',OUT,2)}else{ctx.strokeStyle=OUT;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-8,-50);ctx.lineTo(0,-46);ctx.lineTo(8,-50);ctx.stroke()}return}
+ if(sp==='estus'){for(let i=0;i<7;i++){const a=Math.PI*(1.1+i*.133),px=Math.cos(a)*50,py=-80+Math.sin(a)*44;ctx.save();ctx.translate(px,py);ctx.rotate(a+Math.PI/2);ctx.beginPath();ctx.moveTo(-12,10);ctx.quadraticCurveTo(-13,-12,0,-26);ctx.quadraticCurveTo(13,-12,12,10);ctx.closePath();fs(lg(0,-26,0,10,'#ffd166',i%2?'#ff9f1c':'#e85d04'));ctx.restore()}
+  ell(0,15,54,48);fs(body);ell(0,26,32,32);ctx.fillStyle=S.belly;ctx.fill();ctx.fillStyle='rgba(255,255,255,.2)';for(const[a,b]of[[-38,4],[36,8],[-22,-20],[24,-22]]){ell(a,b,6,4);ctx.fill()}
+  ell(0,-70,40,36);fs(body);ell(0,-54,27,15);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();ctx.fillStyle=OUT;ell(-7,-60,2.2,1.8);ctx.fill();ell(7,-60,2.2,1.8);ctx.fill();
+  face(0,-78,mood,blink,t,{sep:16,er:10.5,my:22,mw:12});return}
  if(sp==='trici'){ell(0,-88,66,52);fs(lg(0,-140,0,-40,S.c2,'#3f6d0e'));ctx.fillStyle='rgba(255,255,255,.28)';for(let i=0;i<7;i++){const a=Math.PI*(1.05+i*.15);ell(Math.cos(a)*54,-88+Math.sin(a)*42,6,6);ctx.fill()}}
  ell(0,15,sp==='rex'||sp==='vip'?58:52,50);fs(body);ell(0,26,34,32);ctx.fillStyle=S.belly;ctx.fill();
  if(sp==='rex'||sp==='vip'){ell(-36,-8,10,6,.7);fs(body);ell(36,-8,10,6,-.7);fs(body);ell(0,-70,52,42);fs(body);ell(0,-50,38,19);ctx.fillStyle='rgba(255,255,255,.22)';ctx.fill();
@@ -535,11 +540,11 @@ function startDay(d){day=d;setupKitchen();custs=[];tweens=[];parts=[];texts=[];m
  timeLeft=85;spawnT=1;rushHour=0;rushDone=day<2;rushAt=rnd(22,55);warned=false;lastTick=99;state='play';showOv(null);audio();sfx('start');bigText('¡A COCINAR!','#ffd23f')}
 let rushHour=0,rushDone=false,rushAt=0;
 function spawnInterval(){return Math.max(2.6,6.4-day*.38)*(rushHour>0?.45:1)}
-function spawnCust(slot){const av=Object.keys(SPECIES).filter(k=>SPECIES[k].day<=day&&!SPECIES[k].vip);let sp=pick(av);if(day>=8&&Math.random()<.07)sp='vip';
+function spawnCust(slot){const av=Object.keys(SPECIES).filter(k=>SPECIES[k].day<=day&&!SPECIES[k].vip&&!SPECIES[k].rare);let sp=pick(av);if(day>=8&&Math.random()<.07)sp='vip';else if(!custs.some(c=>c.sp==='estus')&&Math.random()<(D.album&&D.album.estus?.08:.16))sp='estus';
  const S=SPECIES[sp],U=unlockedItems();let size=1;const r=Math.random();if(day>=2&&r<.45)size=2;if(day>=4&&r<.16)size=3;if(S.big)size=Math.max(2,size);size=Math.min(size,U.length);
  const set=new Set();if(S.must&&U.includes(S.must))set.add(S.must);if(sp==='trici'&&Math.random()<.6)set.add('fern');while(set.size<size)set.add(pick(U));
  const order=ORDER.filter(k=>set.has(k));const pm=S.pat*(1+.12*D.up.decor)*Math.max(.72,1-day*.02);
- const from=slot===0?-1:slot===2?1:pick([-1,1]);const rush=day>=3&&sp!=='vip'&&Math.random()<.15,pf=rush?pm*.6:pm;custs.push({sp,slot,order,pat:pf,patMax:pf,rush,state:'in',t:0,ox:from*300,from:from*300,hop:0,seed:seedN++*1.7,match:false});sfx('arrive')}
+ const from=slot===0?-1:slot===2?1:pick([-1,1]);const rush=day>=3&&sp!=='vip'&&Math.random()<.15,pf=rush?pm*.6:pm;custs.push({sp,slot,order,pat:pf,patMax:pf,rush,state:'in',t:0,ox:from*300,from:from*300,hop:0,seed:seedN++*1.7,match:false});sfx('arrive');if(sp==='estus'){setTimeout(()=>{floatT('¡Ha venido Estus!',SLOTS[slot],A(CY-180),'#5b9bf0',22,1);sfx('star',1)},700)}}
 function routeTray(type){let best=-1,bp=-1;trays.forEach((tr,i)=>{const ty=tr.items.map(x=>x.type);if(ty.includes(type)||ty.length>=3)return;const ns=[...ty,type];
  const fit=custs.some(c=>c.state==='wait'&&ns.every(k=>c.order.includes(k)));const p=fit?10+ty.length:ty.length===0?5:0;if(p>bp){bp=p;best=i}});return best}
 function tween(fx,fy,tx,ty,draw,done,d=.28){tweens.push({fx,fy,tx,ty,draw,done,t:0,d})}
@@ -700,7 +705,7 @@ setInterval(()=>{if(!AC)return;if(sizz)sizz.gain.setTargetAtTime(state==='play'&
 function showOv(id){['menu','intro','pauseOv','results'].forEach(x=>$('#'+x).hidden=x!==id)}
 function refreshMenu(){$('#bPlay').textContent='Jugar · Día '+D.day;$('#mCoins').textContent=D.coins;setMute()}
 function setMute(){const s='Sonido: '+(D.muted?'no':'sí');$('#bMute').textContent=s;$('#bMute2').textContent=s;if(master)master.gain.value=D.muted?0:.9}
-function menuScene(){state='menu';day=Math.max(1,Math.min(D.day,8));setupKitchen();custs=[];tweens=[];texts=[];['trici','rex','bronti'].forEach((sp,i)=>custs.push({sp,slot:i,order:[],pat:1,patMax:1,state:'menu',t:0,ox:0,hop:0,seed:i*2.1}));showOv('menu');refreshMenu()}
+function menuScene(){state='menu';day=Math.max(1,Math.min(D.day,8));setupKitchen();custs=[];tweens=[];texts=[];['trici','estus','bronti'].forEach((sp,i)=>custs.push({sp,slot:i,order:[],pat:1,patMax:1,state:'menu',t:0,ox:0,hop:0,seed:i*2.1}));showOv('menu');refreshMenu()}
 function intro(d){audio();day=d;state='intro';setupKitchen();custs=[];const nv=NOVEL[d];$('#iTitle').textContent='DÍA '+d;$('#iNew').hidden=!nv;$('#iNew').textContent=nv?nv[0]:'';
  $('#iText').textContent=nv?nv[1]:'Más clientes y pedidos más grandes. ¡A por las tres estrellas!';
  const th=thr(d),best=D.stars[d]||0;$('#iGoals').innerHTML=th.map((v,i)=>`<div class="goal"><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<=i?'':' off'}"></i>`).join('')}</span><span><i class="coin" style="font-size:.8em;vertical-align:-.15em"></i> ${v}</span></div>`).join('')+(best?`<div class="goal" style="background:#e6fff5"><span>Tu mejor</span><span class="ss">${[0,1,2].map(k=>`<i class="mini${k<best?'':' off'}"></i>`).join('')}</span></div>`:'');
@@ -823,6 +828,7 @@ const FACTS={trici:['Triceratops','Vivió en Norteamérica a finales del Cretác
  bronti:['Saurópodo (como Brontosaurus)','Los saurópodos de cuello larguísimo vivieron sobre todo en el Jurásico. Eran herbívoros y algunos superaban los 20 metros de largo.'],
  ptera:['Pterosaurio','¡No era un dinosaurio! Los pterosaurios eran reptiles voladores, primos de los dinosaurios. Sus alas eran una membrana de piel sujeta a un cuarto dedo muy largo.'],
  raptor:['Velociraptor','Era del tamaño de un pavo grande y tenía plumas. Vivió en lo que hoy es Mongolia hace unos 75 millones de años: las películas lo hicieron mucho más grande.'],
+ estus:['Stegosaurus · invitado especial','Estus viene de otro juego, Historia Run. Los estegosaurios vivieron a finales del Jurásico, hace unos 155-150 millones de años: tenían placas en el lomo y cuatro púas en la cola, y su cerebro era muy pequeño para su tamaño.'],
  vip:['Rex Dorado','Este no existió de verdad: es el cliente más exclusivo de tu restaurante. Si aparece, ¡sírvele rápido, paga el triple!']};
 function renderAlbum(){const al=D.album||{};$('#alBody').innerHTML=Object.keys(SPECIES).map(k=>{const n=al[k]||0,S=SPECIES[k],F=FACTS[k];return`<div class="it"><canvas width="300" height="200" data-sp="${k}" data-own="${n?1:0}"></canvas><h4>${n?S.n:'???'}</h4><span class="tag" style="font:600 3cqw Fredoka;color:#8a6a52">${n?F[0]:'Aparece desde el día '+S.day}</span><p>${n?F[1]:'Atiéndelo en tu restaurante para descubrir su ficha.'}</p><span class="note">Atendidos: ${n}</span></div>`}).join('');
  document.querySelectorAll('#alBody canvas').forEach(c=>withCtx(c.getContext('2d'),()=>{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=lg(0,0,0,200,'#62d2f0','#d6f6ff');ctx.fillRect(0,0,300,200);ctx.save();ctx.translate(150,c.dataset.sp==='bronti'?235:c.dataset.sp==='ptera'?195:185);ctx.scale(1.25,1.25);drawDino(c.dataset.sp,c.dataset.own==='1'?'happy':'wait',T,1);ctx.restore();if(c.dataset.own!=='1'){ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(40,25,15,.92)';ctx.fillRect(0,0,300,200);ctx.globalCompositeOperation='source-over';txt('?',150,100,90,'#fff',{ff:'Lilita One',font:'400',lw:14})}}))}
