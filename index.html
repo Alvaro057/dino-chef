@@ -152,6 +152,22 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
 .rr .p{font:9px 'Lilita One';font-size:5cqw;text-align:center}.rr.me{background:#d3f8f4;box-shadow:0 0 0 .8cqw var(--t)}
 .rr:nth-child(1) .p{color:#e09f00}.rr:nth-child(2) .p{color:#8d99ae}.rr:nth-child(3) .p{color:#b5651d}
 .rr .sc{display:inline-flex;align-items:center;gap:1cqw;font-weight:700}
+.menu{justify-content:flex-start;gap:min(2.2cqw,1.3cqh);padding:calc(10cqw + 1.5cqh) 4cqw 2cqh}
+.menu .logo span{font-size:min(19cqw,10.5cqh)}.menu .logo span+span{font-size:min(23cqw,12.5cqh)}
+.menu .tagl{font-size:min(4.4cqw,2.5cqh)}
+.mgrow{flex:1;min-height:1cqh}
+.menu .btn.big{font-size:min(6.4cqw,3.6cqh);padding:min(4cqw,2.2cqh) 9cqw}
+.menu .gbtn,.menu #bInstall{font-size:min(4cqw,2.3cqh);padding:min(2.6cqw,1.5cqh) 4cqw;min-height:44px}
+.mtop{position:absolute;top:calc(10.5cqw + .8cqh);left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.mtop .wallet{font-size:min(4.2cqw,2.4cqh)}
+.btn.ic{font-size:min(3.4cqw,2cqh);padding:1.6cqw 3cqw;min-height:40px;border-radius:99px}
+.mnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6cqw;width:100%;background:rgba(255,244,224,.96);border:.9cqw solid var(--d);border-radius:5cqw;padding:1.8cqw;box-shadow:0 1.2cqw 0 var(--d)}
+.mnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:.8cqw;background:none;border:0;padding:1cqw 0;min-height:48px;font:700 min(3.2cqw,1.9cqh) 'Fredoka';color:var(--d);cursor:pointer;border-radius:3cqw}
+.mnav button:active{transform:scale(.94)}.mnav button:focus-visible{outline:3px solid var(--t)}
+.ni{display:grid;place-items:center;width:min(10cqw,5.6cqh);aspect-ratio:1;border-radius:50%;background:var(--c);border:.7cqw solid var(--d);box-shadow:inset 0 -.9cqw 0 rgba(0,0,0,.2),0 .7cqw 0 var(--d);color:#fff;font:min(5cqw,2.8cqh) 'Lilita One';font-style:normal;text-shadow:0 .4cqw 0 rgba(0,0,0,.35)}
+.mnav .badge{position:absolute;top:0;right:8%;margin:0}
+.menu .chip{font-size:min(3cqw,1.8cqh)}
+.menu .lnk{font-size:min(3.4cqw,2cqh);min-height:36px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -159,21 +175,22 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
 <div id="frame">
  <canvas id="cv" aria-label="Juego Dino Chef"></canvas>
 
- <div class="ov shade" id="menu">
-  <div style="flex:1"></div>
+ <div class="ov shade menu" id="menu">
+  <div class="mtop"><span class="wallet"><i class="coin"></i><span id="mCoins">0</span></span><button class="btn w ic" id="bMute" aria-label="Sonido">Sonido: sí</button></div>
   <div class="logo"><span>DINO</span><span>CHEF</span></div>
   <p class="tagl">Cocina para dinosaurios hambrientos</p>
-  <div style="flex:.6"></div>
+  <div class="mgrow"></div>
   <button class="btn big" id="bPlay">Jugar · Día 1</button>
-  <div class="row"><button class="btn t" id="bDays">Días</button><button class="btn y" id="bShop">Tienda</button><button class="btn" id="bMis">Misiones<span class="badge" id="misBadge" hidden>0</span></button></div>
-  <div class="row"><button class="btn t" id="bRank">Ranking</button><button class="btn y" id="bAlbum">Álbum</button><button class="btn w" id="bMute">Sonido: sí</button></div>
-  <button class="btn gbtn" id="bGoogleM"><span class="gdot"></span>Continuar con Google</button>
-  <button class="acctpill" id="bAcct" hidden><span class="av" id="mAv">A</span><span id="mAcct">Conectado</span></button>
-  <button class="btn y" id="bInstall" hidden style="font-size:3.8cqw;padding:2.4cqw 5cqw">Instalar la app</button>
-  <button class="lnk" id="bCloud">¿Sin cuenta de Google? Usa un código de partida</button>
-  <span class="wallet"><i class="coin"></i><span id="mCoins">0</span></span>
+  <div class="row"><button class="btn gbtn" id="bGoogleM"><span class="gdot"></span>Continuar con Google</button><button class="acctpill" id="bAcct" hidden><span class="av" id="mAv">A</span><span id="mAcct">Conectado</span></button><button class="btn y" id="bInstall" hidden>Instalar</button></div>
+  <button class="lnk" id="bCloud">¿Sin Google? Usa un código de partida</button>
+  <nav class="mnav" aria-label="Menú">
+   <button id="bDays"><i class="ni" style="--c:#2ec4b6">1</i>Días</button>
+   <button id="bShop"><i class="ni" style="--c:#ffb703">$</i>Tienda</button>
+   <button id="bMis"><i class="ni" style="--c:#ff4d6d">!</i>Misiones<span class="badge" id="misBadge" hidden>0</span></button>
+   <button id="bRank"><i class="ni" style="--c:#9d4edd">#</i>Ranking</button>
+   <button id="bAlbum"><i class="ni" style="--c:#38b000">?</i>Álbum</button>
+  </nav>
   <span class="cloudst chip">Conectando…</span>
-  <div style="flex:.3"></div>
  </div>
 
  <div class="ov shade" id="intro" hidden>
@@ -440,12 +457,12 @@ function drawDino(sp,mood,t,seed){
   face(0,-84,mood,blink,t,{sep:15,er:10,my:30,mw:16,teeth:1})}}
 
 /* ============ Dibujo: escenario ============ */
-function drawSky(th,h){ctx.fillStyle=lg(0,0,0,h,th.sky[0],th.sky[1]);ctx.fillRect(-60,0,LW+120,h);
+function drawSky(th,h){ctx.fillStyle=lg(0,0,0,h,th.sky[0],th.sky[1]);ctx.fillRect(-90,0,LW+180,h);
  if(th.night){for(let i=0;i<60;i++){const x=(i*97.3)%LW,y=(i*53.7)%(h*.75),a=.4+.6*Math.abs(Math.sin(T*1.5+i));ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.fillRect(x,y,i%7?2:3,i%7?2:3)}glow(360,140+EX*.5,60,'220,230,255',.4);ell(360,140+EX*.5,22,22);fs('#f8f9ff',null);ctx.fillStyle='#dfe3f0';ell(352,134+EX*.5,5,5);ctx.fill();ell(368,148+EX*.5,4,4);ctx.fill()}
  else{const sx=365,sy=140+EX*.5;glow(sx,sy,90,'255,245,200',.6);ctx.save();ctx.translate(sx,sy);ctx.rotate(T*.15);ctx.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<10;i++){ctx.rotate(Math.PI/5);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(120,-10);ctx.lineTo(120,10);ctx.fill()}ctx.restore();ell(sx,sy,26,26);fs('#fff7c2',null)}
  for(let i=0;i<4;i++){const x=((i*140+T*(8+i*3))%(LW+200))-100,y=100+i*28+EX*.4;cloud(x,y,.7+(i%2)*.3,th.night?.25:.9)}}
 function cloud(x,y,s,a){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#fff';for(const[a2,b,r]of[[0,0,22],[24,-10,26],[50,0,20],[26,6,22]]){ell(a2,b,r,r*.8);ctx.fill()}ctx.restore()}
-function hills(y,amp,col,ph){ctx.beginPath();ctx.moveTo(-10,CY);for(let x=-10;x<=LW+10;x+=10)ctx.lineTo(x,y+Math.sin(x/70+ph)*amp+Math.sin(x/31+ph*2)*amp*.4);ctx.lineTo(LW+10,CY);ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+function hills(y,amp,col,ph){ctx.beginPath();ctx.moveTo(-90,CY);for(let x=-90;x<=LW+90;x+=10)ctx.lineTo(x,y+Math.sin(x/70+ph)*amp+Math.sin(x/31+ph*2)*amp*.4);ctx.lineTo(LW+90,CY);ctx.closePath();ctx.fillStyle=col;ctx.fill()}
 function palm(x,y,s,fl){ctx.save();ctx.translate(x,y);ctx.scale(fl*s,s);ctx.strokeStyle=OUT;ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(10,-60,-6,-120);ctx.stroke();ctx.strokeStyle='#a5703f';ctx.lineWidth=9;ctx.stroke();
  const sw=Math.sin(T*1.2+x)*.05;for(let i=0;i<6;i++){ctx.save();ctx.translate(-6,-120);ctx.rotate(-Math.PI*.95+i*Math.PI/5.5+sw);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(30,-18,62,6);ctx.quadraticCurveTo(30,-2,0,0);fs(i%2?'#52b788':'#40916c',OUT,2.6);ctx.restore()}ell(-6,-118,7,7);fs('#7f4f24',OUT,2.4);ctx.restore()}
 function drawScene(th){
@@ -456,20 +473,20 @@ function drawScene(th){
  if(d==='ice'){for(const[x,w,h]of[[90,90,70],[300,120,90],[200,60,40]]){ctx.beginPath();ctx.moveTo(x-w/2,300);ctx.lineTo(x-w*.2,300-h);ctx.lineTo(x+w*.1,300-h*.8);ctx.lineTo(x+w/2,300);ctx.closePath();fs(lg(0,300-h,0,300,'#ffffff','#a8d8f5'),OUT,3)}}
  if(d==='crystal'){for(const[x,h,c]of[[60,90,'#e0aaff'],[90,60,'#c77dff'],[370,100,'#e0aaff'],[400,64,'#9d4edd'],[340,50,'#c77dff']]){ctx.beginPath();ctx.moveTo(x-14,300);ctx.lineTo(x-10,300-h);ctx.lineTo(x,300-h-14);ctx.lineTo(x+10,300-h);ctx.lineTo(x+14,300);ctx.closePath();fs(c,OUT,3);glow(x,300-h,24,'255,220,255',.35+.2*Math.sin(T*2+x))}}
  hills(262,10,th.mid,3);
- ctx.fillStyle=th.ground;ctx.fillRect(-10,288,LW+20,CY-288);
+ ctx.fillStyle=th.ground;ctx.fillRect(-90,288,LW+180,CY-288);
  if(d==='palm'){palm(34,300,.95,1);palm(420,300,.85,-1)}
  if(d==='fern'||d==='palm'){for(const x of[120,330]){ctx.save();ctx.translate(x,300);for(let i=0;i<5;i++){ctx.save();ctx.rotate(-1.2+i*.6+Math.sin(T+i)*.03);ell(0,-22,8,24);fs(i%2?'#52b788':'#40916c',OUT,2.4);ctx.restore()}ctx.restore()}}}
-function drawAwning(){const h=40;ctx.fillStyle='#fff4e0';ctx.fillRect(0,0,LW,h);for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#fff4e0':'#ff4d6d';ctx.fillRect(i*45,0,45,h)}
- for(let i=0;i<10;i++){ctx.beginPath();ctx.arc(i*45+22.5,h,22.5,0,Math.PI);fs(i%2?'#fff4e0':'#ff4d6d',OUT,3)}ctx.fillStyle=OUT;ctx.fillRect(0,h-1.5,LW,3);ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(0,0,LW,8)}
-function drawCounter(){rr(-20,CY-14,LW+40,26,12);fs(lg(0,CY-14,0,CY+12,'#e0a46a','#b06d3a'));ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(0,CY-10,LW,3);
- rr(-20,CY+10,LW+40,52,0);fs(lg(0,CY+10,0,CY+62,'#9c5b33','#6e3b1f'));ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=2;for(let x=30;x<LW;x+=56){ctx.beginPath();ctx.moveTo(x,CY+14);ctx.lineTo(x,CY+60);ctx.stroke()}}
-function drawKitchen(th){const y0=CY+60;ctx.fillStyle=lg(0,y0,0,690,th.wall[0],th.wall[1]);ctx.fillRect(-20,y0,LW+40,690-y0);
- ctx.fillStyle='rgba(120,70,30,.14)';for(let r=0;r<9;r++)for(let c=-1;c<8;c++){rr(c*66+(r%2)*33+4,y0+8+r*34,58,28,9);ctx.fill()}
- ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(-20,y0,LW+40,10);
- rr(-20,TRAY_Y+24,LW+40,18,6);fs(lg(0,TRAY_Y+24,0,TRAY_Y+42,'#c98652','#8b5a2b'));
+function drawAwning(){const h=40;ctx.fillStyle='#fff4e0';ctx.fillRect(-90,0,LW+180,h);for(let i=-2;i<12;i++){ctx.fillStyle=(i+20)%2?'#fff4e0':'#ff4d6d';ctx.fillRect(i*45,0,45,h)}
+ for(let i=-2;i<12;i++){ctx.beginPath();ctx.arc(i*45+22.5,h,22.5,0,Math.PI);fs((i+20)%2?'#fff4e0':'#ff4d6d',OUT,3)}ctx.fillStyle=OUT;ctx.fillRect(-90,h-1.5,LW+180,3);ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(-90,0,LW+180,8)}
+function drawCounter(){rr(-90,CY-14,LW+180,26,12);fs(lg(0,CY-14,0,CY+12,'#e0a46a','#b06d3a'));ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(-90,CY-10,LW+180,3);
+ rr(-90,CY+10,LW+180,52,0);fs(lg(0,CY+10,0,CY+62,'#9c5b33','#6e3b1f'));ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=2;for(let x=-82;x<LW+90;x+=56){ctx.beginPath();ctx.moveTo(x,CY+14);ctx.lineTo(x,CY+60);ctx.stroke()}}
+function drawKitchen(th){const y0=CY+60;ctx.fillStyle=lg(0,y0,0,690,th.wall[0],th.wall[1]);ctx.fillRect(-90,y0,LW+180,690-y0);
+ ctx.fillStyle='rgba(120,70,30,.14)';for(let r=0;r<9;r++)for(let c=-3;c<10;c++){rr(c*66+(r%2)*33+4,y0+8+r*34,58,28,9);ctx.fill()}
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(-90,y0,LW+180,10);
+ rr(-90,TRAY_Y+24,LW+180,18,6);fs(lg(0,TRAY_Y+24,0,TRAY_Y+42,'#c98652','#8b5a2b'));
  if(D.up.decor){ctx.save();ctx.globalAlpha=.55;ctx.strokeStyle='#9c3d1c';ctx.lineWidth=3;ctx.lineCap='round';const dx=225,dy=TRAY_Y+68;ctx.beginPath();ctx.ellipse(dx,dy,22,10,0,0,Math.PI*2);ctx.moveTo(dx+22,dy);ctx.lineTo(dx+40,dy-14);ctx.moveTo(dx-10,dy+10);ctx.lineTo(dx-12,dy+20);ctx.moveTo(dx+10,dy+10);ctx.lineTo(dx+12,dy+20);ctx.stroke();ctx.fillStyle='#c1440e';ctx.beginPath();ctx.arc(dx-70,dy,7,0,7);ctx.arc(dx+80,dy+6,6,0,7);ctx.fill();ctx.restore()}
- rr(-20,ST_Y+38,LW+40,24,8);fs(lg(0,ST_Y+38,0,ST_Y+62,'#adb5bd','#6c757d'));
- ctx.fillStyle=lg(0,690,0,LH,'#a66a45','#6e4128');ctx.fillRect(-20,690,LW+40,LH-690+EX+10);ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=2;for(let y=712;y<LH;y+=30){ctx.beginPath();ctx.moveTo(-20,y);ctx.lineTo(LW+20,y);ctx.stroke()}}
+ rr(-90,ST_Y+38,LW+180,24,8);fs(lg(0,ST_Y+38,0,ST_Y+62,'#adb5bd','#6c757d'));
+ ctx.fillStyle=lg(0,690,0,LH,'#a66a45','#6e4128');ctx.fillRect(-90,690,LW+180,LH-690+EX+10);ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=2;for(let y=712;y<LH;y+=30){ctx.beginPath();ctx.moveTo(-90,y);ctx.lineTo(LW+90,y);ctx.stroke()}}
 
 /* ============ Dibujo: estaciones ============ */
 function stoneBox(x,y){rr(x-46,y-30,92,70,16);fs(lg(0,y-30,0,y+40,'#9aa5b4','#5c677d'));ctx.fillStyle='rgba(255,255,255,.18)';rr(x-40,y-24,80,6,3);ctx.fill()}
@@ -667,7 +684,7 @@ function render(){
  if(drag&&drag.moved&&trays[drag.i]){const P=PL(),its=trays[drag.i].items;ctx.save();ctx.translate(drag.x,drag.y-30);ctx.rotate(Math.sin(T*10)*.05);ctx.fillStyle='rgba(0,0,0,.2)';ell(0,14,50,20);ctx.fill();ell(0,0,54,28);fs(lg(0,-28,0,28,P.c[0],P.c[1]));its.forEach((it,k)=>drawItem(it.type,it.type==='meat'||it.type==='egg'?'cooked':'',(k-(its.length-1)/2)*24,-8,.8));ctx.restore();const y=drag.y-EX;if(y<CY+20){const c=custs.filter(c=>c.state==='wait').sort((a,b)=>Math.abs(SLOTS[a.slot]-drag.x)-Math.abs(SLOTS[b.slot]-drag.x))[0];if(c&&Math.abs(SLOTS[c.slot]-drag.x)<80){ctx.lineWidth=5;ctx.strokeStyle='rgba(56,176,0,.8)';ell(SLOTS[c.slot],A(CY-100),70,90);ctx.stroke()}}}
  const h=hint();if(h){if(h[0]!=null)drawHand(h[0],A(h[1]));const hy=h[0]!=null?A(h[1])-58:A(TRAY_Y+80);ctx.font='700 16px Fredoka';const w=ctx.measureText(h[2]).width+28,hx=clamp(h[0]??225,w/2+6,LW-w/2-6);rr(hx-w/2,hy-17,w,34,17);fs('#fff',OUT,3);txt(h[2],hx,hy,16,OUT,{stroke:null})}
  drawAwning();if(state==='play'||state==='closing'||state==='pause')drawHUD();
- if(state==='menu'||state==='intro'){ctx.save();ctx.translate(225,24);txt('DINO CHEF',0,0,22,'#fff',{ff:'Lilita One',font:'400',lw:7});ctx.restore()}}
+ if(state==='intro'){ctx.save();ctx.translate(225,24);txt('DINO CHEF',0,0,22,'#fff',{ff:'Lilita One',font:'400',lw:7});ctx.restore()}}
 
 /* ============ Audio ============ */
 let AC=null,master=null,sizz=null;
@@ -704,7 +721,7 @@ setInterval(()=>{if(!AC)return;if(sizz)sizz.gain.setTargetAtTime(state==='play'&
 /* ============ Pantallas ============ */
 function showOv(id){['menu','intro','pauseOv','results'].forEach(x=>$('#'+x).hidden=x!==id)}
 function refreshMenu(){$('#bPlay').textContent='Jugar · Día '+D.day;$('#mCoins').textContent=D.coins;setMute()}
-function setMute(){const s='Sonido: '+(D.muted?'no':'sí');$('#bMute').textContent=s;$('#bMute2').textContent=s;if(master)master.gain.value=D.muted?0:.9}
+function setMute(){const s='Sonido: '+(D.muted?'no':'sí');$('#bMute').textContent=D.muted?'Sonido: no':'Sonido: sí';$('#bMute2').textContent=s;if(master)master.gain.value=D.muted?0:.9}
 function menuScene(){state='menu';day=Math.max(1,Math.min(D.day,8));setupKitchen();custs=[];tweens=[];texts=[];['trici','estus','bronti'].forEach((sp,i)=>custs.push({sp,slot:i,order:[],pat:1,patMax:1,state:'menu',t:0,ox:0,hop:0,seed:i*2.1}));showOv('menu');refreshMenu()}
 function intro(d){audio();day=d;state='intro';setupKitchen();custs=[];const nv=NOVEL[d];$('#iTitle').textContent='DÍA '+d;$('#iNew').hidden=!nv;$('#iNew').textContent=nv?nv[0]:'';
  $('#iText').textContent=nv?nv[1]:'Más clientes y pedidos más grandes. ¡A por las tres estrellas!';
