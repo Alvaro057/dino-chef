@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#1b4332">
 <title>Dino Chef</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: juego de móvil cartoon, alegre, jugoso, recompensa constante
@@ -106,6 +107,10 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
 .codebox{font:700 5cqw 'Fredoka';letter-spacing:.04em;white-space:nowrap;background:#fff;border:.8cqw solid var(--d);border-radius:4cqw;padding:3cqw 4cqw;box-shadow:0 1cqw 0 var(--d);user-select:all;-webkit-user-select:all}
 .cin{width:100%;font:700 4.6cqw 'Fredoka';text-align:center;text-transform:uppercase;border:.8cqw solid var(--d);border-radius:4cqw;padding:3cqw;min-height:48px;background:#fff;color:var(--d)}
 .cin:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.acct{width:100%;background:#fff;border:.8cqw solid var(--d);border-radius:5cqw;box-shadow:0 1cqw 0 var(--d);padding:4cqw;display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+.gbtn{background:#fff;color:#3c4043;text-shadow:none;font-weight:600}
+.gdot{width:5cqw;height:5cqw;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);box-shadow:inset 0 0 0 1.3cqw #fff;flex:none}
+.choice{display:flex;flex-direction:column;gap:2.4cqw;align-items:center;background:#fff6e0;border-radius:4cqw;padding:3cqw}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -173,6 +178,14 @@ body{background:radial-gradient(circle at 20% 15%,#40916c 0,transparent 40%),rad
    <div class="sh-h"><h2 id="cT">Mi partida</h2><button class="x" id="bCloseC" aria-label="Cerrar">×</button></div>
    <div class="cbody">
     <span class="cloudst chip">Conectando…</span>
+    <div class="acct" id="acct">
+     <p id="aTxt"><b>Vincula tu cuenta de Google</b> y recupera tu partida en cualquier dispositivo solo con iniciar sesión.</p>
+     <button class="btn gbtn" id="bGoogle"><span class="gdot"></span>Continuar con Google</button>
+     <button class="btn w" id="bLogout" hidden style="font-size:3.6cqw;padding:2cqw 4cqw">Cerrar sesión</button>
+     <div id="aChoice" hidden class="choice"><p id="aChTxt"></p><div class="row"><button class="btn" id="bUseAcct">La de mi cuenta</button><button class="btn t" id="bUseDev">La de este dispositivo</button></div></div>
+     <p class="note" id="aMsg" role="status"></p>
+    </div>
+    <hr>
     <p>Tu progreso se guarda solo en la nube. Para seguir jugando en otro móvil u ordenador, apunta este código y cárgalo allí.</p>
     <div class="codebox" id="cCode">DINO-…</div>
     <button class="btn" id="bCopy">Copiar código</button>
@@ -698,6 +711,31 @@ $('#shBody').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return
 $('#fxOk').onclick=closeFx;$('#fxEq').onclick=()=>{if(fx.w.k==='th')D.theme=fx.w.o.id;else D.plate=fx.w.o.id;save();closeFx()};
 $('#bMute').onclick=$('#bMute2').onclick=()=>{audio();D.muted=!D.muted;save();setMute()};
 $('#bResume').onclick=resume;
+/* ---- Cuenta de Google ---- */
+let sb=null,acctUser=null,acctPending=null;
+function acctUI(){const u=acctUser;$('#bGoogle').hidden=!!u;$('#bLogout').hidden=!u;
+ $('#aTxt').innerHTML=u?`<b>Cuenta vinculada</b><br>${String(u.email||'Google').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`:'<b>Vincula tu cuenta de Google</b> y recupera tu partida en cualquier dispositivo solo con iniciar sesión.';
+ document.querySelectorAll('.cloudst').forEach(e=>{e.dataset.acct=u?'1':''})}
+async function linkAccount(user){acctUser=user;acctUI();
+ try{const{data,error}=await sb.from('account_links').select('code').eq('user_id',user.id).maybeSingle();if(error)throw error;
+  if(!data){const r=await sb.from('account_links').insert({user_id:user.id,code:D.code});if(r.error)throw r.error;await cloudSave();$('#aMsg').textContent='¡Listo! Tu progreso está vinculado a tu cuenta.';return}
+  if(data.code===D.code){$('#aMsg').textContent='';return}
+  const rem=await rpc('load_progress',{p_code:data.code});
+  if(!rem||!rem.data){await sb.from('account_links').update({code:D.code}).eq('user_id',user.id);await cloudSave();return}
+  acctPending={code:data.code,data:rem.data};
+  $('#aChTxt').textContent=`Tu cuenta ya tiene una partida (día ${rem.data.day||1}, ${rem.data.coins||0} monedas). En este dispositivo tienes otra (día ${D.day}, ${D.coins} monedas). ¿Cuál quieres conservar?`;
+  $('#aChoice').hidden=false;$('#cCode').textContent=D.code;$('#cloudM').hidden=false}catch(e){$('#aMsg').textContent='No se pudo vincular la cuenta. Inténtalo de nuevo.'}}
+$('#bUseAcct').onclick=()=>{if(!acctPending)return;applyRemote(acctPending.data,acctPending.code);acctPending=null;$('#aChoice').hidden=true;$('#cCode').textContent=D.code;$('#aMsg').textContent='Partida de tu cuenta cargada.';sfx('buy');menuScene()};
+$('#bUseDev').onclick=async()=>{if(!acctPending||!acctUser)return;const r=await sb.from('account_links').update({code:D.code}).eq('user_id',acctUser.id);if(r.error){$('#aMsg').textContent='No se pudo guardar. Inténtalo de nuevo.';return}acctPending=null;$('#aChoice').hidden=true;await cloudSave();$('#aMsg').textContent='Tu cuenta usa ahora la partida de este dispositivo.';sfx('buy')};
+$('#bGoogle').onclick=async()=>{audio();if(!sb){$('#aMsg').textContent='No se pudo cargar el inicio de sesión. Revisa tu conexión.';return}
+ $('#aMsg').textContent='Abriendo Google…';save(true);await cloudSave();
+ const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+ if(error)$('#aMsg').textContent=/not enabled|provider/i.test(error.message)?'El inicio de sesión con Google aún no está activado.':'No se pudo abrir Google. Inténtalo de nuevo.'};
+$('#bLogout').onclick=async()=>{if(sb)await sb.auth.signOut();acctUser=null;acctUI();$('#aMsg').textContent='Sesión cerrada. Tu progreso sigue guardado en este dispositivo y en tu cuenta.'};
+function initAuth(){if(!window.supabase||!window.supabase.createClient){acctUI();return}
+ sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+ sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;if(u&&(!acctUser||acctUser.id!==u.id)){setTimeout(()=>linkAccount(u),0);if(ev==='SIGNED_IN'&&/[?&]code=/.test(location.search)){history.replaceState(null,'',location.pathname);$('#cloudM').hidden=false;$('#cCode').textContent=D.code}}if(!u){acctUser=null;acctUI()}});
+ acctUI()}
 let pendingCode=null,pendingData=null;
 $('#bCloud').onclick=()=>{audio();$('#cCode').textContent=D.code||'—';$('#cMsg').textContent='';$('#cConfirm').hidden=true;$('#cIn').value='';$('#cloudM').hidden=false;sfx('pop')};
 $('#bCloseC').onclick=()=>$('#cloudM').hidden=true;$('#cloudM').addEventListener('click',e=>{if(e.target.id==='cloudM')$('#cloudM').hidden=true});
@@ -718,7 +756,7 @@ function resize(){const fr=$('#frame'),iw=innerWidth,ih=innerHeight;let w,h;
  fr.style.width=w+'px';fr.style.height=h+'px';DPR=Math.min(2.5,devicePixelRatio||1);cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);
  SC=w/LW;OX=0;if(h/SC<800){SC=h/800;OX=(w/SC-LW)/2}LH=Math.min(1000,h/SC);EX=Math.max(0,LH-800)*.5}
 addEventListener('resize',resize);resize();
-menuScene();cloudInit();
+menuScene();cloudInit().finally(()=>{if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth)});
 if(document.fonts)document.fonts.ready.then(()=>{});
 let last=performance.now();
 function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;T+=dt;
