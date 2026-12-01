@@ -402,6 +402,30 @@ button.hb:active{transform:translateY(2px)}
  .xpb{width:24px}.capt{font-size:13px!important}.capt.rate{font-size:12px!important;margin-top:-4px}
  .inc{top:44px}.ie{width:46px!important;font-size:10px;padding:2px 1px 3px}.ie svg{width:18px}.ie .rl{font-size:8px!important}
 }
+/* móvil: paneles y carteles compactos */
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){
+ .ov{padding:max(24px,calc(var(--st) + 20px)) max(16px,var(--sr)) max(8px,var(--sb)) max(16px,var(--sl))!important}
+ .pane{width:min(620px,100%);margin-top:4px;max-height:calc(100% - 4px)!important;box-shadow:0 0 0 3px var(--ol),0 0 0 8px var(--wood),0 0 0 10px var(--ol),0 8px 0 10px rgba(0,0,0,.3),inset 0 0 0 3px #f6e3b4!important}
+ .pane header{margin:-18px auto 2px;padding:3px 20px!important;box-shadow:0 0 0 3px var(--ol),0 4px 0 3px #8a2f04,inset 0 2px 0 rgba(255,255,255,.4)!important}
+ .pane header::before,.pane header::after{width:14px;top:6px;box-shadow:0 0 0 3px var(--ol)}.pane header::before{left:-12px}.pane header::after{right:-12px}
+ .pane h2{font-size:16px!important}
+ .x2{width:34px!important;height:34px!important;font-size:22px!important;top:-12px!important;right:-12px!important}
+ #panel{padding:6px 10px 10px!important;font-size:14px}
+ .card{padding:8px 10px!important;margin-bottom:8px!important}.card h2{font-size:16px!important}
+ .card h3,.up h3,.pack h3,.info h3{font-size:14.5px!important}.hint,.muted,.card small,.pack p,.up p{font-size:12px!important;line-height:1.3}
+ .btn{min-height:36px!important;font-size:14px!important;padding:0 12px}.btn.s{min-height:32px!important;font-size:13px!important;padding:0 10px}
+ .stabs{gap:6px;margin-bottom:6px}.stabs .btn{min-height:32px!important}
+ .mgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.mbtn{padding:8px 6px;font-size:13px;gap:4px}.mbtn svg{width:24px;height:24px}
+ .pack .egg svg{width:40px;height:auto}
+ .tut{width:min(460px,calc(100% - 110px))!important;padding:5px 8px!important;gap:8px}.tut svg{width:34px!important}.tut p{font-size:12.5px!important;margin-bottom:3px!important}.tut .btn{min-height:30px!important;font-size:12px!important}.tut .skip{min-height:28px;font-size:12px}
+ .tut.t{top:max(46px,calc(var(--st) + 42px))}.tut.b{bottom:max(6px,calc(var(--sb) + 4px))}
+ .hatch{padding:6px 4px 4px}.hatch h2{font-size:17px!important;margin:0}.slots{margin:8px auto 6px!important}.slot{min-height:118px!important}
+ .wbx .card svg{width:40px}.wbl{gap:6px;margin:4px auto 8px}.wbl li{font-size:13px;padding:5px 10px}
+ .days{margin:6px 0!important}.day{font-size:10px}
+ .vbar{top:max(4px,var(--st))}
+ .slot{padding:6px 4px!important}.slot .win{padding:2px 0}.slot .win canvas{height:58px!important;width:auto!important}.slot b{margin:2px 0 1px}.slot .btn{margin-top:3px}.slot .tag{font-size:11px}.hatch .hint{margin:2px 0!important}.modal{background:rgba(8,18,14,.66)!important}
+}
+.tut.behind{display:none!important}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -1583,7 +1607,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">¡A jugar!</button></div>`}
 if(window.NP_SIM)window.__np={get S(){return S},upCost,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
-setInterval(()=>{hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick()},400);setInterval(save,5000);
+setInterval(()=>{hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick();$('#tut').classList.toggle('behind',S.tut===99&&!$('#ov').hidden)},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
 window.addEventListener('load',()=>{initCloud();setTimeout(()=>submitScore(false),4000);
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})});
