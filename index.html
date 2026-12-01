@@ -217,6 +217,12 @@ button.hb:active{transform:translateY(2px)}
 /* momentos para compartir */
 #mom img{display:block;max-width:100%;max-height:min(62vh,520px);margin:10px auto;box-shadow:0 0 0 4px #17403a;image-rendering:auto}
 .log{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:15px}.log small{color:var(--mute);white-space:nowrap}
+/* modo construcción */
+.dmb{position:absolute;z-index:12;left:50%;bottom:max(14px,calc(var(--sb) + 8px));transform:translateX(-50%);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fffaee;color:#1f2b1c;padding:8px 12px;box-shadow:0 -4px 0 #17403a,0 4px 0 #17403a,-4px 0 0 #17403a,4px 0 0 #17403a;max-width:calc(100% - 24px)}
+.dmb[hidden]{display:none}.dmb span{font-size:15px}
+.stabs{display:flex;gap:8px;margin:0 2px 10px}
+.decos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.decos .card{margin:2px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.decos canvas{background:#cfe6a8;box-shadow:0 0 0 2px #9cc46a}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
 .hb,.btn,.pane,.slot,.info,.card,.tag,.gbtn,.dx,.field input,.bar,.bar i,.toast,.slot .win,.row canvas,.lv i,.odds{border-radius:0!important}
 .hb{border:0!important;margin:3px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)!important}
@@ -241,6 +247,7 @@ button.hb:active{transform:translateY(2px)}
  <div class="tut b" id="tut" hidden></div>
  <div class="modal" id="dly" hidden></div>
  <div class="modal" id="mom" hidden></div>
+ <div class="dmb" id="dm" hidden></div>
  <div class="hud tl">
   <button class="hb" data-act="tab" data-t="huevos">Tienda</button>
   <button class="hb lvb" data-act="tab" data-t="obj" aria-label="Nivel y objetivos">Nv <span id="lvn">1</span><i class="xpb"><b id="xpb"></b></i><em id="objdot" hidden>!</em></button>
@@ -349,7 +356,9 @@ function earnC(x){S.c+=x;S.earn+=x;const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}
 if(S.z==null)S.z=0;if(!Array.isArray(S.zn))S.zn=[0];if(!S.zd)S.zd={};
 const allDinos=()=>{let a=S.dn;for(const k in S.zd)a=a.concat(S.zd[k]);return a};
 const rateOf=d=>d.g>=1?val(d)*.0006:0;
-const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r};
+const decoAll=()=>Object.values(S.deco||{}).flat();
+const decoMul=()=>1+Math.min(.6,decoAll().reduce((a,o)=>a+(DECOS.find(q=>q.id===o.t)?.prize?.1:.03),0));
+const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r*decoMul()};
 function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=Math.floor(S.acc);if(w>0){S.acc-=w;earnC(w)}}
 function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/gtOf(d.sp));if(d.g>=1&&!d.mu)mutate(d)}}
 /* al hacerse adulto, un dino normal puede mutar de color */
@@ -554,6 +563,47 @@ function bg(t){const c=cx;c.drawImage(BG,0,0);
  c.fillStyle=ZONES[S.z||0].th.lake[2];const gx=Math.round(LW*.66+Math.sin(t)*2);c.fillRect(gx,Math.round(LH*.535),3,1)}
 function wpos(d){const sp=SP[d.sp],fly=sp.a=='flyer',s=Math.min(W,H*1.45,640)/430*sp.z*(.45+.55*d.g)*(.78+.32*d.d)*.88;
  return{x:d.x*W,y:fly?H*(.1+.22*d.d)+45*s+Math.sin(T*1.4+d.id)*4:H*(.6+.34*d.d),s,fly}}
+/* ---------- decoración ---------- */
+const DECOS=[
+ {id:'nido',n:'Nido de paja',c:500,z:.7},{id:'roca',n:'Roca con musgo',c:800,z:.8},{id:'palmera',n:'Palmera',c:1500,z:1.1},
+ {id:'cartel',n:'Cartel del parque',c:3000,z:.9},{id:'huevo',n:'Huevo gigante',c:5000,z:.9},{id:'totem',n:'Tótem de piedra',c:8000,z:1},
+ {id:'huesos',n:'Esqueleto de T-rex',c:12000,z:1},{id:'fuente',n:'Fuente',c:20000,z:.95},
+ {id:'corona',n:'Corona de campeón',c:0,z:.85,prize:1},{id:'trofeo',n:'Trofeo semanal',c:0,z:.8,prize:1}];
+const DPAL=['#8a6a3a','#c8a060','#f4ead2','#e8dcc0','#9c9a88','#c9c6b4','#77766a','#4f8a32','#6fa941','#a0703a','#c8925a','#3b8f40','#2f7d3a','#5a4030','#7a5230','#c89060','#5a3a20','#c9a0dc','#8a7a68','#8a8a7a','#6a6a5e','#5f5f52','#57b5cc','#8fdbe8','#ffd43b','#e8a400','#e03131','#1c7ed6','#2f9e44','#ffffff'];
+if(!S.deco)S.deco={};
+function drawDeco(ctx,t){X=ctx;
+ if(t==='nido'){E(0,-6,26,9,0,'#8a6a3a');E(0,-9,22,7,0,'#c8a060');for(let i=0;i<7;i++)Ln(-18+i*6,-12,-14+i*6,-4,1.5,'#8a6a3a');E(-7,-15,5,6.5,0,'#f4ead2');E(5,-16,5,6.5,0,'#e8dcc0');E(-1,-13,5,6,0,'#f4ead2')}
+ else if(t==='roca'){E(0,-14,22,15,0,'#9c9a88');E(-5,-18,14,9,0,'#c9c6b4');E(7,-8,13,7,0,'#77766a');E(-3,-27,12,4,0,'#4f8a32');E(8,-25,6,3,0,'#6fa941')}
+ else if(t==='palmera'){Qd(0,0,-7,-32,6,-64,7,'#a0703a');for(let i=1;i<8;i++){const y=-i*8;Ln(-3+(i>4?2:0),y,3+(i>4?2:0),y-1,1.5,'#c8925a')}
+  for(const[a,b,c2]of[[-34,-56,-46],[34,-58,-44],[-24,-76,-70],[24,-78,-70],[0,-80,-82]])Qd(6,-64,6+a*.5,c2,6+a,b,5,'#3b8f40');E(3,-61,3,3,0,'#5a4030');E(9,-60,3,3,0,'#5a4030')}
+ else if(t==='cartel'){Ln(-18,0,-18,-34,4,'#7a5230');Ln(18,0,18,-34,4,'#7a5230');P('#c89060',-28,-50,28,-50,28,-26,-28,-26);P('#a0703a',-28,-28,28,-28,28,-26,-28,-26);
+  E(2,-38,9,4.5,0,'#5a3a20');E(11,-42,4,3,0,'#5a3a20');Ln(-6,-37,-14,-34,2.5,'#5a3a20');Ln(0,-34,0,-31,2,'#5a3a20');Ln(5,-34,5,-31,2,'#5a3a20')}
+ else if(t==='huevo'){E(0,-3,20,4,0,'#8a6a3a');E(0,-26,17,24,0,'#f4ead2');E(-6,-32,4,5,0,'#c9a0dc');E(7,-18,5,4,0,'#c9a0dc');E(4,-42,3,3,0,'#c9a0dc');
+  Ln(-15,-28,-8,-24,1.5,'#8a7a68');Ln(-8,-24,-4,-29,1.5,'#8a7a68');Ln(-4,-29,2,-25,1.5,'#8a7a68')}
+ else if(t==='totem'){P('#8a8a7a',-12,0,12,0,12,-20,-12,-20);P('#6a6a5e',-11,-20,11,-20,11,-40,-11,-40);P('#8a8a7a',-10,-40,10,-40,10,-58,-10,-58);P('#5f5f52',-4,-58,4,-58,0,-66);
+  for(const y of[-12,-32,-50]){E(-5,y,2.5,2,0,'#f4ead2');E(5,y,2.5,2,0,'#f4ead2');Ln(-4,y+5,4,y+5,1.5,'#5f5f52')}}
+ else if(t==='huesos'){Ln(-36,-8,18,-10,3,'#f4ead2');for(let i=0;i<6;i++)Qd(-24+i*7,-9,-22+i*7,-24,-17+i*7,-9,2.2,'#e8dcc0');Ln(-36,-8,-52,-4,2,'#e8dcc0');
+  E(27,-11,10,7,0,'#f4ead2');E(30,-12,2,2,0,'#5a4030');P('#f4ead2',32,-7,40,-6,36,-3);for(const q of[-26,8])Ln(q,-9,q-3,-1,2,'#e8dcc0')}
+ else if(t==='fuente'){E(0,-8,28,9,0,'#9c9a88');E(0,-11,24,6,0,'#57b5cc');P('#c9c6b4',-4,-11,4,-11,3,-34,-3,-34);E(0,-35,11,3,0,'#c9c6b4');Ln(0,-36,0,-50,2,'#8fdbe8');
+  E(-8,-42,1.5,1.5,0,'#8fdbe8');E(8,-40,1.5,1.5,0,'#8fdbe8');E(-12,-14,3,1,0,'#8fdbe8');E(10,-12,4,1,0,'#ffffff')}
+ else if(t==='corona'){P('#9c9a88',-16,0,16,0,13,-12,-13,-12);P('#ffd43b',-14,-12,14,-12,14,-22,-14,-22);P('#ffd43b',-14,-22,-14,-36,-7,-25,0,-40,7,-25,14,-36,14,-22);
+  P('#e8a400',-14,-14,14,-14,14,-12,-14,-12);E(0,-17,2.6,2.6,0,'#e03131');E(-8,-17,2,2,0,'#1c7ed6');E(8,-17,2,2,0,'#2f9e44')}
+ else if(t==='trofeo'){P('#9c9a88',-14,0,14,0,12,-8,-12,-8);P('#e8a400',-3,-8,3,-8,3,-18,-3,-18);P('#ffd43b',-13,-34,13,-34,8,-20,-8,-20);E(0,-34,13,3,0,'#ffd43b');
+  Ln(-13,-30,-18,-26,2.5,'#e8a400');Ln(13,-30,18,-26,2.5,'#e8a400');E(0,-27,3,3,0,'#ffffff')}}
+const DSPR=new Map();
+function decoSpr(t,sc){sc=Math.max(.05,Math.round(sc*28)/28);const key=t+'|'+sc;let o=DSPR.get(key);if(o)return o;if(DSPR.size>200)DSPR.clear();
+ const w=Math.ceil(120*sc)+8,h=Math.ceil(95*sc)+8,ox=Math.round(w/2),oy=h-4,c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d',{willReadFrequently:true});x.setTransform(sc,0,0,sc,ox,oy);drawDeco(x,t);x.setTransform(1,0,0,1,0,0);crisp(x,w,h,DPAL);
+ try{const im=x.getImageData(0,0,w,h),a=im.data,src=a.slice(),q=rgb(OUT),op=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&src[(j*w+i)*4+3]>0;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4;if(src[p+3])continue;if(op(i+1,j)||op(i-1,j)||op(i,j+1)||op(i,j-1)){a[p]=q[0];a[p+1]=q[1];a[p+2]=q[2];a[p+3]=255}}x.putImageData(im,0,0)}catch(e){}
+ o={c,ox,oy};DSPR.set(key,o);return o}
+function decoPos(o){const D=DECOS.find(q=>q.id===o.t)||DECOS[0],s=Math.min(W,H*1.45,640)/430*(.78+.32*o.d)*.88*D.z;return{x:o.x*W,y:H*(.6+.34*o.d),s}}
+let DM=false,dSel=null,dDrag=null;
+function decoUI(){const el=$('#dm');if(!DM){el.hidden=true;return}el.hidden=false;
+ el.innerHTML=`<span>Modo construcción: arrastra los objetos para colocarlos.</span>${dSel?`<button class="btn s" style="background:#c92a2a;box-shadow:none" data-act="decodel">Quitar (+${fmt(Math.round((dSel.pr||0)/2))})</button>`:''}<button class="btn s g" data-act="decodone">Listo</button>`}
+function buyDeco(id){const D=DECOS.find(q=>q.id===id),pr=D.c*ZONES[S.z].mul;if(S.c<pr)return;S.c-=pr;
+ const o={id:S.id++,t:id,x:.15+Math.random()*.7,d:Math.random()*.6,pr};(S.deco[S.z]||(S.deco[S.z]=[])).push(o);addXP(8);sfx('buy');
+ $('#ov').hidden=true;DM=true;dSel=o;decoUI();save();toast(D.n+' colocado. Arrástralo donde quieras')}
 /* ---------- personalidades y comportamientos ---------- */
 const PERS=['Curioso','Dormilón','Sociable','Juguetón','Tímido','Aventurero'];
 const ACTS={walk:'Paseando',idle:'Mirando el parque',sleep:'Durmiendo',play:'Jugando',social:'Buscando a un amigo',chat:'Charlando con un amigo',drink:'Bebiendo agua',explore:'Explorando el parque',flee:'Escondiéndose'};
@@ -598,8 +648,11 @@ function drawEmo(c,k,x,y){const[m,col]=EMO[k],w=m[0].length,h=m.length,bw=w+4,bh
 let last=performance.now();
 function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.05);last=now;T+=dt;grow(rdt);income(rdt);
  const c=cx,k=LW/W,ky=LH/H;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;if(!BG)resize();bg(T);
- const list=S.dn.slice().sort((a,b)=>(SP[a.sp].a=='flyer')-(SP[b.sp].a=='flyer')||a.d-b.d);
- for(const d of list){think(d,dt);const p=wpos(d),fly=p.fly,px=Math.round(p.x*k),py=Math.round(p.y*ky);
+ const list=S.dn.concat(S.deco[S.z]||[]).sort((a,b)=>((a.t?0:SP[a.sp].a=='flyer')-(b.t?0:SP[b.sp].a=='flyer'))||a.d-b.d);
+ for(const d of list){if(d.t){const q=decoPos(d),o=decoSpr(d.t,q.s*k),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);
+   if(DM&&dSel===d){c.fillStyle='#ffffff';const rx=Math.round(30*q.s*k)+3,ry=Math.max(2,Math.round(6*q.s*ky));for(let i=0;i<40;i+=2){const a=i/40*PI*2+T;c.fillRect(qx+Math.round(Math.cos(a)*rx),qy+Math.round(Math.sin(a)*ry),1,1)}}
+   c.drawImage(o.c,qx-o.ox,qy-o.oy);continue}
+  think(d,dt);const p=wpos(d),fly=p.fly,px=Math.round(p.x*k),py=Math.round(p.y*ky);
   if(!fly){c.fillStyle='rgba(30,60,20,.25)';const rx=Math.max(2,Math.round(24*p.s*k)),ry=Math.max(1,Math.round(4*p.s*ky));for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(1-(y/(ry+.5))**2));c.fillRect(px-w,py+y,2*w+1,1)}}
   if(sel===d.id){c.fillStyle='#ffffff';const rx=Math.round(32*p.s*k)+2,ry=Math.max(2,Math.round(7*p.s*ky)),cy=fly?Math.round((p.y-40*p.s)*ky):py;for(let i=0;i<40;i+=2){const a=i/40*PI*2+T;c.fillRect(px+Math.round(Math.cos(a)*rx),cy+Math.round(Math.sin(a)*ry),1,1)}}
   const f=fly?Math.floor((T+d.id)*8)%4:d.mv?Math.floor(d.ph/(PI/2))%4:d.st==='sleep'?Math.floor((T+d.id)*.6)%2:Math.floor((T+d.id)*2)%2,o=sprite(d.sp,d.v,p.s*k,d.face,d.mv,f,false),hp=d.hop>0?Math.round(Math.sin(d.hop/.35*PI)*9*p.s*ky):0;
@@ -623,7 +676,12 @@ function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.0
 let sparks=[];const spark=(x,y)=>sparks.push({x,y,t:.5});
 function pop(x,y,txt,h){const e=document.createElement('div');e.className='pop'+(h==='c'?' c':h?' h':'');e.style.left=x+'px';e.style.top=y+'px';e.textContent=txt;$('#fx').appendChild(e);setTimeout(()=>e.remove(),950)}
 const ROT=matchMedia('(orientation:portrait) and (pointer:coarse)');
+window.addEventListener('pointermove',e=>{if(!dDrag)return;const r=cv.getBoundingClientRect(),rt=ROT.matches,x=rt?e.clientY-r.top:e.clientX-r.left,y=rt?r.right-e.clientX:e.clientY-r.top;
+ dDrag.o.x=Math.max(.04,Math.min(.96,x/W));dDrag.o.d=Math.max(0,Math.min(1,(y/H-.6)/.34))});
+window.addEventListener('pointerup',()=>{if(dDrag){dDrag=null;save()}});
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.matches,x=rt?e.clientY-r.top:e.clientX-r.left,y=rt?r.right-e.clientX:e.clientY-r.top;let best=null,bs=-1,bp;
+ if(DM){let hit=null,bs=-1;for(const o of S.deco[S.z]||[]){const q=decoPos(o);if(Math.abs(x-q.x)<Math.max(28,45*q.s)&&y<q.y+12&&y>q.y-Math.max(40,90*q.s)&&o.d>bs){bs=o.d;hit=o}}
+  dSel=hit;dDrag=hit?{o:hit,rt}:null;decoUI();return}
  if(EV){const q=evPos();if(Math.hypot(x-q.x,y-(q.y-12))<44){evTap();return}}
  for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(36,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
  if(!best){sel=null;info();return}
@@ -642,9 +700,15 @@ function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
-let tab='huevos',dexZ=null;
+let tab='huevos',dexZ=null,shopT='egg';
 function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Mapa del parque',obj:'Nivel y objetivos'}[tab];
- if(tab=='huevos'){el.innerHTML=`<p class="hint"><b>Huevos de ${ZONES[S.z].n}.</b> Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.z!==S.z)return'';const t=p.w.reduce((a,b)=>a+b);
+ if(tab=='huevos'&&shopT==='deco'){const own=(S.deco[S.z]||[]).length;
+  el.innerHTML=`<div class="stabs"><button class="btn s" data-act="shopt" data-s="egg">Huevos</button><button class="btn s g" data-act="shopt" data-s="deco" aria-pressed="true">Decoración</button></div>
+  <p class="hint">Decora ${ZONES[S.z].n}: cada objeto da un 3% más de monedas a todo el parque (hasta un 60%). Bonus actual: +${Math.round((decoMul()-1)*100)}%.</p>
+  ${own?`<p style="margin:0 2px 10px"><button class="btn s g" data-act="decomode">Mover decoración (${own})</button></p>`:''}
+  <div class="decos">${DECOS.filter(q=>!q.prize).map(q=>{const pr=q.c*ZONES[S.z].mul;return `<div class="card"><canvas data-deco="${q.id}" data-w="96" data-h="80"></canvas><b>${q.n}</b><button class="btn s" data-act="buydeco" data-id="${q.id}" data-cost="${pr}">${COIN}${fmt(pr)}</button></div>`}).join('')}</div>`;
+  el.querySelectorAll('canvas[data-deco]').forEach(cn=>{const w=96,h=80,lw=48,lh=40;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,.42);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-3-o.oy))})}
+ else if(tab=='huevos'){el.innerHTML=`<div class="stabs"><button class="btn s g" data-act="shopt" data-s="egg" aria-pressed="true">Huevos</button><button class="btn s" data-act="shopt" data-s="deco">Decoración</button></div><p class="hint"><b>Huevos de ${ZONES[S.z].n}.</b> Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.z!==S.z)return'';const t=p.w.reduce((a,b)=>a+b);
   return `<div class="card pack"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}</h3><p>${p.d} Trae 3 huevos.</p>
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
   <div class="leg">${p.w.map((x,r)=>x?`<span style="--c:${RAR[r].c}">${RAR[r].n} ${Math.round(x/t*100)}%</span>`:'').join('')}</div></div>
@@ -933,11 +997,11 @@ function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove(
  el.innerHTML=`${NEKO}<div><p>${st.t}</p><div class="row2">${st.next?`<button class="btn s g" data-act="tutnext">${st.next}</button>`:''}<button class="skip" data-act="tutskip">Saltar tutorial</button></div></div>`;
  if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
 
-function goZone(n){if(n===S.z||!S.zn.includes(n))return;S.zd[S.z]=S.dn;S.dn=(S.zd[n]||[]).map(prep);delete S.zd[n];S.z=n;dexZ=null;sel=null;info();resize();save();render();hud()}
+function goZone(n){if(n===S.z||!S.zn.includes(n))return;DM=false;dSel=null;decoUI();S.zd[S.z]=S.dn;S.dn=(S.zd[n]||[]).map(prep);delete S.zd[n];S.z=n;dexZ=null;sel=null;info();resize();save();render();hud()}
 function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;sfx('coin');st().sold++;addXP(2+2*SP[S.dn[i].sp].r);const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
  pop(p.x,p.y-50*p.s,'+'+fmt(v));if(sel===id){sel=null;info()}save()}
 document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
- if(a=='tab'){tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0;if(S.tut===1&&tab=='huevos')tutGo(2);tutUI()}
+ if(a=='tab'){if(DM){DM=false;dSel=null;decoUI();save()}tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0;if(S.tut===1&&tab=='huevos')tutGo(2);tutUI()}
  else if(a=='closeov'){$('#ov').hidden=true;tutUI()}
  else if(a=='fs')fullscreen();
  else if(a=='login'){if(sb)sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(r=>{if(r.error)toast('No se pudo iniciar sesión')})}
@@ -949,6 +1013,11 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI();setTimeout(checkDaily,800)}}
  else if(a=='daily')claimDaily(+b.dataset.st);
  else if(a=='obj')claimObj(i);
+ else if(a=='shopt'){shopT=b.dataset.s;render()}
+ else if(a=='buydeco')buyDeco(b.dataset.id);
+ else if(a=='decomode'){$('#ov').hidden=true;DM=true;dSel=null;decoUI()}
+ else if(a=='decodone'){DM=false;dSel=null;decoUI();save()}
+ else if(a=='decodel'){if(dSel){const l=S.deco[S.z]||[];S.deco[S.z]=l.filter(o=>o!==dSel);earnC(Math.round((dSel.pr||0)/2));dSel=null;decoUI();save();toast('Objeto quitado')}}
  else if(a=='share')shareMom();
  else if(a=='closemom')$('#mom').hidden=true;
  else if(a=='photo'){$('#ov').hidden=true;setTimeout(()=>moment('Este es mi parque',`${ZONES[S.z].n} · nivel ${S.lv} · ${species()} especies`),120)}
