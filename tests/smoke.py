@@ -83,6 +83,7 @@ with sync_playwright() as p:
             u0 = sum(state()['up']); pg.click('.tnd.can'); pg.wait_for_timeout(200); pg.click('.tdet [data-act=up]'); pg.wait_for_timeout(200)
             assert sum(state()['up']) == u0 + 1, 'no se pudo gastar el punto de mejora'
             pg.click('.stabs [data-t=obj]'); pg.wait_for_timeout(200)
+        if not pg.is_visible('[data-act=obj][data-i="0"]') and pg.is_visible('.stabs [data-t=obj]'): pg.click('.stabs [data-t=obj]', force=True); pg.wait_for_timeout(300)
         c0 = state()['c']; pg.click('[data-act=obj][data-i="0"]'); pg.wait_for_timeout(200)
         assert 0 in state()['obj'] and state()['c'] > c0, 'no se pudo recoger el objetivo'
         pg.click('[data-act=closeov]')
