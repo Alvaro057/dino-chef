@@ -62,7 +62,12 @@ with sync_playwright() as p:
         pg.click('#inc [data-act=egg]', force=True); pg.wait_for_timeout(250)
         if shots: pg.screenshot(path=f'{shots}/{name}-abrirya.png')
         pg.click('[data-act=skip]', force=True); pg.wait_for_timeout(300)
-        pg.click('[data-act=openall]', force=True); pg.wait_for_timeout(300)
+        # Apertura épica: tocar el huevo hasta que se rompa
+        for _ in range(6):
+            if not pg.is_visible('[data-act=open]'): break
+            pg.click('[data-act=open]', force=True); pg.wait_for_timeout(200)
+        pg.wait_for_timeout(700)
+        assert not pg.is_visible('[data-act=open]'), 'el huevo no se rompió a toques'
         pg.click('[data-act=keep]', force=True); pg.wait_for_timeout(300)
         assert len(state()['dn']) == 4 and len(state()['inc']) == 2, 'abrir ya no funcionó'
         # Tocar el parque varias veces

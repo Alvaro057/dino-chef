@@ -326,6 +326,29 @@ button.hb:active{transform:translateY(2px)}
 .lvup span{display:inline-block;margin-top:14px;font-size:20px;font-weight:700;color:var(--ink);background:var(--panel);padding:8px 16px;box-shadow:0 0 0 3px var(--ol),0 5px 0 3px #c49a5a}
 /* monedas que vuelan */
 .fc{position:absolute;z-index:25;width:22px;height:22px;pointer-events:none;filter:drop-shadow(0 2px 0 var(--ol))}
+/* apertura épica */
+.slot.eg{animation:none!important}
+.eggw{position:relative;display:block;width:80px;filter:drop-shadow(0 0 6px var(--gl)) drop-shadow(0 0 2px var(--gl))}
+.eggw svg{display:block;width:80px;height:auto}.eggw .crk{position:absolute;inset:0;width:100%;height:auto}
+.slot.eg .eggw{animation:wob2 1.4s ease-in-out infinite}
+.slot.eg.g3 .eggw{animation:wob3 .9s steps(4) infinite;filter:drop-shadow(0 0 10px var(--gl)) drop-shadow(0 0 4px #fff)}
+.slot.eg.g4 .eggw{animation:wob3 .5s steps(4) infinite;filter:drop-shadow(0 0 14px var(--gl)) drop-shadow(0 0 6px #fff3a0)}
+.slot.eg.hit .eggw{animation:hit .25s steps(5),wob3 calc(.6s - .3s*var(--sh)) steps(4) .25s infinite}
+@keyframes wob2{50%{transform:rotate(-4deg) translateY(-2px)}}
+@keyframes wob3{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes hit{20%{transform:scale(1.25,.8)}50%{transform:rotate(-12deg) scale(1.1)}80%{transform:rotate(10deg)}}
+.slot.eg .tap{font-size:16px;font-weight:700}
+.flash{position:absolute;inset:0;z-index:40;background:#fff;pointer-events:none;animation:flash .45s ease-out forwards}.flash.big{background:radial-gradient(circle,#fff,#ffe066);animation-duration:.9s}
+@keyframes flash{from{opacity:.95}to{opacity:0}}
+.shard{position:absolute;z-index:41;width:8px;height:8px;pointer-events:none;box-shadow:0 0 0 2px #2b1a0e}
+.win.fresh canvas{animation:rise2 .5s cubic-bezier(.3,1.7,.5,1)}.win.lit canvas{animation:hop2 .9s steps(6)}
+@keyframes rise2{from{transform:scale(.3) translateY(20px)}}
+@keyframes hop2{20%{transform:translateY(-14px)}40%{transform:translateY(0)}60%{transform:translateY(-8px)}80%{transform:translateY(0)}}
+.roar{position:absolute;top:2px;right:6px;font-style:normal;font-weight:700;color:#fff;font-size:20px;text-shadow:2px 0 #2b1a0e,-2px 0 #2b1a0e,0 2px #2b1a0e,0 -2px #2b1a0e;animation:roar 1.2s ease-out forwards;opacity:0;animation-delay:.45s}
+@keyframes roar{0%{opacity:0;transform:scale(.4) rotate(-8deg)}20%{opacity:1;transform:scale(1.3) rotate(4deg)}80%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-10px)}}
+.win{position:relative}
+.nw.stamp{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) .55s both}
+@keyframes stamp{from{transform:translateX(-50%) scale(2.8) rotate(-14deg);opacity:0}to{transform:translateX(-50%) scale(1) rotate(-4deg);opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="app">
@@ -945,15 +968,30 @@ function eggUI(id){const e=S.inc.find(z=>z.id===id);if(!e)return;if(e.done<=Date
 function hatchUI(){const m=$('#modal'),h=S.hatch;$('#inc').style.visibility=h?'hidden':'';if(!h){m.hidden=true;return}m.hidden=false;const p=PACKS[h.p],ttl=h.eggs.length>3||h.eggs.some(e=>e.p!=null&&e.p!==h.p)?'¡Han nacido!':p.n;
  const keep=h.eggs.filter(e=>e.open&&!e.sold).length,all=h.eggs.every(e=>e.open),free=cap()-S.dn.length;
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="${ttl}"><h2>${ttl}</h2><p class="hint" style="margin:0">${all?'Elige a quién llevas al parque y a quién vendes.':'Toca cada huevo para abrirlo.'}</p>
- <div class="slots" style="grid-template-columns:repeat(${Math.min(3,h.eggs.length)},minmax(0,${h.eggs.length<3?'200px':'1fr'}));justify-content:center">${h.eggs.map((e,i)=>{if(!e.open)return `<button class="slot eg" data-act="open" data-i="${i}" aria-label="Abrir huevo">${egg(PACKS[e.p??h.p].e,PACKS[e.p??h.p].p,64)}<span class="tap">Tocar</span></button>`;
+ <div class="slots" style="grid-template-columns:repeat(${Math.min(3,h.eggs.length)},minmax(0,${h.eggs.length<3?'200px':'1fr'}));justify-content:center">${h.eggs.map((e,i)=>{if(!e.open){const r=SP[e.sp].r,need=TAPS[r],k=e.k||0;return `<button class="slot eg g${r}${k?' hit':''}" style="--gl:${RAR[r].c};--sh:${k/need}" data-act="open" data-i="${i}" aria-label="Abrir huevo">${r>=3?'<i class="rays"></i>':''}<span class="eggw">${egg(PACKS[e.p??h.p].e,PACKS[e.p??h.p].p,80)}${crackSVG(k/need)}</span><span class="tap">${need-k>1?`¡Toca ${need-k} veces!`:'¡Tócalo!'}</span></button>`}
   const sp=SP[e.sp],v=Math.round(bv(e.sp)*VAR[e.v].m*.2);
   const RBG=['linear-gradient(#b7c0a4,#7d8a6a)','linear-gradient(#7ee05a,#2f9e44)','linear-gradient(#6fb8ff,#1c7ed6)','linear-gradient(#d98cf0,#9c36b5)','linear-gradient(#ffe066,#f08c00)'];
-  return `<div class="slot rv" style="--rbg:${RBG[sp.r]}">${sp.r>=2||e.v?'<i class="rays"></i>':''}${e.nw?`<span class="nw">¡Nuevo en el Dinodex! +${fmt(e.nb||0)}</span>`:''}<div class="win"><canvas data-sp="${e.sp}" data-v="${e.v}" data-w="96" data-h="70"></canvas></div><b>${sp.n}</b>${sp.r>=2?`<span class="rban">¡${RAR[sp.r].n.toUpperCase()}!</span>`:''}<div>${tags(sp,e.v)}</div>
+  return `<div class="slot rv" style="--rbg:${RBG[sp.r]}">${sp.r>=2||e.v?'<i class="rays"></i>':''}${e.nw?`<span class="nw${e.fr?' stamp':''}">¡Nuevo en el Dinodex! +${fmt(e.nb||0)}</span>`:''}<div class="win${e.fr?' fresh':''}"><canvas data-sp="${e.sp}" data-v="${e.v}" data-w="124" data-h="90"${e.fr?' data-sil="1"':''}></canvas>${e.fr&&sp.r>=3?'<em class="roar">¡ROOAAR!</em>':''}</div><b>${sp.n}</b>${sp.r>=2?`<span class="rban">¡${RAR[sp.r].n.toUpperCase()}!</span>`:''}<div>${tags(sp,e.v)}</div>
   ${e.sold?'<span class="sold">Vendido</span>':`<button class="btn s g" data-act="hsell" data-i="${i}">${COIN}${fmt(v)}</button>`}</div>`}).join('')}</div>
  ${all?`<p class="warn">${keep>free?`Solo tienes ${free} hueco${free==1?'':'s'} libre${free==1?'':'s'}: vende ${keep-free} o amplía el parque.`:''}</p>
   <button class="btn" style="width:100%" data-act="keep" ${keep>free?'disabled':''}>${keep?`Llevar al parque (${keep})`:'Cerrar'}</button>`
   :`<button class="btn" style="width:100%" data-act="openall">Abrir todos</button>`}</div>`;
- fillThumbs(m)}
+ fillThumbs(m);
+ m.querySelectorAll('.win.fresh canvas').forEach(c=>setTimeout(()=>{c.dataset.sil='0';thumb(c,+c.dataset.sp,+c.dataset.v,false);c.parentNode.classList.add('lit')},420));h.eggs.forEach(e=>e.fr=0)}
+const TAPS=[1,2,3,4,5];
+function crackSVG(f){if(f<=0)return '';const L=[[[5,3],[6,4],[5,5]],[[4,6],[5,7],[7,5],[8,6],[6,6]],[[3,8],[4,9],[8,7],[9,8],[6,8],[7,9]],[[2,10],[3,11],[9,10],[8,11],[5,10],[6,11],[4,4],[7,3]]],n=Math.min(4,Math.ceil(f*4));
+ let r='';for(let k=0;k<n;k++)for(const[x,y]of L[k])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#2b1a0e"/>`;
+ if(f>=.75)for(const[x,y]of[[6,2],[2,7],[10,7],[6,12]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#fff3a0"/>`;
+ return `<svg class="crk" viewBox="0 0 12 15" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+function burst(el,col,r){const app=$('.app'),ar=app.getBoundingClientRect(),br=el.getBoundingClientRect(),rot=ROT.matches,
+  cx=rot?br.top-ar.top+br.height/2:br.left-ar.left+br.width/2,cy=rot?ar.right-br.right+br.width/2:br.top-ar.top+br.height/2;
+ const f=document.createElement('div');f.className='flash'+(r>=4?' big':'');app.appendChild(f);setTimeout(()=>f.remove(),r>=4?900:450);
+ for(let i=0;i<14+r*4;i++){const q=document.createElement('i');q.className='shard';q.style.background=i%3?col:'#ffffff';q.style.left=cx+'px';q.style.top=cy+'px';app.appendChild(q);
+  const a=Math.random()*Math.PI*2,d=60+Math.random()*120+r*20;q.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-40}px)) rotate(${Math.random()*360}deg)`,opacity:1,offset:.6},{transform:`translate(calc(-50% + ${Math.cos(a)*d*1.2}px),calc(-50% + ${Math.sin(a)*d+80}px)) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>q.remove()}}
+function tapEgg(i,btn){const e=S.hatch.eggs[i];if(!e||e.open)return;const r=SP[e.sp].r,need=TAPS[r];e.k=(e.k||0)+1;vib(12+e.k*6);
+ if(AC&&SND().f){const t=AC.currentTime+.01;noise(t,.07,.4+e.k*.1);tone(160+e.k*90,t,.12,'square',.4,FG,120+e.k*60)}
+ if(e.k<need){hatchUI();return}
+ const col=PACKS[e.p??S.hatch.p].e;burst(btn,col,r);e.fr=1;setTimeout(()=>{crack(i);hatchUI()},r>=4?260:160)}
 function crack(i,later){const e=S.hatch.eggs[i];if(e.open)return;e.open=true;const k=e.sp+'-'+e.v;sfx('crack');sfx(SP[e.sp].r>=4?'legend':SP[e.sp].r>=2||e.v?'rare':'');
  {const b=regDex(e.sp,e.v);if(b){e.nw=true;e.nb=b}}
  if(SP[e.sp].r>=3||e.v)vib([30,40,60]);if(SP[e.sp].r>=4){const a=$('.app');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}save()}
@@ -1233,7 +1271,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='sellall'){S.dn.filter(d=>d.g>=1).forEach(d=>sell(d.id));render()}
  else if(a=='close'){sel=null;info()}
  else if(a=='up'){const c=Math.round(UPS[i].b*UPS[i].k**S.up[i]);if(S.c>=c&&S.up[i]<UPS[i].max){S.c-=c;S.up[i]++;addXP(10);save();render();toast(UPS[i].n+' — nivel '+S.up[i])}}
- else if(a=='open'){b.classList.add('crack');vib(10);setTimeout(()=>{crack(i);hatchUI()},380)}
+ else if(a=='open')tapEgg(i,b);
  else if(a=='openall'){S.hatch.eggs.forEach((_,k)=>crack(k));hatchUI()}
  else if(a=='hsell'){const eg=S.hatch.eggs[i],v=Math.round(bv(eg.sp)*VAR[eg.v].m*.2);eg.sold=true;earnC(v);save();hatchUI();hud()}
  else if(a=='keep'){for(const eg of S.hatch.eggs){st().h++;if(SP[eg.sp].ss&&!eg.sold)ssn().eggs++;addXP(5*(SP[eg.sp].r+1))}for(const eg of S.hatch.eggs)if(!eg.sold)S.dn.push(prep({id:S.id++,sp:eg.sp,v:eg.v,g:0,x:.1+Math.random()*.8,d:Math.random(),pe:Math.random()*6|0,zm:SP[eg.sp].ss?ZONES[S.z].mul:0}));
