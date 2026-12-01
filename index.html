@@ -696,7 +696,7 @@ function fb(f,cx,cy,rx,ry,rot=0,path){const r=Math.max(rx,ry);ctx.fillStyle=f;ct
 const SPR={},SPR3=new Set(['rex','trici','bronti','ptera','raptor','estus','vip','bossJ','bossV','bossG','bossT','rayo','chispas','tanque','bruto']),SPRGL=['rex','trici','bronti','ptera','raptor','estus','tanque'];
 const PAT=new WeakMap();function pat(n,sc){const im=spr(n);if(!im)return null;let m=PAT.get(ctx);if(!m){m={};PAT.set(ctx,m)}if(!m[n]){const p=ctx.createPattern(im,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scale(sc));m[n]=p}return m[n]}
 function spr(n){let i=SPR[n];if(!i){i=new Image();i.decoding='async';i.src='sprites/'+n+'.webp';SPR[n]=i}return i.complete&&i.naturalWidth?i:null}
-for(const k of PROPS)spr(k);for(const k of SPR3){for(const m of['wait','happy','worry','angry'])spr(k+'_'+m)}for(const k of SPRGL)spr(k+'_gl');for(const k of['chest_madera','chest_plata','chest_oro','chest_madera_o','chest_plata_o','chest_oro_o','coin','tex_wall','tex_floor','tex_counter_0','tex_counter_1','tex_counter_2','tex_counter_3'])spr(k);
+for(const k of PROPS)spr(k);for(const k of SPR3){for(const m of['wait','happy','worry','angry'])spr(k+'_'+m)}for(const k of SPRGL)spr(k+'_gl');for(const t of THEMES)spr('scene_'+t.id);for(const k of['neko_idle','neko_happy','neko_shock','neko_worry','kenji_idle','kenji_happy','kenji_shock'])spr(k);for(const k of['chest_madera','chest_plata','chest_oro','chest_madera_o','chest_plata_o','chest_oro_o','coin','tex_wall','tex_floor','tex_counter_0','tex_counter_1','tex_counter_2','tex_counter_3'])spr(k);
 function drawDino(sp,mood,t,seed){
  if(SPR3.has(sp)){const im=spr(sp+'_'+(mood==='happy'||mood==='angry'||mood==='worry'?mood:'wait'))||spr(sp+'_wait');if(im){ctx.drawImage(im,-124,-165,248,248);return}}
  const S=SPECIES[sp],body=lg(0,-150,0,70,S.c,S.c2),blink=((t+seed)%3.3)<.13;if(S.shape)sp=S.shape;
@@ -743,6 +743,7 @@ function hills(y,amp,col,ph){ctx.beginPath();ctx.moveTo(-90,CY);for(let x=-90;x<
 function palm(x,y,s,fl){ctx.save();ctx.translate(x,y);ctx.scale(fl*s,s);ctx.strokeStyle=OUT;ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(10,-60,-6,-120);ctx.stroke();ctx.strokeStyle='#a5703f';ctx.lineWidth=9;ctx.stroke();
  const sw=Math.sin(T*1.2+x)*.05;for(let i=0;i<6;i++){ctx.save();ctx.translate(-6,-120);ctx.rotate(-Math.PI*.95+i*Math.PI/5.5+sw);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(30,-18,62,6);ctx.quadraticCurveTo(30,-2,0,0);fs(i%2?'#52b788':'#40916c',OUT,2.6);ctx.restore()}ell(-6,-118,7,7);fs('#7f4f24',OUT,2.4);ctx.restore()}
 function drawScene(th){
+ {const im=spr('scene_'+th.id);if(im){ctx.drawImage(im,-90,120,630,210);if(th.deco==='volcano'){for(let i=0;i<4;i++){const p=(T*.25+i/4)%1;ctx.globalAlpha=.55*(1-p);ell(225+p*30,152-p*90,10+p*22,9+p*18);ctx.fillStyle='#8d7f7a';ctx.fill();ctx.globalAlpha=1}}if(th.deco==='crystal')for(const x of[60,370,400]){glow(x,230,30,'255,220,255',.3+.2*Math.sin(T*2+x))}return}}
  hills(228,14,th.far,1);
  const d=th.deco;
  if(d==='volcano'){ctx.beginPath();ctx.moveTo(110,300);ctx.lineTo(195,175);ctx.lineTo(255,175);ctx.lineTo(340,300);ctx.closePath();fs('#7b2d26',OUT,3);rr(190,168,70,14,7);fs('#ff6b35',OUT,3);ctx.beginPath();ctx.moveTo(210,180);ctx.quadraticCurveTo(205,215,196,240);ctx.lineTo(208,240);ctx.quadraticCurveTo(220,210,222,180);fs('#ff9f1c',null);for(let i=0;i<4;i++){const p=(T*.25+i/4)%1;ctx.globalAlpha=.6*(1-p);ell(225+p*30,160-p*90,10+p*22,9+p*18);ctx.fillStyle='#8d7f7a';ctx.fill();ctx.globalAlpha=1}}
@@ -1535,7 +1536,7 @@ function humanFace(cx,cy,mood,t,o={}){const blink=((t+(o.ph||0))%3.1)<.12,sep=o.
  else if(mood==='worry'){ctx.beginPath();ctx.moveTo(cx-6,my+2);ctx.quadraticCurveTo(cx-3,my-2,cx,my+1);ctx.quadraticCurveTo(cx+3,my+4,cx+6,my);ctx.stroke()}
  else if(mood==='smug'){ctx.beginPath();ctx.moveTo(cx-6,my);ctx.quadraticCurveTo(cx+2,my+5,cx+8,my-3);ctx.stroke()}
  else{ctx.beginPath();ctx.moveTo(cx-5,my);ctx.quadraticCurveTo(cx,my+5,cx+5,my);ctx.stroke()}}
-function drawNeko(t,o={}){const mood=o.mood||'happy',pose=o.pose||'idle',b=Math.sin(t*3)*1.5;
+function drawNeko(t,o={}){const mood=o.mood||'happy',pose=o.pose||'idle',b=Math.sin(t*3)*1.5;{const k=mood==='shock'?'shock':mood==='worry'?'worry':(pose==='wave'||pose==='up'||(mood==='happy'&&pose!=='hip'&&pose!=='point'))?'happy':'idle',im=spr('neko_'+k);if(im){ctx.save();ctx.translate(0,b);ctx.drawImage(im,-121,-210,240,240);ctx.restore();return}}
  ctx.save();ctx.translate(0,b);
  rr(-34,-104,26,44,8);fs('#4cc9f0',OUT,2.6);ell(-24,-92,4,4);fs('#9bd645',OUT,1.4);star(-17,-74,4.5,'#ffd23f',OUT,1.2);ell(-28,-70,3.5,3.5);fs('#ff4d6d',OUT,1.2);
  rr(-14,-42,11,34,4);fs('#3d405b',OUT,2.6);rr(3,-42,11,34,4);fs('#3d405b',OUT,2.6);
@@ -1556,7 +1557,7 @@ function drawNeko(t,o={}){const mood=o.mood||'happy',pose=o.pose||'idle',b=Math.
  humanFace(0,-115,mood,t,{sep:12});
  if(o.sweat){const y=-142+Math.sin(t*6)*2;ctx.beginPath();ctx.moveTo(30,y-7);ctx.quadraticCurveTo(36,y+2,30,y+4);ctx.quadraticCurveTo(24,y+2,30,y-7);fs('#7fd1ff',OUT,2)}
  ctx.restore()}
-function drawKenji(t,o={}){const mood=o.mood||'idle',b=Math.sin(t*2.4)*1.2;ctx.save();ctx.translate(0,b);
+function drawKenji(t,o={}){const mood=o.mood||'idle',b=Math.sin(t*2.4)*1.2;{const im=spr('kenji_'+(mood==='shock'?'shock':mood==='happy'?'happy':'idle'));if(im){ctx.save();ctx.translate(0,b);ctx.drawImage(im,-133,-236,267,267);ctx.restore();return}}ctx.save();ctx.translate(0,b);
  rr(-15,-60,13,52,4);fs('#6c757d',OUT,2.6);rr(2,-60,13,52,4);fs('#6c757d',OUT,2.6);for(const s of[-1,1]){ell(s*10,-7,13,7);fs('#5c3d2e',OUT,2.6)}
  limb(-26,-140,-36,-80,11,'#f8f9fa');ell(-36,-80,6.5,6.5);fs(SKIN,OUT,2.4);
  rr(-30,-150,60,100,14);fs(lg(0,-150,0,-50,'#ffffff','#dee2e6'),OUT,3);ctx.beginPath();ctx.moveTo(-9,-150);ctx.lineTo(9,-150);ctx.lineTo(5,-60);ctx.lineTo(-5,-60);ctx.closePath();fs('#48cae4',OUT,2);drawTie(0,-142,.75,'#e63946');
@@ -1663,7 +1664,7 @@ function playStory(done,list){audio();storyList=list||STORY;storyDone=done||null
 function endStory(){if(!storyOn)return;storyOn=false;$('#story').hidden=true;if(storyList===STORY&&!D.story){D.story=true;save()}const f=storyDone;storyDone=null;if(f)wipe(f)}
 $('#story').addEventListener('click',e=>{if(e.target.closest('#stSkip'))return;if(storyT<.35)return;if(storyI<storyList.length-1)storyShow(storyI+1);else endStory()});
 $('#stSkip').onclick=e=>{e.stopPropagation();endStory()};
-function drawPortraits(){document.querySelectorAll('canvas.pt').forEach(c=>{if(c.dataset.ok)return;c.width=c.height=160;const g=c.getContext('2d');withCtx(g,()=>{ctx.save();const ch=c.dataset.ch;if(ch==='neko'){ctx.translate(80,80+122*1.05);ctx.scale(1.05,1.05);drawNeko(0,{mood:'smug'})}else if(ch==='kenji'){ctx.translate(80,80+180*.95);ctx.scale(.95,.95);drawKenji(0,{mood:'happy'})}else{ctx.translate(80,80+90*.9);ctx.scale(.9,.9);drawBruto(0,{mood:'happy',pan:false})}ctx.restore()});c.dataset.ok=1})}
+function drawPortraits(){document.querySelectorAll('canvas.pt').forEach(c=>{if(c.dataset.ok)return;c.width=c.height=160;const g=c.getContext('2d');withCtx(g,()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,160,160);ctx.save();const ch=c.dataset.ch;if(ch==='neko'){ctx.translate(80,80+(spr('neko_idle')?142:122)*1.05);ctx.scale(1.05,1.05);drawNeko(0,{mood:'smug'})}else if(ch==='kenji'){ctx.translate(80,80+180*.95);ctx.scale(.95,.95);drawKenji(0,{mood:'happy'})}else{ctx.translate(80,80+90*.9);ctx.scale(.9,.9);drawBruto(0,{mood:'happy',pan:false})}ctx.restore()});c.dataset.ok=spr(c.dataset.ch==='neko'?'neko_idle':c.dataset.ch==='kenji'?'kenji_idle':'bruto_wait')?1:''})}
 const TIPS={locM:['Esto es un negocio, no una ONG.','Los sueldos no se pagan solos, ¿eh?','Con Tanque en la puerta no se cuela ni el meteorito.','Más grande, más clientes… y más facturas.'],misM:['Tareas de hoy. Y sin excusas.','Si las cumples, hay paga extra.','Bruto dice que ya ha hecho las suyas. Mentira.'],shop:['Te traigo cosas del futuro. Sin garantía.','Cofres del año 3000. No preguntes de dónde.','Lo he arreglado yo. Funciona… casi siempre.']};
 for(const id in TIPS){const m=$('#'+id);new MutationObserver(()=>{if(!m.hidden){drawPortraits();const e=m.querySelector('.tipl p');if(e)e.textContent=pick(TIPS[id])}}).observe(m,{attributes:true,attributeFilter:['hidden']})}
 new MutationObserver(()=>{if(!$('#upTop').hidden)drawPortraits()}).observe($('#upTop'),{attributes:true,attributeFilter:['hidden']});
