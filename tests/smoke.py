@@ -85,9 +85,17 @@ with sync_playwright() as p:
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150); pg.click('[data-act=closeov]')
         # Todas las pantallas
         for t in ['manada', 'dex', 'mapa', 'obj', 'rank', 'cuenta', 'up', 'deco', 'inst']:
-            if t in ('rank', 'cuenta'): pg.click('[data-t=menu]'); pg.wait_for_timeout(200); pg.click(f'.mbtn[data-t={t}]')
-            elif t in ('up', 'deco', 'inst'): pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(200); pg.click(f'[data-act=shopt][data-s={t}]')
-            else: pg.click(f'.hud [data-t={t}]')
+            if t in ('rank', 'cuenta'):
+                pg.click('[data-t=menu]'); pg.wait_for_timeout(200)
+                if not pg.is_visible(f'.mbtn[data-t={t}]'): pg.click('[data-act=closeov]'); continue  # aún bloqueado por nivel
+                pg.click(f'.mbtn[data-t={t}]')
+            elif t in ('up', 'deco', 'inst'):
+                pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(200)
+                if not pg.is_visible(f'[data-act=shopt][data-s={t}]'): pg.click('[data-act=closeov]'); continue
+                pg.click(f'[data-act=shopt][data-s={t}]')
+            else:
+                if not pg.is_visible(f'.hud [data-t={t}]'): continue
+                pg.click(f'.hud [data-t={t}]')
             pg.wait_for_timeout(400)
             if shots: pg.screenshot(path=f'{shots}/{name}-{t}.png')
             pg.click('[data-act=closeov]')

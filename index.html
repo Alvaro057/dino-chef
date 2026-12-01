@@ -222,7 +222,7 @@ button.hb:active{transform:translateY(2px)}
 .stabs{display:flex;gap:8px;margin:0 2px 10px;flex-wrap:wrap}
 .decos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.decos .card{margin:2px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .decos canvas{background:#cfe6a8;box-shadow:0 0 0 2px #9cc46a}
-.ssb{position:relative;background:#c92a2a!important}.ssb em{position:absolute;top:-8px;right:-8px;background:#ffd43b;color:#3b2f1a;font-style:normal;width:18px;height:18px;line-height:18px;font-size:13px;text-align:center;box-shadow:0 0 0 2px #fff}.ssb em[hidden],.ssb[hidden]{display:none}
+.ssb{position:relative;background:#c92a2a!important}.ssb em{position:absolute;top:-8px;right:-8px;background:#ffd43b;color:#3b2f1a;font-style:normal;width:18px;height:18px;line-height:18px;font-size:13px;text-align:center;box-shadow:0 0 0 2px #fff}.ssb em[hidden],.ssb[hidden],.hb.ic[hidden]{display:none!important}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.mbtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;background:#6cc3b4;color:#fff;font-weight:700;font-size:17px;margin:4px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2)}.mbtn svg{width:34px;height:34px}
 .rg{font-size:12px;background:#17403a;color:#fff;padding:1px 6px;vertical-align:middle}.pack.lock{opacity:.85}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
@@ -368,7 +368,7 @@ button.hb:active{transform:translateY(2px)}
  </div>
  <div class="hud tr">
   <button class="hb ic ssb" data-act="tab" data-t="temp" id="ssb" aria-label="Temporada" title="Temporada" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h18v4h-1v8H4v-8H3zm8 0v12h2V9zM7.5 3.5C9 2.5 11 4 12 7c1-3 3-4.5 4.5-3.5S16.8 7.5 13 8h-2C7.2 7.5 6 4.5 7.5 3.5z"/></svg><em id="ssdot" hidden>!</em></button>
-  <button class="hb ic" data-act="tab" data-t="mapa" aria-label="Paisajes" title="Paisajes"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-.8v12.6l6 3V8.2z"/></svg></button>
+  <button class="hb ic" id="mapb" data-act="tab" data-t="mapa" aria-label="Paisajes" title="Paisajes"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-.8v12.6l6 3V8.2z"/></svg></button>
   <button class="hb ic" data-act="tab" data-t="manada" aria-label="Tu manada" title="Tu manada"><svg viewBox="0 0 24 24"><path d="M12 20c-3.5 0-5.5-1.9-5.5-4.1S9 12.3 12 12.3s5.5 1.4 5.5 3.6S15.5 20 12 20zM6.3 10.5a2 2.4 0 1 0 0-.1zM10 7a2 2.4 0 1 0 0-.1zM14 7a2 2.4 0 1 0 0-.1zM17.7 10.5a2 2.4 0 1 0 0-.1z" fill="currentColor"/></svg></button>
   <button class="hb ic" data-act="tab" data-t="dex" aria-label="Dinodex" title="Dinodex"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 5.5C5 4 8.5 4 11.2 6v14C8.5 18.3 5 18.3 2 19.6zM12.8 6C15.5 4 19 4 22 5.5v14.1c-3-1.3-6.5-1.3-9.2.4z"/></svg></button>
   <button class="hb ic" data-act="tab" data-t="menu" aria-label="Menú" title="Menú" id="acb"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg></button>
@@ -499,7 +499,7 @@ if(!S.inst)S.inst={};{const m={mirador:0,cafe:0,tienda:0};for(const k in S.inst)
 const instOf=z=>S.inst[z]||(S.inst[z]={mirador:0,cafe:0,tienda:0});
 const zoneDinos=z=>S.dn;
 function attr(z){const l=zoneDinos(z);if(!l.length)return 0;const vr=new Set(l.map(d=>d.sp)).size,rare=l.reduce((a,d)=>a+SP[d.sp].r+1+(d.v?2:0),0),dc=(S.deco[z]||[]).length;return Math.round((vr*8+rare*2+dc*4)*(1+.25*instOf(z).mirador))}
-const visitors=z=>Math.min(60,Math.floor(attr(z)/12));
+const visitors=z=>unl('vis')?Math.min(60,Math.floor(attr(z)/12)):0;
 const spend=z=>{const l=zoneDinos(z),avg=l.length?l.reduce((a,d)=>a+val(d),0)/l.length:0;return Math.max(1.5*tierMul(),avg*.004)*(1+.25*(instOf(z).cafe+instOf(z).tienda))*(1+.2*(S.up[7]||0))};
 const rateVis=()=>visitors(0)*spend(0)/60;
 const stars=z=>Math.max(1,Math.min(5,Math.floor(attr(z)/60)+1));
@@ -917,11 +917,11 @@ function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
-let tab='huevos',dexZ=null,shopT='egg';
+let tab='huevos',dexZ=null,shopT='egg';const shopOK=()=>({up:'mejoras',deco:'deco',inst:'vis'})[shopT];
 const MIC={mejoras: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>`, rank: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg>`, cuenta: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z"/></svg>`, fs: `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
-const stabs=()=>`<div class="stabs">${[['egg','Huevos'],['up','Mejoras'],['deco','Decoración'],['inst','Instalaciones']].map(([k,n])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${n}</button>`).join('')}</div>`;
-function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Paisajes',obj:'Nivel y objetivos',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
- if(tab=='huevos'&&shopT==='up'){el.innerHTML=stabs()+'<p class="hint">Mejoras para todo el parque: valen en todas las zonas.</p>'+UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=Math.round(u.b*u.k**lv);
+const stabs=()=>`<div class="stabs">${[['egg','Huevos'],['up','Mejoras','mejoras'],['deco','Decoración','deco'],['inst','Instalaciones','vis']].filter(q=>!q[2]||unl(q[2])).map(([k,n])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${n}</button>`).join('')}</div>`;
+function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Paisajes',obj:'Nivel y objetivos',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
+ if(tab=='huevos'&&shopT==='up'){el.innerHTML=stabs()+'<p class="hint">Mejoras para todo el parque.</p>'+UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=Math.round(u.b*u.k**lv);
   return `<div class="card up"><div><h3>${u.n}</h3><p>${u.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="up" data-i="${i}" data-cost="${cost}">${COIN}${fmt(cost)}</button>`}
   <div class="lv" style="grid-column:1/-1">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')}
  else if(tab=='huevos'&&shopT==='inst'){const z=0,I=instOf(z),v=visitors(z),st=stars(z);
@@ -961,13 +961,13 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
    ${here?'<b style="color:var(--leaf);white-space:nowrap">Puesto</b>':own?`<button class="btn s g" data-act="zone" data-z="${i}">Poner</button>`:(S.lv<z.lv?`<b class="muted" style="white-space:nowrap">Nivel ${z.lv}</b>`:`<button class="btn s" data-act="unlock" data-z="${i}" data-cost="${z.cost}">${COIN}${fmt(z.cost)}</button>`)}</div>`}).join('')}
  else if(tab=='obj')objUI(el);
  else if(tab=='temp')seasonUI(el);
- else if(tab=='menu'){el.innerHTML=`<div class="mgrid">${[['rank','Ranking semanal',MIC.rank],['cuenta',user?'Tu cuenta (conectada)':'Tu cuenta y nube',MIC.cuenta]].map(([t,n,ic])=>`<button class="mbtn" data-act="tab" data-t="${t}">${ic}<span>${n}</span></button>`).join('')}${document.fullscreenEnabled?`<button class="mbtn" data-act="fs">${MIC.fs}<span>Pantalla completa</span></button>`:''}</div>${`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`}${`<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
+ else if(tab=='menu'){el.innerHTML=`<div class="mgrid">${[...(unl('rank')?[['rank','Ranking semanal',MIC.rank]]:[]),['cuenta',user?'Tu cuenta (conectada)':'Tu cuenta y nube',MIC.cuenta]].map(([t,n,ic])=>`<button class="mbtn" data-act="tab" data-t="${t}">${ic}<span>${n}</span></button>`).join('')}${document.fullscreenEnabled?`<button class="mbtn" data-act="fs">${MIC.fs}<span>Pantalla completa</span></button>`:''}</div>${`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`}${`<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
   <button class="btn s" style="background:#8a8f7a;box-shadow:0 3px 0 #5e6352" data-act="reset" id="rs">Reiniciar partida</button></div></div>`}`}
  else if(tab=='rank')rankUI(el);
  else if(tab=='cuenta')acctUI(el);
  else{tab='menu';render();return}
  fillThumbs(el);hud()}
-function hud(){if(cDisp===null)cDisp=S.c;{const q=seasonNow();$('#ssb').hidden=!q;if(q)$('#ssdot').hidden=!SMIS.some((m,i)=>!ssn().got.includes(i)&&m[2]()>=m[1])}$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Parque: '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60,v=visitors(0);$('#rt').textContent=(r>0?'+'+fmt(Math.max(1,r))+' por minuto':'')+(v?` · ${v} visitantes`:'')}
+function hud(){if(cDisp===null)cDisp=S.c;{const q=S.lv>=2&&seasonNow();$('#ssb').hidden=!q;$('#mapb').hidden=!unl('paisaje');if(q)$('#ssdot').hidden=!SMIS.some((m,i)=>!ssn().got.includes(i)&&m[2]()>=m[1])}$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Parque: '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60,v=visitors(0);$('#rt').textContent=(r>0?'+'+fmt(Math.max(1,r))+' por minuto':'')+(v?` · ${v} visitantes`:'')}
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.c<+b.dataset.cost);
  if(tab=='manada'){for(const d of S.dn){const r=document.getElementById('r'+d.id);if(!r)continue;const b=r.querySelector('.bar');b.firstChild.style.width=d.g*100+'%';b.classList.toggle('full',d.g>=1);r.querySelector('.vl').textContent=fmt(val(d))}
   const n=S.dn.filter(d=>d.g>=1).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
@@ -1121,7 +1121,7 @@ document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.s
 const need=L=>Math.round(60*L**1.5);
 if(!S.stt)S.stt={h:0,pet:0,sold:0};
 if(S.lv==null){S.lv=1;S.xp=0;let x=Object.keys(S.dex).length*20+(S.stt.h||0)*5;while(x>=need(S.lv)){x-=need(S.lv);S.lv++}S.xp=x}
-function addXP(n){if(!(n>0))return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;
+function addXP(n){if(!(n>0))return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;{const L=S.lv;UNL.filter(q=>q.lv===L).forEach(q=>setTimeout(()=>{nekoSay(q.m);render()},3000))}
   const c=Math.max(150*S.lv,Math.round(rateTot()*60*3));earnC(c);
   if(S.lv%5===0){const pi=Math.max(0,PACKS.findIndex(p=>p.z===tierZ()&&p.t===1));buy(pi,true)}
   {const L=S.lv,txt=`+${fmt(c)} monedas${L%5===0?' y un huevo':''}${ZONES.some(z=>z.lv===L)?' · ¡nuevos huevos en la Tienda!':''}`;setTimeout(()=>{levelBanner(L,txt);sfx('legend')},300)}}
@@ -1178,7 +1178,7 @@ function evTap(){const k=EV.k;let msg='',m=0;
  toast(msg||({meteoro:'Un trozo de meteorito: ',huellas:'Al final de las huellas había un fósil: ',fosil:'¡Un fósil! ',neko:'Neko: «¡Toma, jefe!» '}[k]+'+'+fmt(c)+' monedas'));
  const wasMet=k==='meteoro';EV=null;evNext=T+(150+Math.random()*210)*(1-.15*(S.up[9]||0));save();
  if(wasMet)setTimeout(()=>moment('¡Ha caído un meteorito en mi parque!','NekoPark'),900)}
-function drawEvent(c,dt){if(!EV){if(T>evNext&&S.tut===99&&!S.hatch&&!document.hidden)spawnEv();return}
+function drawEvent(c,dt){if(!EV){if(T>evNext&&S.tut===99&&unl('eventos')&&!S.hatch&&!document.hidden)spawnEv();return}
  const k=LW/W,ky=LH/H,E0=EV;E0.t-=dt;if(E0.t<=0&&!(E0.k==='meteoro'&&E0.f>0)){EV=null;evNext=T+(150+Math.random()*210)*(1-.15*(S.up[9]||0));return}
  let px=Math.round(E0.x*LW),py=Math.round(LH*(.58+.3*E0.d));const bob=Math.round(T*3)%2;
  const R=(col,x0,y0,w,h)=>{c.fillStyle=col;c.fillRect(x0,y0,w,h)};
@@ -1248,6 +1248,19 @@ function claimDaily(st){sfx('daily');addXP(15);const d=DAYS[(st-1)%7];S.daily={l
  if(d.egg!=null){const pi=Math.max(0,PACKS.findIndex(p=>p.z===tierZ()&&p.t===d.egg));if(!buy(pi,true)){const c=PACKS[pi].cost;earnC(c);toast(`Incubadora llena: te doy ${fmt(c)} monedas`)}else toast('¡'+PACKS[pi].n+' a la incubadora!')}
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
+/* ---------- sistemas que se abren poco a poco ---------- */
+const UNL=[{lv:2,k:'mejoras',m:'¡Jefe, ya puedes comprar Mejoras! Están en la Tienda y hacen que todo el parque vaya mejor.'},
+ {lv:2,k:'eventos',m:'A partir de ahora pasarán cosas en el parque: meteoritos, fósiles, huevos misteriosos… Cuando veas un «!», ¡tócalo!'},
+ {lv:3,k:'deco',m:'¡Ya puedes decorar! Tienda › Decoración. Cada objeto hace que el parque gane un poco más.'},
+ {lv:4,k:'rank',m:'Se ha abierto el ranking semanal (en el Menú). ¡A ver quién gana más monedas esta semana!'},
+ {lv:5,k:'vis',m:'¡Llegan los primeros visitantes! Pasean fuera de la valla y pagan monedas. Construye quioscos en Tienda › Instalaciones.'},
+ {lv:5,k:'paisaje',m:'¡Nuevos huevos de arena en la Tienda! Y ya puedes cambiar el paisaje del parque con el botón del mapa.'},
+ {lv:12,k:'z2',m:'¡Huevos de escarcha disponibles! Y un nuevo paisaje nevado en el mapa.'},{lv:20,k:'z3',m:'¡Huevos de magma disponibles y el paisaje del volcán! Esto se pone caliente.'}];
+const unl=k=>(S.lv||1)>=(UNL.find(q=>q.k===k)||{lv:0}).lv;
+const NQ=[];
+function nekoSay(t){NQ.push(t);if(NQ.length===1)nekoShow()}
+function nekoShow(){const el=$('#tut');if(!NQ.length){if(TUT[S.tut]==null)el.hidden=true;return}el.hidden=false;el.className='tut b';
+ el.innerHTML=`${NEKO}<div><p>${NQ[0]}</p><div class="row2"><button class="btn s g" data-act="nekook">¡Entendido!</button></div></div>`}
 /* ---------- tutorial: Neko, la guarda del parque ---------- */
 document.documentElement.style.setProperty('--neko',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 13" shape-rendering="crispEdges">'+['..XX........XX..','.XOOX.GGGG.XOOX.','.XOPXGGGGGGXPOX.','.XOOGGGYYGGGOOX.','.XGGGGGGGGGGGGX.','XOOOOOOOOOOOOOOX','XOOWWOOOOOOWWOOX','XOOWKOOOOOOWKOOX','XOOOOOOPPOOOOOOX','XOWOOOOXXOOOOWOX','.XOOOOOOOOOOOOX.','..XXOOOOOOOOXX..','....XXXXXXXX....'].map((r,y)=>[...r].map((ch,x)=>({X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'})[ch]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${({X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'})[ch]}"/>`:'').join('')).join('')+'</svg>')}")`);
 const NEKOMAP=['..XX........XX..','.XOOX.GGGG.XOOX.','.XOPXGGGGGGXPOX.','.XOOGGGYYGGGOOX.','.XGGGGGGGGGGGGX.','XOOOOOOOOOOOOOOX','XOOWWOOOOOOWWOOX','XOOWKOOOOOOWKOOX','XOOOOOOPPOOOOOOX','XOWOOOOXXOOOOWOX','.XOOOOOOOOOOOOX.','..XXOOOOOOOOXX..','....XXXXXXXX....'],NEKOCOL={X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'},NEKO=pix(NEKOMAP,NEKOCOL,64);
@@ -1261,7 +1274,7 @@ const TUT=[
  {t:'Cuando sean adultos darán monedas solos. Véndelos o quédatelos para completar el Dinodex, y amplía el parque en la Tienda, pestaña Mejoras. ¡El parque es tuyo!',next:'¡A jugar!',pos:'b'}];
 if(S.tut==null)S.tut=(!S.earn&&!S.dn.length&&!(S.inc||[]).length)?0:99;
 function tutGo(n){if(S.tut===99||n<=S.tut&&n!==0)return;S.tut=n;save();tutUI()}
-function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));const el=$('#tut'),st=TUT[S.tut];if(!st){el.hidden=true;return}
+function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));const el=$('#tut'),st=TUT[S.tut];if(!st){if(NQ.length)nekoShow();else el.hidden=true;return}
  el.hidden=false;el.className='tut '+st.pos;
  el.innerHTML=`${NEKO}<div><p>${st.t}</p><div class="row2">${st.next?`<button class="btn s g" data-act="tutnext">${st.next}</button>`:''}<button class="skip" data-act="tutskip">Saltar tutorial</button></div></div>`;
  if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
@@ -1298,6 +1311,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&S.lv>=ZONES[z].lv&&!S.zn.includes(z)){addXP(100);S.c-=c;S.zn.push(z);sfx('daily');goZone(z);$('#ov').hidden=true;toast(`¡Nuevo paisaje: ${ZONES[z].n}!`)}}
  else if(a=='dexz'){dexZ=+b.dataset.z;render()}
  else if(a=='snd'){const k=b.dataset.k;SND()[k]=SND()[k]?0:1;sndSet();save();render();if(k==='f')sfx('coin')}
+ else if(a=='nekook'){NQ.shift();nekoShow()}
  else if(a=='tutskip'){S.tut=99;save();tutUI();setTimeout(checkDaily,800)}
  else if(a=='egg')eggUI(+b.dataset.id);
  else if(a=='eggall')openEggs(S.inc.filter(e=>e.done<=Date.now()));
