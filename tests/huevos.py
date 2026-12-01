@@ -7,7 +7,7 @@ with sync_playwright() as p:
     SP=pg.evaluate('window.__np.SP.map(q=>[q.n,q.a,q.ss||"",q.zo])');pg.close()
     th=[i for i,q in enumerate(SP) if q[1]=='theropod' and not q[2] and q[3]<=1][:4]
     dex={f'{i}-0':1 for i in th+list(range(0,12))}
-    st={'c':5e6,'dn':[],'dex':dex,'up':[0,0,0,0,5]+[0]*13,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':10,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'A','pipoG':1,'chs':['c2','c3'],'ps':{'id':f'{d.year}-{d.month}','p':900,'got':[]}}
+    st={'c':5e6,'dn':[],'dex':dex,'up':[0,0,0,0,5]+[0]*13,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':10,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'A','pipoG':1,'chs':['c2','c3','cn'],'ps':{'id':f'{d.year}-{d.month}','p':900,'got':[]}}
     pg=b.new_page(viewport={'width':844,'height':390},is_mobile=True,has_touch=True);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('window.NP_SIM=1;window.NP_HOUR=12;if(!sessionStorage.getItem("x")){sessionStorage.setItem("x",1);localStorage.setItem("dinovalle-v1",'+json.dumps(json.dumps(st))+')}')
     pg.goto('file:///home/claude/dino-chef/index.html');pg.wait_for_timeout(1500)
