@@ -244,6 +244,11 @@ button.hb:active{transform:translateY(2px)}
 .bar{box-shadow:0 0 0 2px var(--ld12)}
 
 /* ===== Interfaz v2: madera, pergamino y botones con relieve ===== */
+.toys{right:max(10px,var(--sr));top:50%;transform:translateY(-50%);flex-direction:column;gap:10px}.toys[hidden]{display:none}
+.toys .hb{position:relative}.toys .hb.on{background:linear-gradient(#ffe066 0 45%,#f2b705 45% 100%)!important;animation:bob 1s steps(2) infinite}
+.toys .hb i{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;background:#2b1a0e;color:#fff;padding:0 3px;text-shadow:none}.toys .hb i:empty{display:none}
+.toys .hb:disabled{filter:grayscale(.8) brightness(.8)}
+.fav{color:#ffcf3f;margin-left:4px}.ib{font-size:18px;padding:0 6px;min-height:32px;color:var(--ink)}
 .dxc{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;background:#2b1a0e;color:#ffcf3f;padding:0 4px;white-space:nowrap;text-shadow:none;pointer-events:none}
 .nextp{display:block!important}.nextp .bar{margin-top:6px}
 .objb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;width:min(300px,100%);margin-top:4px;padding:6px 10px;background:rgba(20,28,24,.66);color:#fff;font-size:14px;font-weight:600;box-shadow:0 0 0 3px #2b1a0e;pointer-events:auto}
@@ -361,9 +366,11 @@ button.hb:active{transform:translateY(2px)}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
+ <div class="hud toys" id="toys" hidden><button class="hb ic" data-act="toy" data-k="food" aria-label="Dar de comer" title="Dar de comer"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 3c3 0 6 2 6 5-2 0-4-1-5-3-1 2-1 3-1 4h-2c0-2 1-4 2-6zM7 10c2-1 4 0 5 1 1-1 3-2 5-1 3 2 3 7 0 10-2 2-3 2-5 1-2 1-3 1-5-1-3-3-3-8 0-10z"/></svg><i></i></button><button class="hb ic" data-act="toy" data-k="ball" aria-label="Lanzar la pelota" title="Lanzar la pelota"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M4 10c5 2 11 2 16 0M5 16c4-1 10-1 14 0" stroke="#2fae9f" stroke-width="2" fill="none"/></svg><i></i></button></div>
  <div class="tut b" id="tut" hidden></div>
  <div class="modal" id="dly" hidden></div>
  <div class="modal" id="mom" hidden></div>
+ <div class="modal" id="nmm" hidden></div>
  <div class="dmb" id="dm" hidden></div>
  <div class="lvup" id="lvup" hidden></div>
  <div class="hud tl">
@@ -492,7 +499,7 @@ function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;const first=!hasSp(i);
  if(fam(i)>1)setTimeout(()=>toast(`¡Familia completa! Los ${SP[i].n} valen ×1,5`),1400);return b}
 const prep=d=>{d.tx=d.x;d.td=d.d;d.face=Math.random()<.5?1:-1;d.ph=0;d.idle=Math.random()*3;d.cool=0;d.hop=0;d.mv=false;d.st=null;d.tm=Math.random()*3;if(d.pe==null)d.pe=d.id%6;return d};
 S.dn.forEach(prep);
-const minD=d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:+d.x.toFixed(3),d:+d.d.toFixed(3),mu:d.mu||0,pe:d.pe??d.id%6,fr:d.fr||0,zm:d.zm||0});
+const minD=d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:+d.x.toFixed(3),d:+d.d.toFixed(3),mu:d.mu||0,pe:d.pe??d.id%6,fr:d.fr||0,zm:d.zm||0,nm:d.nm||'',fav:d.fav?1:0});
 const ser=()=>({...S,dn:S.dn.map(minD),zd:Object.fromEntries(Object.entries(S.zd||{}).map(([k,l])=>[k,l.map(minD)]))});
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}}
 const wkId=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=t.getUTCFullYear();return y+'-'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
@@ -819,9 +826,23 @@ function drawVis(c,dt){for(const p of VIS){p.ph+=dt;if(p.st>0){p.st-=dt}else{p.x
   R('rgba(30,40,20,.25)',-2,0,5,1);R('#3a3a5a',-1,-4,1,4-f);R('#3a3a5a',1,-4,1,3+f);R(p.sh,-2,-8,5,4);R(p.sk,-1,-11,3,3);R(p.ha,-1,-12,3,1);if(p.hat){R('#f4ead2',-2,-12,5,1);R('#f4ead2',-1,-13,3,1)}
   if(p.st>0&&p.st%1<.12)R('#ffffff',p.v>0?2:-3,-10,2,2)}}
 const VCOM=['¡Qué {d} tan bonito!','Mamá, ¡quiero un {d}!','Este parque es lo mejor del verano.','¿Dónde está la cafetería?','¡Un {d}! Haré una foto.','¿Los {d} muerden?','Volveré con mis amigos.','El {d} me ha guiñado un ojo.'];
+/* ---------- juguetes: comida y pelota ---------- */
+let TOY=null,toyMode=null,toyCD={food:0,ball:0};
+function nameUI(d){const m=$('#nmm');m.hidden=false;m.innerHTML=`<div class="hatch" role="dialog" aria-label="Poner nombre"><h2>¿Cómo se llama tu ${SP[d.sp].n}?</h2><form class="field" style="justify-content:center;margin-top:12px" onsubmit="event.preventDefault();document.querySelector('[data-act=nmsave]').click()"><input id="nmi" maxlength="14" value="${esc(d.nm||'')}" placeholder="Nombre" aria-label="Nombre del dino" style="max-width:260px"><button type="button" class="btn g" data-act="nmsave" data-id="${d.id}">Guardar</button><button type="button" class="btn" data-act="nmclose">Cancelar</button></form></div>`;setTimeout(()=>{const i=$('#nmi');if(i)i.focus()},50)}
+function placeToy(k,x,y){const tx=Math.max(.06,Math.min(.94,x/W)),td=Math.max(0,Math.min(1,(y/H-.58)/.3));toyMode=null;toysUI();toyCD[k]=T+(k==='food'?20:30);
+ TOY={k,x:tx,d:td,t:k==='food'?25:20,n:4,vx:0,vd:0,h:k==='ball'?.8:0};sfx('pet');
+ const w=S.dn.filter(q=>!isFly(q)&&q.st!=='sleep').sort((a,b)=>Math.hypot(a.x-tx,a.d-td)-Math.hypot(b.x-tx,b.d-td));
+ if(k==='food')w.slice(0,4).forEach(q=>{setSt(q,'eat');q.st='eat';q.tm=20;emo(q,'!',1)});
+ else w.filter(q=>q.pe===3||q.pe===2||q.pe===5||Math.random()<.4).slice(0,4).forEach(q=>{q.st='chase';q.tm=20;emo(q,'note',1)})}
+function drawToy(c,dt){if(!TOY)return;TOY.t-=dt;if(TOY.t<=0||(TOY.k==='food'&&TOY.n<=0)){TOY=null;return}
+ if(TOY.k==='ball'){TOY.x=Math.max(.05,Math.min(.95,TOY.x+TOY.vx*dt));TOY.d=Math.max(0,Math.min(1,TOY.d+TOY.vd*dt));TOY.vx*=.97;TOY.vd*=.97;TOY.h=Math.max(0,TOY.h-dt*1.4)}
+ const px=Math.round(TOY.x*LW),py=Math.round(LH*(.58+.3*TOY.d)),R=(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(px+x,py+y,w,h)};
+ if(TOY.k==='food'){R('rgba(30,40,20,.25)',-6,0,13,2);R('#2f7d3a',-6,-3,13,3);R('#4f8a32',-4,-5,9,2);R('#e03131',-3,-6,3,3);R('#ffd43b',1,-6,3,3);R('#e03131',3,-4,2,2)}
+ else{const hy=Math.round(Math.abs(Math.sin(T*8))*TOY.h*10);R('rgba(30,40,20,.25)',-3,0,7,2);R('#2b1a0e',-3,-7-hy,7,7);R('#e03131',-2,-6-hy,5,5);R('#ffffff',-2,-6-hy,2,2);R('#ffffff',1,-3-hy,2,2)}}
+function toysUI(){document.querySelectorAll('.toys [data-k]').forEach(b=>{const k=b.dataset.k,cd=Math.max(0,toyCD[k]-T);b.classList.toggle('on',toyMode===k);b.disabled=cd>0;b.querySelector('i').textContent=cd>0?Math.ceil(cd)+'s':''})}
 /* ---------- personalidades y comportamientos ---------- */
 const PERS=['Curioso','Dormilón','Sociable','Juguetón','Tímido','Aventurero'];
-const ACTS={walk:'Paseando',idle:'Mirando el parque',sleep:'Durmiendo',play:'Jugando',social:'Buscando a un amigo',chat:'Charlando con un amigo',drink:'Bebiendo agua',explore:'Explorando el parque',flee:'Escondiéndose'};
+const ACTS={eat:'Comiendo',chase:'Jugando con la pelota',walk:'Paseando',idle:'Mirando el parque',sleep:'Durmiendo',play:'Jugando',social:'Buscando a un amigo',chat:'Charlando con un amigo',drink:'Bebiendo agua',explore:'Explorando el parque',flee:'Escondiéndose'};
 const isFly=q=>SP[q.sp].a=='flyer',clampX=x=>Math.max(.06,Math.min(.94,x)),emo=(d,k,t)=>{d.em=k;d.emT=t};
 function moveTo(d,dt,sp){const dx=d.tx-d.x,dd=d.td-d.d,dist=Math.hypot(dx,dd),v=sp*dt;if(dist<=v||dist<.001){d.x=d.tx;d.d=d.td;d.mv=false;return true}
  d.x+=dx/dist*v;d.d+=dd/dist*v;if(Math.abs(dx)>.002)d.face=dx>0?1:-1;d.mv=true;d.ph+=dt*9*sp/.035;return false}
@@ -846,6 +867,8 @@ function think(d,dt){d.hop=Math.max(0,d.hop-dt);if(d.emT>0)d.emT-=dt;
   case 'walk':case 'explore':if(moveTo(d,dt,d.st==='explore'||d.pe===5?.05:.035)){if(d.st==='explore'&&d.pe===0)emo(d,'?',2);d.tm=Math.min(d.tm,d.pe===0?2:0)}break;
   case 'flee':if(moveTo(d,dt,.09))d.tm=0;break;
   case 'drink':if(moveTo(d,dt,.04)&&!d.dr){d.dr=1;d.tm=3+Math.random()*2;emo(d,'drop',d.tm)}break;
+  case 'eat':if(!TOY||TOY.k!=='food'){d.tm=0;break}d.tx=clampX(TOY.x+(d.id%3-1)*.035);d.td=Math.max(0,Math.min(1,TOY.d+(d.id%2?.04:-.04)));if(moveTo(d,dt,.055)&&!d.dr){d.dr=1;d.tm=3;emo(d,'heart',3);if(d.g<1)d.g=Math.min(1,d.g+.04);addXP(1);TOY.n--}break;
+  case 'chase':if(!TOY||TOY.k!=='ball'){d.tm=0;break}d.tx=clampX(TOY.x);d.td=TOY.d;if(moveTo(d,dt,.06)){const a=Math.random()*6.28;TOY.vx=Math.cos(a)*.35;TOY.vd=Math.sin(a)*.5;TOY.h=.4;emo(d,'note',1.2);d.hop=.35}break;
   case 'play':d.mv=false;if(d.hop<=0&&Math.random()<dt*2.5){d.hop=.35;if(Math.random()<.4)d.face*=-1}break;
   case 'social':{const p=S.dn.find(q=>q.id===d.pt);if(!p){d.tm=0;break}d.tx=clampX(p.x-(p.x>d.x?.06:-.06));d.td=p.d;
    if(moveTo(d,dt,.04)){d.st='chat';d.tm=3+Math.random()*2;d.face=p.x>d.x?1:-1;emo(d,'heart',d.tm);
@@ -880,7 +903,7 @@ function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.0
   if(ph.night){if(VOLC){const vx=VOLC.x,vt=VOLC.top,tw=VOLC.tw;
    c.fillStyle=T%1<.5?'#ff8a3d':'#ffb347';c.fillRect(vx-tw+1,vt,2*tw-1,1);c.fillStyle='#ff6b2c';c.fillRect(vx-1,vt+1,2,Math.round(LH*.035))}
    for(const f of flies){f.p+=dt;const on=Math.sin(f.p*2.3)>.2;if(!on)continue;c.fillStyle='#d8ff6a';c.fillRect(Math.round((f.x+Math.sin(f.p*.4)*.03)*LW),Math.round((f.y+Math.cos(f.p*.5)*.02)*LH),1,1)}}}
- drawEvent(c,dt);
+ drawToy(c,dt);drawEvent(c,dt);
  {const wx=WXK;for(const q of WX){
    if(wx==='snow'){q.y+=q.v*dt;q.x+=Math.sin(T+q.v*90)*.0006;c.fillStyle='#ffffff'}
    else if(wx==='ash'){if(q.e){q.y-=q.v*dt*.8;c.fillStyle=T*3%1<.5?'#ff8a3d':'#ffc14d'}else{q.y+=q.v*dt*.5;c.fillStyle='#8a7a78'}}
@@ -902,6 +925,7 @@ window.addEventListener('pointermove',e=>{if(!dDrag)return;const r=cv.getBoundin
  dDrag.o.x=Math.max(.04,Math.min(.96,x/W));dDrag.o.d=Math.max(0,Math.min(1,(y/H-.58)/.3))});
 window.addEventListener('pointerup',()=>{if(dDrag){dDrag=null;save()}});
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.matches,x=rt?e.clientY-r.top:e.clientX-r.left,y=rt?r.right-e.clientX:e.clientY-r.top;let best=null,bs=-1,bp;
+ if(toyMode){placeToy(toyMode,x,y);return}
  if(DM){let hit=null,bs=-1;for(const o of S.deco[0]||[]){const q=decoPos(o);if(Math.abs(x-q.x)<Math.max(28,45*q.s)&&y<q.y+12&&y>q.y-Math.max(40,90*q.s)&&o.d>bs){bs=o.d;hit=o}}
   dSel=hit;dDrag=hit?{o:hit,rt}:null;decoUI();return}
  if(EV){const q=evPos();if(Math.hypot(x-q.x,y-(q.y-12))<44){evTap();return}}
@@ -917,15 +941,15 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
 let infoKey='';
 function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=true;sel=null;infoKey='';return}
  const sp=SP[d.sp],rem=(1-d.g)*gtOf(d.sp)/gmul();el.hidden=false;
- const key=d.id+'|'+d.v+'|'+(d.g>=1)+'|'+fam(d.sp);
+ const key=d.id+'|'+d.v+'|'+(d.g>=1)+'|'+fam(d.sp)+'|'+d.nm+'|'+d.fav;
  if(key===infoKey){const q=el.querySelector('.bar i');if(q)q.style.width=d.g*100+'%';const t=el.querySelector('#itm');if(t)t.textContent=d.g>=1?'¡Adulto! Ahora se vende por ×1,5':'Adulto en '+tfmt(rem);
   const a=el.querySelector('#iac');if(a)a.textContent=`${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}`;
   const v=el.querySelector('#ivl');if(v)v.textContent=fmt(sellVal(d));return}
  infoKey=key;
- el.innerHTML=`<div><h3>${sp.n}</h3><div style="margin:3px 0 6px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
+ el.innerHTML=`<div><h3>${d.nm?esc(d.nm)+' <small class="muted">'+sp.n+'</small>':sp.n}<button class="ib" data-act="fav" data-id="${d.id}" aria-label="Favorito" title="Favorito">${d.fav?'★':'☆'}</button><button class="ib" data-act="rename" data-id="${d.id}" aria-label="Poner nombre" title="Poner nombre">✎</button></h3><div style="margin:3px 0 6px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
  <small id="itm" style="color:var(--mute)">${d.g>=1?'¡Adulto! Ahora se vende por ×1,5':'Adulto en '+tfmt(rem)}</small>
  <small id="iac" style="display:block;color:var(--mute)">${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}</small></div>
- <div class="field" style="justify-content:flex-end"><button class="btn s g" data-act="photodino" data-id="${d.id}" aria-label="Compartir este dino">Foto</button><button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span id="ivl">${fmt(sellVal(d))}</span></button></div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
+ <div class="field" style="justify-content:flex-end"><button class="btn s g" data-act="photodino" data-id="${d.id}" aria-label="Compartir este dino">Foto</button>${d.fav?'<b class="fav">★ Favorito</b>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span id="ivl">${fmt(sellVal(d))}</span></button>`}</div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
@@ -952,12 +976,12 @@ function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
   <div class="leg">${p.w.map((x,r)=>x?`<span style="--c:${RAR[r].c}">${RAR[r].n} ${Math.round(x/t*100)}%</span>`:'').join('')}</div></div>
   <button class="btn" data-act="buy" data-i="${i}" data-cost="${pcost(p)}">${COIN}${fmt(pcost(p))}</button></div>`}).join('')+'</div>'}
- else if(tab=='manada'){const g=S.dn.filter(d=>d.g>=1);
+ else if(tab=='manada'){const g=S.dn.filter(d=>d.g>=1&&!d.fav);
   el.innerHTML=`<div class="card"><div class="head"><h2>Dinos · ${S.dn.length}/${cap()}</h2>
   <button class="btn s g" data-act="sellall" id="sa" ${g.length?'':'disabled'}>Vender adultos (${g.length})</button></div>`+
-  (S.dn.length?S.dn.slice().sort((a,b)=>b.g-a.g).map(d=>{const sp=SP[d.sp];return `<div class="row" id="r${d.id}"><canvas data-sp="${d.sp}" data-v="${d.v}" data-w="64" data-h="52"></canvas>
-   <div><b>${sp.n}</b><div style="margin:2px 0 5px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div></div>
-   <button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button></div>`}).join('')
+  (S.dn.length?S.dn.slice().sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||b.g-a.g).map(d=>{const sp=SP[d.sp];return `<div class="row" id="r${d.id}"><canvas data-sp="${d.sp}" data-v="${d.v}" data-w="64" data-h="52"></canvas>
+   <div><b>${d.fav?'★ ':''}${d.nm?esc(d.nm)+' · ':''}${sp.n}</b><div style="margin:2px 0 5px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div></div>
+   ${d.fav?'<b class="fav">★</b><span class="vl" hidden></span>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button>`}</div>`}).join('')
   :`<div class="empty">Tu parque está vacío.<br>Compra un huevo para empezar.</div>`)+`</div>`}
  else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length,DZ=dexZ??0,left=regLeft(DZ),rs=regSp(DZ).length,claimed=(S.regc||[]).includes(DZ);
   el.innerHTML=`<div class="card"><div class="head"><h2>Descubiertos</h2><b>${got}/${tot}</b></div><div class="bar"><i style="width:${got/tot*100}%"></i></div>
@@ -983,7 +1007,7 @@ function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$
 function hud(){if(cDisp===null)cDisp=S.c;{const q=S.lv>=2&&seasonNow();$('#ssb').hidden=!q;$('#mapb').hidden=!unl('paisaje');if(q)$('#ssdot').hidden=!SMIS.some((m,i)=>!ssn().got.includes(i)&&m[2]()>=m[1])}$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);{const n=species(),t=n+'/'+SP.filter(q=>!q.ss).length;if($('#dxc').textContent!==t)$('#dxc').textContent=t}{const ob=$('#objb'),a=objActive()[0];if(a==null||S.tut!==99)ob.hidden=true;else{ob.hidden=false;const[o,goal,f]=OBJ[a],v=Math.min(goal,f()),ok=v>=goal;ob.classList.toggle('done',ok);const t=ok?'¡Recoge tu premio!':`${o} · ${fmt(v)}/${fmt(goal)}`;if($('#objt').textContent!==t)$('#objt').textContent=t;$('#objp').style.width=v/goal*100+'%'}}incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Parque: '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60,v=visitors(0);$('#rt').textContent=(r>0?'+'+fmt(Math.max(1,r))+' por minuto':'')+(v?` · ${v} visitantes`:'')}
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.c<+b.dataset.cost);
  if(tab=='manada'){for(const d of S.dn){const r=document.getElementById('r'+d.id);if(!r)continue;const b=r.querySelector('.bar');b.firstChild.style.width=d.g*100+'%';b.classList.toggle('full',d.g>=1);r.querySelector('.vl').textContent=fmt(sellVal(d))}
-  const n=S.dn.filter(d=>d.g>=1).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
+  const n=S.dn.filter(d=>d.g>=1&&!d.fav).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
  if(sel!=null&&!$('#info').hidden)info()}
 
 /* ---------- huevos ---------- */
@@ -1332,7 +1356,12 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='closem'){$('#modal').hidden=true;hatchUI()}
  else if(a=='skip'){const e=S.inc.find(z=>z.id===+b.dataset.id);if(e){const c=skipCost(e);if(S.c>=c){S.c-=c;e.done=Date.now();openEggs([e])}}}
  else if(a=='sell'){sell(+b.dataset.id);if(tab=='manada')render();else hud()}
- else if(a=='sellall'){S.dn.filter(d=>d.g>=1).forEach(d=>sell(d.id));render()}
+ else if(a=='sellall'){S.dn.filter(d=>d.g>=1&&!d.fav).forEach(d=>sell(d.id));render()}
+ else if(a=='toy'){const k=b.dataset.k;toyMode=toyMode===k?null:k;toysUI();if(toyMode)toast(k==='food'?'Toca el parque para dejar la comida':'Toca el parque para lanzar la pelota')}
+ else if(a=='fav'){const d=S.dn.find(q=>q.id===+b.dataset.id);if(d){d.fav=d.fav?0:1;infoKey='';info();save();toast(d.fav?'Marcado como favorito: no se venderá con «Vender adultos»':'Ya no es favorito')}}
+ else if(a=='rename'){const d=S.dn.find(q=>q.id===+b.dataset.id);if(d)nameUI(d)}
+ else if(a=='nmsave'){const d=S.dn.find(q=>q.id===+b.dataset.id),v=($('#nmi')||{}).value||'';if(d){d.nm=v.trim().slice(0,14);infoKey='';info();save();if(tab==='manada'&&!$('#ov').hidden)render()}$('#nmm').hidden=true}
+ else if(a=='nmclose')$('#nmm').hidden=true;
  else if(a=='close'){sel=null;info()}
  else if(a=='up'){const c=Math.round(UPS[i].b*UPS[i].k**S.up[i]);if(S.c>=c&&S.up[i]<UPS[i].max){S.c-=c;S.up[i]++;addXP(10);save();render();toast(UPS[i].n+' — nivel '+S.up[i])}}
  else if(a=='open')tapEgg(i,b);
@@ -1354,7 +1383,7 @@ const away=(Date.now()-(S.t||Date.now()))/1000;
 if(away>60&&S.dn.length){const a=Math.min(away,28800),c0=S.c;grow(a);income(a);const g=S.c-c0;setTimeout(()=>toast(g>0?`Mientras no estabas, tu parque ganó ${fmt(g)} monedas`:'Mientras no estabas, tus dinos siguieron creciendo'),600);
  if(away>1800&&Math.random()<.4)setTimeout(()=>{const c=evCoins(5);earnC(c);logEv('Neko encontró un fósil mientras no estabas');toast(`Neko encontró un fósil mientras no estabas: +${fmt(c)} monedas`);save()},3400)}
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
-setInterval(hud,400);setInterval(save,5000);
+setInterval(()=>{hud();toysUI();$('#toys').hidden=S.tut!==99||DM},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
 window.addEventListener('load',()=>{initCloud();setTimeout(()=>submitScore(false),4000);
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})});
