@@ -1,0 +1,26 @@
+(opts)=>{const N=window.__np,S=N.S,{SP,PACKS,ZONES,UPS,HT}=N;const every=opts.every||5,days=opts.days||14,dt=60,awake=opts.awake||16;
+ S.tut=99;S.c=120;S.dn=[];S.inc=[];S.lv=1;S.xp=0;S.up=UPS.map(()=>0);S.stt={h:0,pet:0,sold:0};S.obj=[];S.dex={};S.earn=0;S.regc=[];S.tv=2;
+ const PRI=[0,4,1,0,5,0,3,6,4,1,7,5,0,3,6,2,9,12,13,8,14,15,10,11,16,17];
+ let t=0,eggs=[],log=[],marks={},nextAct=0,news=[],lastSp=0;
+ const buyPack=()=>{const ok=PACKS.map((p,i)=>[p,i]).filter(([p])=>!p.ss&&!p.gift&&(p.gold?S.lv>=8:S.lv>=(ZONES[p.z].lv||0))&&N.pcost(p)<=S.c);if(!ok.length)return false;
+  ok.sort((a,b)=>N.pcost(b[0])-N.pcost(a[0]));const tz=ok.filter(([p])=>!p.gold);let pick=Math.random()<.5||!tz.length?ok[0]:tz[Math.random()*Math.min(3,tz.length)|0];if(Math.random()<.3){const mz=[0,1,2,3].find(z=>N.regSpLeft(z)>0&&S.lv>=(ZONES[z].lv||0));if(mz!=null){const c=ok.filter(([p])=>p.z===mz&&!p.gold&&p.t===0);if(c.length)pick=c[0]}}const [p,i]=pick;S.c-=N.pcost(p);const nE=S.up[15]&&Math.random()<.25?4:3;
+  for(let k=0;k<nE;k++){const e=N.roll(p),sp=SP[e.sp];eggs.push({sp:e.sp,v:e.v,at:t+HT[sp.r]*(1+.5*sp.zo)*(1-.1*(S.up[5]||0))*N.rampH()})}return true};
+ while(t<days*86400){N.grow(dt);N.income(dt);t+=dt;const hod=(t/3600)%24,on=hod<awake;
+  if(t>=nextAct&&on){nextAct=t+every*60;
+   for(const e of eggs.filter(e=>e.at<=t)){if(S.dn.length>=N.cap()){for(const d of S.dn.filter(d=>d.g>=1)){N.earnC(N.sellVal(d));S.stt.sold++;N.addXP(2+2*SP[d.sp].r)}S.dn=S.dn.filter(d=>d.g<1)}
+    if(S.dn.length<N.cap()){N.regDex(e.sp,e.v);S.stt.h++;N.addXP(5*(SP[e.sp].r+1)*(1+.5*SP[e.sp].zo));S.dn.push(N.prep({id:S.id++,sp:e.sp,v:e.v,g:0,x:.5,d:.5,pe:0}));e.done=1}}
+   eggs=eggs.filter(e=>!e.done);
+   if(S.dn.length>=N.cap()-2){for(const d of S.dn.filter(d=>d.g>=1)){N.earnC(N.sellVal(d));S.stt.sold++;N.addXP(2+2*SP[d.sp].r)}S.dn=S.dn.filter(d=>d.g<1)}
+   for(const i of N.objActive())if(N.objDone(i))N.claimObj(i);
+   for(let z=0;z<4;z++)if(!S.regc.includes(z)&&N.regSpLeft&&N.regSpLeft(z)===0){S.regc.push(z)}
+   for(let g=0;g<40&&N.ptsFree()>0;g++){const i=PRI.concat(UPS.map((u,i)=>i)).find(i=>S.up[i]<UPS[i].max&&N.nodeOK(i)&&N.ptsFree()>=N.nodeCost(i));if(i==null)break;S.up[i]++}
+   while(eggs.length+3<=N.incCap()&&buyPack()){}
+  }
+  const sc=N.spCount();if(sc>lastSp){news.push(t);lastSp=sc}
+  for(const L of [2,3,5,8,12,16,20,25,30])if(!marks[L]&&S.lv>=L)marks[L]=+(t/3600).toFixed(1);
+  if(t%(3600*24)===0)log.push({d:t/86400,lv:S.lv,c:Math.round(S.c),rate:Math.round(N.rateTot()*60),sp:sc,pts:N.ptsFree(),col:+N.colMul().toFixed(2)});
+ }
+ // huecos sin especie nueva (horas despiertas aproximadas)
+ const gaps=[];for(let k=1;k<news.length;k++)gaps.push([+(news[k-1]/3600).toFixed(1),+((news[k]-news[k-1])/3600).toFixed(1)]);
+ const big=gaps.filter(g=>g[1]>=10).slice(0,12);
+ return {miss:SP.map((q,i)=>[q.n,q.r,q.zo,q.ss]).filter((q,i)=>!q[3]&&![0,1,2,3].some(v=>S.dex[i+"-"+v])),marks,log,final:{lv:S.lv,sp:N.spCount(),fam:N.famDone(),ups:S.up.join(','),c:Math.round(S.c)},bigGaps:big,firstSp:news.slice(0,10).map(x=>+(x/60).toFixed(0))}}

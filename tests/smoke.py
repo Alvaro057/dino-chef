@@ -77,6 +77,11 @@ with sync_playwright() as p:
             pg.mouse.click(box[0] + box[2] * (.3 + i * .1), box[1] + box[3] * .7); pg.wait_for_timeout(120)
         # Objetivos: abrir 3 huevos ya está cumplido; recogerlo
         pg.click('[data-t=obj]'); pg.wait_for_timeout(200)
+        # Árbol de mejoras: si hay puntos, el nivel abre el árbol; gastar uno
+        if pg.is_visible('.tree'):
+            u0 = sum(state()['up']); pg.click('.tn [data-act=up]:not([disabled])'); pg.wait_for_timeout(200)
+            assert sum(state()['up']) == u0 + 1, 'no se pudo gastar el punto de mejora'
+            pg.click('.stabs [data-t=obj]'); pg.wait_for_timeout(200)
         c0 = state()['c']; pg.click('[data-act=obj][data-i="0"]'); pg.wait_for_timeout(200)
         assert 0 in state()['obj'] and state()['c'] > c0, 'no se pudo recoger el objetivo'
         pg.click('[data-act=closeov]')
@@ -86,7 +91,7 @@ with sync_playwright() as p:
         assert state()['snd']['m'] == 0, 'no se apagó la música'
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150); pg.click('[data-act=closeov]')
         # Todas las pantallas
-        for t in ['manada', 'dex', 'mapa', 'obj', 'rank', 'cuenta', 'up', 'deco', 'inst']:
+        for t in ['manada', 'dex', 'mapa', 'obj', 'rank', 'cuenta', 'deco', 'inst']:
             if t in ('rank', 'cuenta'):
                 pg.click('[data-t=menu]'); pg.wait_for_timeout(200)
                 if not pg.is_visible(f'.mbtn[data-t={t}]'): pg.click('[data-act=closeov]'); continue  # aún bloqueado por nivel
