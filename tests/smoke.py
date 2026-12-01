@@ -44,8 +44,13 @@ with sync_playwright() as p:
             sx, sy = (Rt - ly, Tp + lx) if rot else (L + lx, Tp + ly)
             pg.mouse.click(sx, sy); pg.wait_for_timeout(200)
         assert state()['tut'] == 6, f"el tutorial no avanzó: {state()['tut']}"
-        pg.click('[data-act=tutnext]'); pg.wait_for_timeout(200)
+        pg.click('[data-act=tutnext]'); pg.wait_for_timeout(1200)
         assert state()['tut'] == 99 and not pg.is_visible('#tut')
+        # Recompensa diaria (día 1)
+        assert pg.is_visible('#dly [data-act=daily]'), 'no aparece la recompensa diaria'
+        if shots: pg.screenshot(path=f'{shots}/{name}-diaria.png')
+        c0 = state()['c']; pg.click('#dly [data-act=daily]'); pg.wait_for_timeout(300)
+        assert state()['c'] >= c0 + 100 and state()['daily']['streak'] == 1, 'la recompensa diaria no se cobró'
         # Segunda compra: incubadora real, abrir ya pagando
         pg.evaluate("()=>{}")
         pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(300)

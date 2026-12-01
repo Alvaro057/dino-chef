@@ -196,6 +196,12 @@ button.hb:active{transform:translateY(2px)}
 .hl{animation:hl 1s steps(2) infinite!important;position:relative;z-index:16}
 @keyframes hl{50%{filter:brightness(1.35);transform:translateY(-3px)}}
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){.tut{padding:7px 10px}.tut svg{width:48px}.tut p{font-size:14px;margin-bottom:4px}}
+/* recompensa diaria */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.day{background:linear-gradient(#ff9a3c,#ef6c12);color:#fff;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;text-shadow:1px 1px 0 #4a1d03;box-shadow:0 -3px 0 #6b2a06,0 3px 0 #6b2a06,-3px 0 0 #6b2a06,3px 0 0 #6b2a06;margin:3px}
+.day .coin{width:26px;height:26px}.day b{font-size:12px;white-space:nowrap}
+.day.done{filter:grayscale(.7) brightness(.8)}.day.now{background:linear-gradient(#7ad35a,#2f9e44);box-shadow:0 -3px 0 #14521f,0 3px 0 #14521f,-3px 0 0 #14521f,3px 0 0 #14521f;animation:bob 1s steps(2) infinite}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.days{gap:4px;margin:8px 0}.day{font-size:11px}.day .coin{width:20px;height:20px}}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
 .hb,.btn,.pane,.slot,.info,.card,.tag,.gbtn,.dx,.field input,.bar,.bar i,.toast,.slot .win,.row canvas,.lv i,.odds{border-radius:0!important}
 .hb{border:0!important;margin:3px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)!important}
@@ -218,6 +224,7 @@ button.hb:active{transform:translateY(2px)}
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
  <div class="tut b" id="tut" hidden></div>
+ <div class="modal" id="dly" hidden></div>
  <div class="hud tl">
   <button class="hb" data-act="tab" data-t="huevos">Tienda</button>
   <div class="hb money" title="Monedas"><svg class="coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#7a4a00"/><rect x="1" y="1" width="1" height="1" fill="#7a4a00"/><rect x="2" y="1" width="4" height="1" fill="#ffd43b"/><rect x="6" y="1" width="1" height="1" fill="#7a4a00"/><rect x="0" y="2" width="1" height="1" fill="#7a4a00"/><rect x="1" y="2" width="1" height="1" fill="#ffd43b"/><rect x="2" y="2" width="1" height="1" fill="#fff6c0"/><rect x="3" y="2" width="3" height="1" fill="#ffd43b"/><rect x="6" y="2" width="1" height="1" fill="#e8a400"/><rect x="7" y="2" width="1" height="1" fill="#7a4a00"/><rect x="0" y="3" width="1" height="1" fill="#7a4a00"/><rect x="1" y="3" width="1" height="1" fill="#fff6c0"/><rect x="2" y="3" width="4" height="1" fill="#ffd43b"/><rect x="6" y="3" width="1" height="1" fill="#e8a400"/><rect x="7" y="3" width="1" height="1" fill="#7a4a00"/><rect x="0" y="4" width="1" height="1" fill="#7a4a00"/><rect x="1" y="4" width="5" height="1" fill="#ffd43b"/><rect x="6" y="4" width="1" height="1" fill="#e8a400"/><rect x="7" y="4" width="1" height="1" fill="#7a4a00"/><rect x="0" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="5" width="4" height="1" fill="#ffd43b"/><rect x="5" y="5" width="2" height="1" fill="#e8a400"/><rect x="7" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="6" width="4" height="1" fill="#e8a400"/><rect x="6" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="7" width="4" height="1" fill="#7a4a00"/></svg><span id="cn">0</span></div>
@@ -629,6 +636,20 @@ async function loadRank(){await submitScore(false);let r;try{r=await rpc('dv_get
  const me=r.me;b.innerHTML=(r.top.length?`<ol class="rk">${r.top.map(x=>`<li class="${me&&x.pos===me.pos&&x.score===me.score?'me':''}"><i>${x.pos}</i><span>${esc(x.name)}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Aún no hay nadie esta semana. ¡Sé el primero!</p>')+
   `<p class="muted" style="margin:10px 0 0">${me?`Vas en el puesto ${me.pos} de ${r.players}.`:`${r.players} jugador${r.players==1?'':'es'} esta semana.`}</p>`}
 
+/* ---------- recompensa diaria ---------- */
+const DAYS=[{c:100},{c:200},{egg:0},{c:500},{egg:1},{c:1000},{egg:2}];
+const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayCoins=b=>Math.max(b,Math.round(rateTot()*60*b/20));
+function checkDaily(){if(S.tut!==99||S.hatch)return;const dl=S.daily||{last:'',streak:0};if(dl.last===today())return;
+ const st=dl.last===today(-1)?dl.streak+1:1;dailyUI(st)}
+function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info();
+ m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días seguidos cuidando el parque!`:'Vuelve cada día: los premios mejoran con la racha.'}</p>
+ <div class="days">${DAYS.map((d,i)=>`<div class="day${i<cur?' done':i===cur?' now':''}"><span>Día ${i+1}</span>${d.egg!=null?egg(PACKS[d.egg].e,PACKS[d.egg].p,24):COIN}<b>${d.egg!=null?PACKS[d.egg].n.replace('Huevo ','').replace(/^de /,''):fmt(dayCoins(d.c))}</b></div>`).join('')}</div>
+ <button class="btn g" style="width:100%;max-width:420px" data-act="daily" data-st="${st}">Recoger</button></div>`}
+function claimDaily(st){const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
+ if(d.egg!=null){if(!buy(d.egg,true)){const c=PACKS[d.egg].cost;earnC(c);toast(`Incubadora llena: te doy ${fmt(c)} monedas`)}else toast('¡'+PACKS[d.egg].n+' a la incubadora!')}
+ else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
+ $('#dly').hidden=true;save();hud()}
 /* ---------- tutorial: Neko, la guarda del parque ---------- */
 const NEKO=pix(['..XX........XX..','.XOOX.GGGG.XOOX.','.XOPXGGGGGGXPOX.','.XOOGGGYYGGGOOX.','.XGGGGGGGGGGGGX.','XOOOOOOOOOOOOOOX','XOOWWOOOOOOWWOOX','XOOWKOOOOOOWKOOX','XOOOOOOPPOOOOOOX','XOWOOOOXXOOOOWOX','.XOOOOOOOOOOOOX.','..XXOOOOOOOOXX..','....XXXXXXXX....'],{X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'},64);
 const TUT=[
@@ -658,8 +679,9 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='usecloud'){if(pending)applyRemote(pending)}
  else if(a=='uselocal'){pending=null;cloudReady=true;cloudSave().then(()=>toast('Guardada esta partida en la nube'));render()}
  else if(a=='buy'){if(buy(i)&&S.tut===2)tutGo(3)}
- else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI()}}
- else if(a=='tutskip'){S.tut=99;save();tutUI()}
+ else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI();setTimeout(checkDaily,800)}}
+ else if(a=='daily')claimDaily(+b.dataset.st);
+ else if(a=='tutskip'){S.tut=99;save();tutUI();setTimeout(checkDaily,800)}
  else if(a=='egg')eggUI(+b.dataset.id);
  else if(a=='eggall')openEggs(S.inc.filter(e=>e.done<=Date.now()));
  else if(a=='closem'){$('#modal').hidden=true;hatchUI()}
@@ -683,7 +705,7 @@ if(document.fullscreenEnabled)$('#fsb').hidden=false;
 /* ---------- arranque ---------- */
 const away=(Date.now()-(S.t||Date.now()))/1000;
 if(away>60&&S.dn.length){const a=Math.min(away,28800),c0=S.c;grow(a);income(a);const g=S.c-c0;setTimeout(()=>toast(g>0?`Mientras no estabas, tu parque ganó ${fmt(g)} monedas`:'Mientras no estabas, tus dinos siguieron creciendo'),600)}
-resize();render();hatchUI();incUI();tutUI();requestAnimationFrame(frame);
+resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);requestAnimationFrame(frame);
 setInterval(hud,400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
 window.addEventListener('load',()=>{initCloud();setTimeout(()=>submitScore(false),4000);
