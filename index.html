@@ -756,9 +756,9 @@ const DAYS=[{c:100},{c:200},{egg:0},{c:500},{egg:1},{c:1000},{egg:2}];
 const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayCoins=b=>Math.max(b,Math.round(rateTot()*60*b/20));
 function checkDaily(){if(S.tut!==99||S.hatch)return;const dl=S.daily||{last:'',streak:0};if(dl.last===today())return;
- const st=dl.last===today(-1)?dl.streak+1:1;dailyUI(st)}
+ const st=(dl.streak||0)+1;dailyUI(st)}
 function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info();
- m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días seguidos cuidando el parque!`:'Vuelve cada día: los premios mejoran con la racha.'}</p>
+ m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días cuidando el parque! Tu racha nunca se pierde: si faltas, te espera aquí.`:'Cada día que entres recoges el siguiente premio. Si faltas, no pierdes nada.'}</p>
  <div class="days">${DAYS.map((d,i)=>`<div class="day${i<cur?' done':i===cur?' now':''}"><span>Día ${i+1}</span>${d.egg!=null?(q=>egg(q.e,q.p,24))(PACKS[Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg))]):COIN}<b>${d.egg!=null?PACKS[Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg))].n.replace('Huevo ','').replace(/^de(l)? /,''):fmt(dayCoins(d.c))}</b></div>`).join('')}</div>
  <button class="btn g" style="width:100%;max-width:420px" data-act="daily" data-st="${st}">Recoger</button></div>`}
 function claimDaily(st){sfx('daily');const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
