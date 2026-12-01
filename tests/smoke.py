@@ -71,6 +71,8 @@ with sync_playwright() as p:
             pg.click('[data-act=open]', force=True); pg.wait_for_timeout(200)
         pg.wait_for_timeout(700)
         assert not pg.is_visible('[data-act=open]'), 'el huevo no se rompió a toques'
+        if shots: pg.screenshot(path=f'{shots}/{name}-revelado.png')
+        if pg.is_visible('[data-act=opnext]'): pg.click('[data-act=opnext]', force=True); pg.wait_for_timeout(300)
         pg.click('[data-act=keep]', force=True); pg.wait_for_timeout(300)
         assert len(state()['dn']) == 5 and len(state()['inc']) == 2, 'abrir ya no funcionó'
         # Tocar el parque varias veces
