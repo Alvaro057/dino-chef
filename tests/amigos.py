@@ -25,6 +25,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('[data-act=nekook]')&&document.querySelectorAll('[data-act=nekook]').forEach(b=>b.click())")
     for k in range(6):
         if pg.is_visible('[data-act=nekook]'): pg.click('[data-act=nekook]',force=True);pg.wait_for_timeout(150)
+    pg.evaluate("document.querySelectorAll('[data-act=chapok]').forEach(b=>b.click())");pg.wait_for_timeout(300)
     pg.click('#exb',force=True);pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ft/2_tina.png')
     pg.click('[data-act=exgo][data-i="1"]',force=True);pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ft/3_tina_fuera.png')
     pg.evaluate('window.__np.S.ex.go.done=Date.now()-1');pg.wait_for_timeout(600);pg.screenshot(path='/tmp/ft/4_tina_vuelta.png')
