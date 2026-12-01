@@ -205,6 +205,15 @@ button.hb:active{transform:translateY(2px)}
 .dx{position:relative}.dx.fam{background:#fff3c4!important}.dx .fb{position:absolute;top:2px;right:2px;background:#ffd43b;color:#3b2f1a;font-size:11px;padding:0 4px}
 .zc{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center}.zp{height:60px;box-shadow:0 0 0 2px #17403a}
 @media (max-width:480px){.zc{grid-template-columns:60px minmax(0,1fr)}.zc>:last-child{grid-column:1/-1}}
+/* nivel y objetivos */
+.lvb{position:relative;gap:6px;background:#f2b705!important;color:#3b2f1a!important;text-shadow:none!important}
+.xpb{display:block;width:44px;height:8px;background:#7a4a00}.xpb b{display:block;height:100%;width:0;background:#fff3a0}
+.lvb em{position:absolute;top:-10px;right:-10px;background:#ff3d7f;color:#fff;font-style:normal;width:20px;height:20px;line-height:20px;font-size:14px;text-align:center;box-shadow:0 0 0 2px #fff;animation:bob 1s steps(2) infinite}
+.lvb em[hidden]{display:none}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.ob .bar{grid-column:1}
+.ob.done{background:#e9f8e0!important}
+.unl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}.unl li{display:flex;gap:8px}.unl b{min-width:3.2em;color:var(--lava)}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.xpb{width:30px}}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
 .hb,.btn,.pane,.slot,.info,.card,.tag,.gbtn,.dx,.field input,.bar,.bar i,.toast,.slot .win,.row canvas,.lv i,.odds{border-radius:0!important}
 .hb{border:0!important;margin:3px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)!important}
@@ -230,6 +239,7 @@ button.hb:active{transform:translateY(2px)}
  <div class="modal" id="dly" hidden></div>
  <div class="hud tl">
   <button class="hb" data-act="tab" data-t="huevos">Tienda</button>
+  <button class="hb lvb" data-act="tab" data-t="obj" aria-label="Nivel y objetivos">Nv <span id="lvn">1</span><i class="xpb"><b id="xpb"></b></i><em id="objdot" hidden>!</em></button>
   <div class="hb money" title="Monedas"><svg class="coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#7a4a00"/><rect x="1" y="1" width="1" height="1" fill="#7a4a00"/><rect x="2" y="1" width="4" height="1" fill="#ffd43b"/><rect x="6" y="1" width="1" height="1" fill="#7a4a00"/><rect x="0" y="2" width="1" height="1" fill="#7a4a00"/><rect x="1" y="2" width="1" height="1" fill="#ffd43b"/><rect x="2" y="2" width="1" height="1" fill="#fff6c0"/><rect x="3" y="2" width="3" height="1" fill="#ffd43b"/><rect x="6" y="2" width="1" height="1" fill="#e8a400"/><rect x="7" y="2" width="1" height="1" fill="#7a4a00"/><rect x="0" y="3" width="1" height="1" fill="#7a4a00"/><rect x="1" y="3" width="1" height="1" fill="#fff6c0"/><rect x="2" y="3" width="4" height="1" fill="#ffd43b"/><rect x="6" y="3" width="1" height="1" fill="#e8a400"/><rect x="7" y="3" width="1" height="1" fill="#7a4a00"/><rect x="0" y="4" width="1" height="1" fill="#7a4a00"/><rect x="1" y="4" width="5" height="1" fill="#ffd43b"/><rect x="6" y="4" width="1" height="1" fill="#e8a400"/><rect x="7" y="4" width="1" height="1" fill="#7a4a00"/><rect x="0" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="5" width="4" height="1" fill="#ffd43b"/><rect x="5" y="5" width="2" height="1" fill="#e8a400"/><rect x="7" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="6" width="4" height="1" fill="#e8a400"/><rect x="6" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="7" width="4" height="1" fill="#7a4a00"/></svg><span id="cn">0</span></div>
   <div class="capt" id="cp">Capacidad: 0/8</div>
   <div class="capt rate" id="rt"></div>
@@ -283,9 +293,9 @@ const SP=[
 ].map(a=>({n:a[0],r:a[1],a:a[2],h:a[3],s:a[4],l:a[5],z:a[6],f:a[7],zo:a[8]||0}));
 const ZONES=[
  {n:'Pradera',d:'Helechos, un lago y el volcán dormido.',cost:0,mul:1,th:{ground:['#a3d05e','#96c757','#89bd4f','#7cb348','#6fa941','#64a03b'],hill:'#86bb7d',hill2:'#74a96c',mount:'volcan',lake:['#3f97b0','#57b5cc','#8fdbe8'],plant:'fern',pc:['#2f7d3a','#3b8f40','#24662e'],det:['#4f8a32','#c9c6b4','#9c9a88','#77766a','#ff8fab','#fff3b0','#2f7d3a'],wx:''}},
- {n:'Desierto',d:'Dunas, mesetas rojas y un oasis.',cost:25000,mul:8,th:{ground:['#f2d38a','#ecc97c','#e3bd6e','#d9b062','#cfa457','#c4994d'],hill:'#e7b77a',hill2:'#d9a066',mount:'mesas',lake:['#2f8fa8','#4fb3c9','#a8e6f0'],plant:'cactus',pc:['#5a9a4a','#7bbf5e','#3f7a35'],det:['#b98b5a','#e9d3b0','#c79f72','#9a744e','#f4ead2','#ff8fab','#9a744e'],wx:'dust'}},
- {n:'Glaciar',d:'Picos nevados y un lago helado.',cost:300000,mul:64,th:{ground:['#eef6fb','#e3eff7','#d6e7f2','#c9deec','#bcd5e6','#b0cce0'],hill:'#cfe3ef',hill2:'#b9d2e3',mount:'picos',lake:['#6fb7d6','#a8dcef','#e6f7ff'],plant:'pine',pc:['#2f6b5a','#3d7d69','#24574a'],det:['#a9c4d6','#ffffff','#c5d9e6','#8fa9bd','#ffffff','#d6ecff','#8fa9bd'],wx:'snow'}},
- {n:'Volcán',d:'Ríos de lava y ceniza caliente.',cost:4000000,mul:512,th:{ground:['#5a4a46','#524240','#4a3b3a','#433534','#3c2f2f','#352a2a'],hill:'#4a3a40',hill2:'#3a2e33',mount:'volcanG',lake:['#c2410c','#ff6b2c','#ffc14d'],plant:'dead',pc:['#2a2020','#3a2c2a','#1c1515'],det:['#6b5a58','#8a7a78','#6b5a58','#4a3d3c','#ff8a3d','#ffc14d','#4a3d3c'],wx:'ash',sky:['#6a3a4a','#8a4a52','#b05a4c','#d0784c','#e8985a','#f4b870']}}];
+ {n:'Desierto',d:'Dunas, mesetas rojas y un oasis.',lv:5,cost:25000,mul:8,th:{ground:['#f2d38a','#ecc97c','#e3bd6e','#d9b062','#cfa457','#c4994d'],hill:'#e7b77a',hill2:'#d9a066',mount:'mesas',lake:['#2f8fa8','#4fb3c9','#a8e6f0'],plant:'cactus',pc:['#5a9a4a','#7bbf5e','#3f7a35'],det:['#b98b5a','#e9d3b0','#c79f72','#9a744e','#f4ead2','#ff8fab','#9a744e'],wx:'dust'}},
+ {n:'Glaciar',d:'Picos nevados y un lago helado.',lv:12,cost:300000,mul:64,th:{ground:['#eef6fb','#e3eff7','#d6e7f2','#c9deec','#bcd5e6','#b0cce0'],hill:'#cfe3ef',hill2:'#b9d2e3',mount:'picos',lake:['#6fb7d6','#a8dcef','#e6f7ff'],plant:'pine',pc:['#2f6b5a','#3d7d69','#24574a'],det:['#a9c4d6','#ffffff','#c5d9e6','#8fa9bd','#ffffff','#d6ecff','#8fa9bd'],wx:'snow'}},
+ {n:'Volcán',d:'Ríos de lava y ceniza caliente.',lv:20,cost:4000000,mul:512,th:{ground:['#5a4a46','#524240','#4a3b3a','#433534','#3c2f2f','#352a2a'],hill:'#4a3a40',hill2:'#3a2e33',mount:'volcanG',lake:['#c2410c','#ff6b2c','#ffc14d'],plant:'dead',pc:['#2a2020','#3a2c2a','#1c1515'],det:['#6b5a58','#8a7a78','#6b5a58','#4a3d3c','#ff8a3d','#ffc14d','#4a3d3c'],wx:'ash',sky:['#6a3a4a','#8a4a52','#b05a4c','#d0784c','#e8985a','#f4b870']}}];
 const PACKS=[
  {n:'Huevo de pantano',d:'Lo que deja la marea del pantano.',cost:50,w:[80,18,2,0,0],e:'#a9cf6a',p:'#5f8f2b'},
  {n:'Huevo volcánico',d:'Incubado junto a la lava.',cost:400,w:[40,40,17,3,0],e:'#ff9a5a',p:'#a33a10'},
@@ -323,7 +333,7 @@ const HT=[300,900,3600,10800,28800];
 const fam=i=>S.dex[i+'-0']&&S.dex[i+'-1']&&S.dex[i+'-2']&&S.dex[i+'-3']?1.5:1;
 const val=d=>Math.round(bv(d.sp)*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
 /* registra en el Dinodex; devuelve la recompensa si es nuevo */
-function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;S.dex[k]=1;const b=Math.round(bv(i)*VAR[v].m*.5);earnC(b);
+function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;S.dex[k]=1;addXP(20*(SP[i].r+1));const b=Math.round(bv(i)*VAR[v].m*.5);earnC(b);
  if(fam(i)>1)setTimeout(()=>toast(`¡Familia completa! Los ${SP[i].n} valen ×1,5`),1400);return b}
 const prep=d=>{d.tx=d.x;d.td=d.d;d.face=Math.random()<.5?1:-1;d.ph=0;d.idle=Math.random()*3;d.cool=0;d.hop=0;d.mv=false;d.st=null;d.tm=Math.random()*3;if(d.pe==null)d.pe=d.id%6;return d};
 S.dn.forEach(prep);
@@ -612,7 +622,7 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
  for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(36,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
  if(!best){sel=null;info();return}
  sel=best.id;
- if(T-best.cool>.5){best.cool=T;best.hop=.35;if(!isFly(best)){if(best.st==='sleep'){emo(best,'!',1.2);setSt(best,'idle')}else if(best.pe===4)setSt(best,'flee');else if(best.pe===3)setSt(best,'play');else emo(best,best.pe===0?'?':'heart',1.5)}const sp=SP[best.sp],gain=Math.ceil((1+sp.r*2)*(1+.5*S.up[2]));earnC(gain);best.g=Math.min(1,best.g+.015);
+ if(T-best.cool>.5){best.cool=T;best.hop=.35;st().pet++;if(st().pet%5===0)addXP(1);if(!isFly(best)){if(best.st==='sleep'){emo(best,'!',1.2);setSt(best,'idle')}else if(best.pe===4)setSt(best,'flee');else if(best.pe===3)setSt(best,'play');else emo(best,best.pe===0?'?':'heart',1.5)}const sp=SP[best.sp],gain=Math.ceil((1+sp.r*2)*(1+.5*S.up[2]));earnC(gain);best.g=Math.min(1,best.g+.015);
   pop(bp.x,bp.y-(bp.fly?60:70)*bp.s,'+'+gain);pop(bp.x+18,bp.y-(bp.fly?50:55)*bp.s,'♥',1);vib(8);sfx('pet');if(S.tut===5)tutGo(6)}
  info()});
 
@@ -627,7 +637,7 @@ const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp
 
 /* ---------- paneles ---------- */
 let tab='huevos',dexZ=null;
-function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Mapa del parque'}[tab];
+function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Mapa del parque',obj:'Nivel y objetivos'}[tab];
  if(tab=='huevos'){el.innerHTML=`<p class="hint"><b>Huevos de ${ZONES[S.z].n}.</b> Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.z!==S.z)return'';const t=p.w.reduce((a,b)=>a+b);
   return `<div class="card pack"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}</h3><p>${p.d} Trae 3 huevos.</p>
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
@@ -651,7 +661,8 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   ZONES.map((z,i)=>{const own=S.zn.includes(i),here=i===S.z,n=here?S.dn.length:(S.zd[i]||[]).length,sp=SP.filter(q=>q.zo===i).length,got=SP.reduce((a,q,k)=>a+(q.zo===i&&[0,1,2,3].some(v=>S.dex[k+'-'+v])?1:0),0);
    return `<div class="card zc"><div class="zp" style="background:linear-gradient(${(z.th.sky||PHASES.dia.sky).slice(0,3).join(',')} 55%,${z.th.ground[0]} 55%,${z.th.ground[5]})"></div><div><h3 style="margin:0">${z.n}</h3><p class="muted" style="margin:2px 0 4px">${z.d}</p>
    <small class="muted">${own?`${n} dinos · `:''}${got}/${sp} especies descubiertas</small></div>
-   ${here?'<b style="color:var(--leaf);white-space:nowrap">Estás aquí</b>':own?`<button class="btn s g" data-act="zone" data-z="${i}">Ir</button>`:`<button class="btn s" data-act="unlock" data-z="${i}" data-cost="${z.cost}">${COIN}${fmt(z.cost)}</button>`}</div>`}).join('')}
+   ${here?'<b style="color:var(--leaf);white-space:nowrap">Estás aquí</b>':own?`<button class="btn s g" data-act="zone" data-z="${i}">Ir</button>`:(S.lv<z.lv?`<b class="muted" style="white-space:nowrap">Nivel ${z.lv}</b>`:`<button class="btn s" data-act="unlock" data-z="${i}" data-cost="${z.cost}">${COIN}${fmt(z.cost)}</button>`)}</div>`}).join('')}
+ else if(tab=='obj')objUI(el);
  else if(tab=='rank')rankUI(el);
  else if(tab=='cuenta')acctUI(el);
  else{el.innerHTML=`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`+UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=Math.round(u.b*u.k**lv);
@@ -660,7 +671,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   `<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
   <button class="btn s" style="background:#8a8f7a;box-shadow:0 3px 0 #5e6352" data-act="reset" id="rs">Reiniciar partida</button></div></div>`}
  fillThumbs(el);hud()}
-function hud(){$('#cn').textContent=fmt(S.c);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent=ZONES[S.z||0].n+': '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60;$('#rt').textContent=r>0?'+'+fmt(Math.max(1,r))+' por minuto':''}
+function hud(){$('#cn').textContent=fmt(S.c);$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent=ZONES[S.z||0].n+': '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60;$('#rt').textContent=r>0?'+'+fmt(Math.max(1,r))+' por minuto':''}
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.c<+b.dataset.cost);
  if(tab=='manada'){for(const d of S.dn){const r=document.getElementById('r'+d.id);if(!r)continue;const b=r.querySelector('.bar');b.firstChild.style.width=d.g*100+'%';b.classList.toggle('full',d.g>=1);r.querySelector('.vl').textContent=fmt(val(d))}
   const n=S.dn.filter(d=>d.g>=1).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
@@ -789,6 +800,39 @@ function sfx(k){if(!AC||!SND().f)return;const t=AC.currentTime+.01;
  else if(k==='mut')[1568,1319,1760,2093].forEach((f,i)=>tone(f,t+i*.05,.12,'triangle',.4,FG));
  else if(k==='daily')[392,523,659,784,1047].forEach((f,i)=>tone(f,t+i*.07,.15,'square',.35,FG))}
 document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
+/* ---------- nivel del parque y objetivos ---------- */
+const need=L=>Math.round(60*L**1.5);
+if(!S.stt)S.stt={h:0,pet:0,sold:0};
+if(S.lv==null){S.lv=1;S.xp=0;let x=Object.keys(S.dex).length*20+(S.stt.h||0)*5;while(x>=need(S.lv)){x-=need(S.lv);S.lv++}S.xp=x}
+function addXP(n){if(!(n>0))return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;
+  const c=Math.max(150*S.lv,Math.round(rateTot()*60*3));earnC(c);
+  if(S.lv%5===0){const pi=Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===1));buy(pi,true)}
+  setTimeout(()=>{toast(`¡Nivel ${S.lv}! +${fmt(c)} monedas${S.lv%5===0?' y un huevo de regalo':''}${ZONES.some(z=>z.lv===S.lv)?' · nueva zona disponible en el mapa':''}`);sfx('daily')},300)}
+ hud();if(up)save()}
+const st=()=>S.stt;
+const adults=()=>allDinos().filter(d=>d.g>=1).length,species=()=>SP.filter((q,i)=>[0,1,2,3].some(v=>S.dex[i+'-'+v])).length,
+ fams=()=>SP.filter((q,i)=>fam(i)>1).length,maxR=()=>allDinos().reduce((a,d)=>Math.max(a,SP[d.sp].r),-1),anyVar=()=>Object.keys(S.dex).some(k=>!k.endsWith('-0'))?1:0;
+const OBJ=[
+ ['Abre 3 huevos',3,()=>st().h],['Ten 5 dinos adultos a la vez',5,adults],['Descubre 8 especies',8,species],['Acaricia a tus dinos 30 veces',30,()=>st().pet],
+ ['Vende 10 dinos',10,()=>st().sold],['Gana 5.000 monedas en total',5000,()=>S.earn],['Compra 3 mejoras',3,()=>S.up.reduce((a,b)=>a+b,0)],
+ ['Consigue un dino raro',1,()=>maxR()>=2?1:0],['Consigue un dino de otro color',1,anyVar],['Llega al nivel 5',5,()=>S.lv],['Desbloquea el Desierto',1,()=>S.zn.includes(1)?1:0],
+ ['Completa una familia (4 colores)',1,fams],['Ten 20 dinos en el parque',20,()=>allDinos().length],['Consigue un dino épico',1,()=>maxR()>=3?1:0],
+ ['Descubre 25 especies',25,species],['Llega al nivel 12',12,()=>S.lv],['Desbloquea el Glaciar',1,()=>S.zn.includes(2)?1:0],['Consigue un dino legendario',1,()=>maxR()>=4?1:0],
+ ['Gana 1 millón de monedas en total',1e6,()=>S.earn],['Descubre 40 especies',40,species],['Llega al nivel 20',20,()=>S.lv],['Desbloquea el Volcán',1,()=>S.zn.includes(3)?1:0],
+ ['Completa 5 familias',5,fams],['Descubre las 51 especies',51,species],['Completa 15 familias',15,fams]];
+if(!S.obj)S.obj=[];
+const objRew=i=>({c:Math.round(100*1.9**i),x:20+12*i});
+const objActive=()=>OBJ.map((o,i)=>i).filter(i=>!S.obj.includes(i)).slice(0,3);
+const objDone=i=>OBJ[i][2]()>=OBJ[i][1];
+function claimObj(i){if(S.obj.includes(i)||!objDone(i))return;S.obj.push(i);const r=objRew(i);earnC(r.c);sfx('coin');toast(`Objetivo cumplido: +${fmt(r.c)} monedas`);addXP(r.x);save();render()}
+function objUI(el){const n=need(S.lv),act=objActive();
+ el.innerHTML=`<div class="card"><div class="head"><h2>Nivel ${S.lv}</h2><small class="muted">${fmt(S.xp)}/${fmt(n)} de experiencia</small></div><div class="bar"><i style="width:${S.xp/n*100}%"></i></div>
+ <p class="muted" style="margin:8px 0 0">Ganas experiencia al abrir huevos, descubrir especies, vender, cumplir objetivos y cuidar el parque. Cada nivel da monedas y, cada 5 niveles, un huevo.</p>
+ <ul class="unl">${ZONES.slice(1).map(z=>`<li><b>Nv ${z.lv}</b><span>${S.zn.includes(ZONES.indexOf(z))?'✓ ':''}${z.n}</span></li>`).join('')}</ul></div>
+ <h3 style="margin:14px 2px 8px">Objetivos</h3>`+(act.length?act.map(i=>{const[o,goal,f]=OBJ[i],v=Math.min(goal,f()),ok=v>=goal,r=objRew(i);
+  return `<div class="card ob${ok?' done':''}"><div><b>${o}</b><br><small class="muted">${fmt(v)}/${fmt(goal)} · premio ${fmt(r.c)} monedas y ${r.x} de experiencia</small></div>
+  ${ok?`<button class="btn s g" data-act="obj" data-i="${i}">Recoger</button>`:'<span></span>'}<div class="bar"><i style="width:${v/goal*100}%"></i></div></div>`}).join(''):'<div class="card"><p style="margin:0">¡Has cumplido todos los objetivos! Eres un dueño de parque legendario.</p></div>')+
+ `<p class="muted" style="margin:6px 2px 0">Objetivos cumplidos: ${S.obj.length}/${OBJ.length}. Sin prisas: no caducan.</p>`}
 /* ---------- recompensa diaria ---------- */
 const DAYS=[{c:100},{c:200},{egg:0},{c:500},{egg:1},{c:1000},{egg:2}];
 const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -799,7 +843,7 @@ function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días cuidando el parque! Tu racha nunca se pierde: si faltas, te espera aquí.`:'Cada día que entres recoges el siguiente premio. Si faltas, no pierdes nada.'}</p>
  <div class="days">${DAYS.map((d,i)=>`<div class="day${i<cur?' done':i===cur?' now':''}"><span>Día ${i+1}</span>${d.egg!=null?(q=>egg(q.e,q.p,24))(PACKS[Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg))]):COIN}<b>${d.egg!=null?PACKS[Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg))].n.replace('Huevo ','').replace(/^de(l)? /,''):fmt(dayCoins(d.c))}</b></div>`).join('')}</div>
  <button class="btn g" style="width:100%;max-width:420px" data-act="daily" data-st="${st}">Recoger</button></div>`}
-function claimDaily(st){sfx('daily');const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
+function claimDaily(st){sfx('daily');addXP(15);const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
  if(d.egg!=null){const pi=Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg));if(!buy(pi,true)){const c=PACKS[pi].cost;earnC(c);toast(`Incubadora llena: te doy ${fmt(c)} monedas`)}else toast('¡'+PACKS[pi].n+' a la incubadora!')}
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
@@ -821,7 +865,7 @@ function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove(
  if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
 
 function goZone(n){if(n===S.z||!S.zn.includes(n))return;S.zd[S.z]=S.dn;S.dn=(S.zd[n]||[]).map(prep);delete S.zd[n];S.z=n;dexZ=null;sel=null;info();resize();save();render();hud()}
-function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;sfx('coin');const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
+function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;sfx('coin');st().sold++;addXP(2+2*SP[S.dn[i].sp].r);const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
  pop(p.x,p.y-50*p.s,'+'+fmt(v));if(sel===id){sel=null;info()}save()}
 document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
  if(a=='tab'){tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0;if(S.tut===1&&tab=='huevos')tutGo(2);tutUI()}
@@ -835,8 +879,9 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='buy'){if(buy(i)&&S.tut===2)tutGo(3)}
  else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI();setTimeout(checkDaily,800)}}
  else if(a=='daily')claimDaily(+b.dataset.st);
+ else if(a=='obj')claimObj(i);
  else if(a=='zone'){goZone(+b.dataset.z);$('#ov').hidden=true}
- else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&!S.zn.includes(z)){S.c-=c;S.zn.push(z);sfx('daily');goZone(z);$('#ov').hidden=true;toast(`¡Nueva zona: ${ZONES[z].n}! Compra sus huevos en la Tienda`)}}
+ else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&S.lv>=ZONES[z].lv&&!S.zn.includes(z)){addXP(100);S.c-=c;S.zn.push(z);sfx('daily');goZone(z);$('#ov').hidden=true;toast(`¡Nueva zona: ${ZONES[z].n}! Compra sus huevos en la Tienda`)}}
  else if(a=='dexz'){dexZ=+b.dataset.z;render()}
  else if(a=='snd'){const k=b.dataset.k;SND()[k]=SND()[k]?0:1;sndSet();save();render();if(k==='f')sfx('coin')}
  else if(a=='tutskip'){S.tut=99;save();tutUI();setTimeout(checkDaily,800)}
@@ -847,11 +892,11 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='sell'){sell(+b.dataset.id);if(tab=='manada')render();else hud()}
  else if(a=='sellall'){S.dn.filter(d=>d.g>=1).forEach(d=>sell(d.id));render()}
  else if(a=='close'){sel=null;info()}
- else if(a=='up'){const c=Math.round(UPS[i].b*UPS[i].k**S.up[i]);if(S.c>=c&&S.up[i]<UPS[i].max){S.c-=c;S.up[i]++;save();render();toast(UPS[i].n+' — nivel '+S.up[i])}}
+ else if(a=='up'){const c=Math.round(UPS[i].b*UPS[i].k**S.up[i]);if(S.c>=c&&S.up[i]<UPS[i].max){S.c-=c;S.up[i]++;addXP(10);save();render();toast(UPS[i].n+' — nivel '+S.up[i])}}
  else if(a=='open'){b.classList.add('crack');vib(10);setTimeout(()=>{crack(i);hatchUI()},380)}
  else if(a=='openall'){S.hatch.eggs.forEach((_,k)=>crack(k));hatchUI()}
  else if(a=='hsell'){const eg=S.hatch.eggs[i],v=Math.round(bv(eg.sp)*VAR[eg.v].m*.2);eg.sold=true;earnC(v);save();hatchUI();hud()}
- else if(a=='keep'){for(const eg of S.hatch.eggs)if(!eg.sold)S.dn.push(prep({id:S.id++,sp:eg.sp,v:eg.v,g:0,x:.1+Math.random()*.8,d:Math.random(),pe:Math.random()*6|0}));
+ else if(a=='keep'){for(const eg of S.hatch.eggs){st().h++;addXP(5*(SP[eg.sp].r+1))}for(const eg of S.hatch.eggs)if(!eg.sold)S.dn.push(prep({id:S.id++,sp:eg.sp,v:eg.v,g:0,x:.1+Math.random()*.8,d:Math.random(),pe:Math.random()*6|0}));
   S.hatch=null;save();hatchUI();render();if(S.tut===4)tutGo(5)}
  else if(a=='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(x){}S=fresh();S.tut=0;sel=null;info();hatchUI();incUI();render();tutUI();toast('Partida nueva')}
   else{b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez';b.style.background='#c92a2a'}}

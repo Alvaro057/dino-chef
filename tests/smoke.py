@@ -66,13 +66,18 @@ with sync_playwright() as p:
         # Tocar el parque varias veces
         for i in range(5):
             pg.mouse.click(box[0] + box[2] * (.3 + i * .1), box[1] + box[3] * .7); pg.wait_for_timeout(120)
+        # Objetivos: abrir 3 huevos ya está cumplido; recogerlo
+        pg.click('[data-t=obj]'); pg.wait_for_timeout(200)
+        c0 = state()['c']; pg.click('[data-act=obj][data-i="0"]'); pg.wait_for_timeout(200)
+        assert 0 in state()['obj'] and state()['c'] > c0, 'no se pudo recoger el objetivo'
+        pg.click('[data-act=closeov]')
         # Sonido: apagar y encender la música
         pg.click('[data-t=mejoras]'); pg.wait_for_timeout(200)
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150)
         assert state()['snd']['m'] == 0, 'no se apagó la música'
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150); pg.click('[data-act=closeov]')
         # Todas las pantallas
-        for t in ['manada', 'dex', 'mejoras', 'rank', 'cuenta']:
+        for t in ['manada', 'dex', 'mejoras', 'rank', 'cuenta', 'mapa', 'obj']:
             pg.click(f'[data-t={t}]'); pg.wait_for_timeout(400)
             if shots: pg.screenshot(path=f'{shots}/{name}-{t}.png')
             pg.click('[data-act=closeov]')
