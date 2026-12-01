@@ -445,7 +445,8 @@ PACKS.forEach((p,i)=>{p.z=0;p.t=i});
 PACKS.push({n:'Huevo de regalo',d:'Lo deja un dino rojo con barba blanca…',e:'#e03131',p:'#2f9e44',z:-1,t:9,ss:'navidad',cost:400,w:[45,30,18,0,7]});
 const tierZ=()=>ZONES.reduce((a,z,i)=>(S.lv||1)>=(z.lv||0)?i:a,0),tierMul=()=>ZONES[tierZ()].mul;
 const pcost=p=>p.ss?p.cost*tierMul():p.cost,seasonPack=()=>{const q=seasonNow();return q?PACKS.findIndex(p=>p.ss===q.id):-1};
-const bv=i=>BV[SP[i].r]*(SP[i].ss?tierMul():ZONES[SP[i].zo].mul),gtOf=i=>GT[SP[i].r]*(1+.5*SP[i].zo);
+const rampH=()=>Math.min(1,.08+((S.stt&&S.stt.h)||0)*.012),rampG=()=>Math.min(1,.25+((S.stt&&S.stt.h)||0)*.012);
+const bv=i=>BV[SP[i].r]*(SP[i].ss?tierMul():ZONES[SP[i].zo].mul),gtOf=i=>GT[SP[i].r]*(1+.5*SP[i].zo)*rampG();
 const UPS=[
  {n:'Parque más grande',d:'+3 huecos para dinos',b:200,k:2.1,max:10},
  {n:'Helechos nutritivos',d:'Crecen un 20% más rápido',b:300,k:2.4,max:10},
@@ -934,7 +935,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   ${own?`<p style="margin:0 2px 10px"><button class="btn s g" data-act="decomode">Mover decoración (${own})</button></p>`:''}
   <div class="decos">${DECOS.filter(q=>!q.prize&&(!q.ss||q.ss===(seasonNow()||{}).id)).map(q=>{const pr=q.c*tierMul();return `<div class="card"><canvas data-deco="${q.id}" data-w="96" data-h="80"></canvas><b>${q.n}</b>${q.ss?'<small style="color:#c92a2a">De temporada</small>':''}<button class="btn s" data-act="buydeco" data-id="${q.id}" data-cost="${pr}">${COIN}${fmt(pr)}</button></div>`}).join('')}</div>`;
   el.querySelectorAll('canvas[data-deco]').forEach(cn=>{const w=96,h=80,lw=48,lh=40;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,.42);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-3-o.oy))})}
- else if(tab=='huevos'){el.innerHTML=`${stabs()}<p class="hint">Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.ss?p.ss!==(seasonNow()||{}).id:S.lv<ZONES[p.z].lv){const nz=ZONES.findIndex(z=>S.lv<z.lv);return !p.ss&&p.z===nz&&p.t===0?`<div class="card pack lock"><div class="egg" style="filter:grayscale(1) brightness(.6)">${egg(p.e,p.p,58)}</div><h3>Huevos de ${ZONES[p.z].n}</h3><p>Nuevas especies de ${ZONES[p.z].n.toLowerCase()}. Se desbloquean en el nivel ${ZONES[p.z].lv}.</p></div>`:''}const t=p.w.reduce((a,b)=>a+b);
+ else if(tab=='huevos'){el.innerHTML=`${stabs()}<p class="hint">Los huevos van a la incubadora y tardan según su rareza (ahora: común ${tfmt(HT[0]*rampH()*(1-.1*(S.up[5]||0)))}, raro ${tfmt(HT[2]*rampH()*(1-.1*(S.up[5]||0)))}, legendario ${tfmt(HT[4]*rampH()*(1-.1*(S.up[5]||0)))}). Al principio van rápido y poco a poco tardan más. Como mucho cada 10 huevos sale un raro o mejor. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.ss?p.ss!==(seasonNow()||{}).id:S.lv<ZONES[p.z].lv){const nz=ZONES.findIndex(z=>S.lv<z.lv);return !p.ss&&p.z===nz&&p.t===0?`<div class="card pack lock"><div class="egg" style="filter:grayscale(1) brightness(.6)">${egg(p.e,p.p,58)}</div><h3>Huevos de ${ZONES[p.z].n}</h3><p>Nuevas especies de ${ZONES[p.z].n.toLowerCase()}. Se desbloquean en el nivel ${ZONES[p.z].lv}.</p></div>`:''}const t=p.w.reduce((a,b)=>a+b);
   return `<div class="card pack"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}${p.z>0?` <small class="rg">${ZONES[p.z].n}</small>`:''}</h3><p>${p.d} Trae 3 huevos.</p>
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
   <div class="leg">${p.w.map((x,r)=>x?`<span style="--c:${RAR[r].c}">${RAR[r].n} ${Math.round(x/t*100)}%</span>`:'').join('')}</div></div>
@@ -975,11 +976,12 @@ function hud(){if(cDisp===null)cDisp=S.c;{const q=seasonNow();$('#ssb').hidden=!
 /* ---------- huevos ---------- */
 function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((a,b)=>a+b);let r=Math.random()*tot,ri=0;
  for(;ri<4;ri++){if(r<w[ri])break;r-=w[ri]}
+ if(!p.ss){S.pity=(S.pity||0)+1;if(ri>=2)S.pity=0;else if(S.pity>=10){ri=2;S.pity=0}}
  let pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri&&(p.ss?SP[i].ss===p.ss:SP[i].zo==(p.z||0)&&!SP[i].ss));if(!pool.length)pool=SP.map((s,i)=>i).filter(i=>p.ss?SP[i].ss===p.ss:SP[i].zo==(p.z||0)&&!SP[i].ss);const q=Math.random();
  return{sp:pool[Math.random()*pool.length|0],v:q<.01?3:q<.03?2:q<.07?1:0,open:false,sold:false,nw:false}}
 function buy(i,free){const p=PACKS[i];if(!free&&S.c<pcost(p))return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
  if(!free)S.c-=pcost(p);const now=Date.now(),inst=free==='inst'||S.tut===2;
- for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*(1-.1*(S.up[5]||0))*1000})}
+ for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*(1-.1*(S.up[5]||0))*rampH()*1000})}
  $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(pcost(PACKS[e.p])*.4*(sec/3600)**.8)+1};
 let incKey='';
