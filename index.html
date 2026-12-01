@@ -691,7 +691,11 @@ function fb(f,cx,cy,rx,ry,rot=0,path){const r=Math.max(rx,ry);ctx.fillStyle=f;ct
  if(path)return;
  ell(cx,cy,rx,ry,rot);ctx.lineWidth=4;ctx.strokeStyle=OUT;ctx.stroke();
  if(rx>14){ctx.beginPath();ctx.ellipse(cx,cy,rx*.84,ry*.84,rot,Math.PI*1.1,Math.PI*1.42);ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=2.6;ctx.lineCap='round';ctx.stroke()}}
+const SPR={},SPR3=new Set(['rex','trici','bronti','ptera','raptor','estus','vip','bossJ','bossV','bossG','bossT']);
+function spr(n){let i=SPR[n];if(!i){i=new Image();i.decoding='async';i.src='sprites/'+n+'.webp';SPR[n]=i}return i.complete&&i.naturalWidth?i:null}
+for(const k of SPR3){for(const m of['wait','happy','worry','angry'])spr(k+'_'+m);if(!k.startsWith('boss')&&k!=='vip')spr(k+'_gl')}
 function drawDino(sp,mood,t,seed){
+ if(SPR3.has(sp)){const im=spr(sp+'_'+(mood==='happy'||mood==='angry'||mood==='worry'?mood:'wait'))||spr(sp+'_wait');if(im){ctx.drawImage(im,-124,-165,248,248);return}}
  const S=SPECIES[sp],body=lg(0,-150,0,70,S.c,S.c2),blink=((t+seed)%3.3)<.13;if(S.shape)sp=S.shape;
  if(sp==='bronti'){ell(0,22,64,46);fb(body,0,22,64,46);ell(0,32,40,28);ctx.fillStyle=S.belly;ctx.fill();
   ctx.beginPath();ctx.moveTo(-20,-6);ctx.quadraticCurveTo(-22,-70,-8,-100);ctx.lineTo(16,-100);ctx.quadraticCurveTo(24,-60,20,-6);ctx.closePath();fb(body,0,-55,22,50,0,1);
@@ -846,7 +850,7 @@ function drawSay(c){if(!c.say)return;const L=c.say.t,life=c.say.k==='in'?1.6:2.2
  const h=lines.length*15+12,bw=Math.min(150,Math.max(...lines.map(l=>ctx.measureText(l).width))+20),bx=clamp(x,bw/2+4,LW-bw/2-4),by=y-h+(L<.15?(1-L/.15)*8:0);
  rr(bx-bw/2,by,bw,h,12);fs('#fff',OUT,2.5);ctx.beginPath();ctx.moveTo(x-6,by+h);ctx.lineTo(x,by+h+9);ctx.lineTo(x+6,by+h);fs('#fff',OUT,2.5);ctx.fillStyle='#fff';ctx.fillRect(x-4.5,by+h-3,9,4);
  lines.forEach((l,i)=>txt(l,bx,by+13+i*15,13,OUT,{stroke:null}));ctx.restore()}
-function drawAcc(sp,seed,mood){if(sp==='vip'||sp.startsWith('boss'))return;const H={rex:[0,-80,21,11.5],trici:[0,-76,17,10.5],bronti:[4,-114,13,8.5],ptera:[0,-80,15,10],raptor:[0,-84,15,10],estus:[0,-78,16,10.5]}[sp];if(!H)return;const r=((seed*9301+49297)%233280)/233280;const[hx,hy,sep,er]=H;
+function drawAcc(sp,seed,mood){if(sp==='vip'||sp.startsWith('boss'))return;if(SPR3.has(sp)&&spr(sp+'_wait')){const r=((seed*9301+49297)%233280)/233280;const g=r<.28&&mood!=='happy'&&spr(sp+'_gl');if(g)ctx.drawImage(g,-124,-165,248,248);return}const H={rex:[0,-80,21,11.5],trici:[0,-76,17,10.5],bronti:[4,-114,13,8.5],ptera:[0,-80,15,10],raptor:[0,-84,15,10],estus:[0,-78,16,10.5]}[sp];if(!H)return;const r=((seed*9301+49297)%233280)/233280;const[hx,hy,sep,er]=H;
  if(r<.28){ctx.fillStyle='#1b1b1b';for(const s2 of[-1,1]){rr(hx+s2*sep-er*1.15,hy-6-er*.75,er*2.3,er*1.5,er*.6);ctx.fill()}ctx.fillRect(hx-sep+er,hy-6-er*.35,(sep-er)*2,2.5);ctx.fillStyle='rgba(255,255,255,.55)';for(const s2 of[-1,1]){rr(hx+s2*sep-er*.7,hy-6-er*.55,er*.8,er*.35,er*.2);ctx.fill()}}
  if(r>.5&&r<.72){ctx.strokeStyle='#ffd23f';ctx.lineWidth=3.2;ctx.beginPath();ctx.arc(0,-22,22,Math.PI*.15,Math.PI*.85);ctx.stroke();ctx.strokeStyle='#c98a00';ctx.lineWidth=1.2;ctx.stroke();ell(0,0,5,6);fs('#ffd23f',OUT,1.5)}
  if(r>.82&&sp!=='trici'&&sp!=='estus'){const top=hy-(sp==='bronti'?24:sp==='rex'?38:32);ctx.beginPath();ctx.ellipse(hx,top+4,er*2.3,er*1.3,0,Math.PI,0);fs('#ff4d6d',OUT,2.4);rr(hx-er*3.4,top+1,er*1.4,5,2);fs('#c9184a',OUT,1.8);ell(hx,top-er*1.2,2.5,2.5);fs('#fff',OUT,1)}}
