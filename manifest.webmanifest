@@ -1,7 +1,7 @@
 {
-  "name": "Dinovalle",
-  "short_name": "Dinovalle",
-  "description": "Un valle prehistórico relajante: abre huevos, cría dinosaurios, véndelos y completa el Dinodex.",
+  "name": "NekoPark",
+  "short_name": "NekoPark",
+  "description": "Eres el dueño de un parque jurásico: incuba huevos, cría dinosaurios y completa el Dinodex.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -9,10 +9,28 @@
   "orientation": "landscape",
   "background_color": "#355a30",
   "theme_color": "#355a30",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

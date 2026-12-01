@@ -1,6 +1,6 @@
-# Dinovalle
+# NekoPark
 
-Juego relajante de dinosaurios para móvil y ordenador, en horizontal. Abre huevos, deja que tus dinos crezcan en el valle, véndelos y completa el Dinodex con sus 21 especies y 4 colores.
+Juego relajante en pixel art para móvil y ordenador, en horizontal. Eres el dueño de un parque jurásico: incuba huevos, deja que tus dinos crezcan, gana monedas con ellos y completa el Dinodex. Neko, la guarda del parque, te enseña a jugar.
 
 **Jugar:** https://alvaro057.github.io/dino-chef/
 

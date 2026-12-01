@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dinovalle</title>
-<meta name="description" content="Un valle prehistórico relajante: abre huevos, cría dinosaurios, véndelos y completa el Dinodex.">
+<title>NekoPark</title>
+<meta name="description" content="Eres el dueño de un parque jurásico: incuba huevos, cría dinosaurios, véndelos y completa el Dinodex.">
 <meta name="theme-color" content="#355a30">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:title" content="Dinovalle">
-<meta property="og:description" content="Abre huevos, cría dinosaurios y completa el Dinodex.">
+<meta property="og:title" content="NekoPark">
+<meta property="og:description" content="Eres el dueño de un parque jurásico. Incuba huevos, cría dinos y completa el Dinodex.">
 <meta property="og:image" content="https://alvaro057.github.io/dino-chef/og-image.png">
 <meta property="og:url" content="https://alvaro057.github.io/dino-chef/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: relajado, juguetón, de coleccionista
-IDEA: un terrario-valle prehistórico, como una pecera pero con helechos y un volcán
+IDEA: NekoPark, un parque jurásico, como una pecera pero con helechos y un volcán
 PICTURE: el valle animado con los dinos paseando, ocupa la mitad de la pantalla
 COLOUR and TYPE: arena y jungla, lava naranja como acento; Fredoka redondeada
 LAYOUT: columna de móvil: marcador, valle, pestañas, panel */
@@ -188,6 +188,14 @@ button.hb:active{transform:translateY(2px)}
 .ie.all{justify-content:center;font-size:14px;font-weight:700;background:linear-gradient(#69c34d,#2f9e44);box-shadow:0 -3px 0 #14521f,0 3px 0 #14521f,-3px 0 0 #14521f,3px 0 0 #14521f}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){.inc{top:52px;gap:4px}.ie{width:52px;font-size:11px}.ie svg{width:22px;height:auto}}
+/* tutorial con Neko */
+.tut{position:absolute;z-index:15;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;background:#fffaee;color:#1f2b1c;padding:10px 12px;box-shadow:0 -4px 0 #17403a,0 4px 0 #17403a,-4px 0 0 #17403a,4px 0 0 #17403a,0 10px 0 rgba(0,0,0,.25);animation:up .25s steps(3)}
+.tut[hidden]{display:none}.tut.b{bottom:max(14px,calc(var(--sb) + 8px))}.tut.t{top:max(70px,calc(var(--st) + 64px))}
+.tut svg{flex:none;width:64px;height:auto}.tut p{margin:0 0 6px;font-size:16px;line-height:1.3}.tut .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tut .skip{color:#6b725f;font-size:14px;text-decoration:underline;min-height:36px;padding:0 6px}
+.hl{animation:hl 1s steps(2) infinite!important;position:relative;z-index:16}
+@keyframes hl{50%{filter:brightness(1.35);transform:translateY(-3px)}}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.tut{padding:7px 10px}.tut svg{width:48px}.tut p{font-size:14px;margin-bottom:4px}}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
 .hb,.btn,.pane,.slot,.info,.card,.tag,.gbtn,.dx,.field input,.bar,.bar i,.toast,.slot .win,.row canvas,.lv i,.odds{border-radius:0!important}
 .hb{border:0!important;margin:3px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)!important}
@@ -209,6 +217,7 @@ button.hb:active{transform:translateY(2px)}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
+ <div class="tut b" id="tut" hidden></div>
  <div class="hud tl">
   <button class="hb" data-act="tab" data-t="huevos">Tienda</button>
   <div class="hb money" title="Monedas"><svg class="coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#7a4a00"/><rect x="1" y="1" width="1" height="1" fill="#7a4a00"/><rect x="2" y="1" width="4" height="1" fill="#ffd43b"/><rect x="6" y="1" width="1" height="1" fill="#7a4a00"/><rect x="0" y="2" width="1" height="1" fill="#7a4a00"/><rect x="1" y="2" width="1" height="1" fill="#ffd43b"/><rect x="2" y="2" width="1" height="1" fill="#fff6c0"/><rect x="3" y="2" width="3" height="1" fill="#ffd43b"/><rect x="6" y="2" width="1" height="1" fill="#e8a400"/><rect x="7" y="2" width="1" height="1" fill="#7a4a00"/><rect x="0" y="3" width="1" height="1" fill="#7a4a00"/><rect x="1" y="3" width="1" height="1" fill="#fff6c0"/><rect x="2" y="3" width="4" height="1" fill="#ffd43b"/><rect x="6" y="3" width="1" height="1" fill="#e8a400"/><rect x="7" y="3" width="1" height="1" fill="#7a4a00"/><rect x="0" y="4" width="1" height="1" fill="#7a4a00"/><rect x="1" y="4" width="5" height="1" fill="#ffd43b"/><rect x="6" y="4" width="1" height="1" fill="#e8a400"/><rect x="7" y="4" width="1" height="1" fill="#7a4a00"/><rect x="0" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="5" width="4" height="1" fill="#ffd43b"/><rect x="5" y="5" width="2" height="1" fill="#e8a400"/><rect x="7" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="6" width="4" height="1" fill="#e8a400"/><rect x="6" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="7" width="4" height="1" fill="#7a4a00"/></svg><span id="cn">0</span></div>
@@ -252,7 +261,7 @@ const PACKS=[
  {n:'Huevo fósil real',d:'Para los mejores paleontólogos.',cost:20000,w:[0,0,40,45,15],e:'#c9c3e8',p:'#5f548f'}
 ];
 const UPS=[
- {n:'Valle más grande',d:'+3 huecos para dinos',b:200,k:2.1,max:10},
+ {n:'Parque más grande',d:'+3 huecos para dinos',b:200,k:2.1,max:10},
  {n:'Helechos nutritivos',d:'Crecen un 20% más rápido',b:300,k:2.4,max:10},
  {n:'Caricias doradas',d:'Más monedas al tocar dinos',b:150,k:2,max:10},
  {n:'Incubadora',d:'Más suerte con las rarezas',b:1000,k:3,max:5},
@@ -476,11 +485,11 @@ let sparks=[];const spark=(x,y)=>sparks.push({x,y,t:.5});
 function pop(x,y,txt,h){const e=document.createElement('div');e.className='pop'+(h==='c'?' c':h?' h':'');e.style.left=x+'px';e.style.top=y+'px';e.textContent=txt;$('#fx').appendChild(e);setTimeout(()=>e.remove(),950)}
 const ROT=matchMedia('(orientation:portrait) and (pointer:coarse)');
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.matches,x=rt?e.clientY-r.top:e.clientX-r.left,y=rt?r.right-e.clientX:e.clientY-r.top;let best=null,bs=-1,bp;
- for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(26,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
+ for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(36,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
  if(!best){sel=null;info();return}
  sel=best.id;
  if(T-best.cool>.5){best.cool=T;best.hop=.35;const sp=SP[best.sp],gain=Math.ceil((1+sp.r*2)*(1+.5*S.up[2]));earnC(gain);best.g=Math.min(1,best.g+.015);
-  pop(bp.x,bp.y-(bp.fly?60:70)*bp.s,'+'+gain);pop(bp.x+18,bp.y-(bp.fly?50:55)*bp.s,'♥',1);vib(8)}
+  pop(bp.x,bp.y-(bp.fly?60:70)*bp.s,'+'+gain);pop(bp.x+18,bp.y-(bp.fly?50:55)*bp.s,'♥',1);vib(8);if(S.tut===5)tutGo(6)}
  info()});
 
 /* ---------- ficha ---------- */
@@ -505,7 +514,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   (S.dn.length?S.dn.slice().sort((a,b)=>b.g-a.g).map(d=>{const sp=SP[d.sp];return `<div class="row" id="r${d.id}"><canvas data-sp="${d.sp}" data-v="${d.v}" data-w="64" data-h="52"></canvas>
    <div><b>${sp.n}</b><div style="margin:2px 0 5px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div></div>
    <button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(val(d))}</span></button></div>`}).join('')
-  :`<div class="empty">Tu valle está vacío.<br>Compra un huevo para empezar.</div>`)+`</div>`}
+  :`<div class="empty">Tu parque está vacío.<br>Compra un huevo para empezar.</div>`)+`</div>`}
  else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length;
   el.innerHTML=`<div class="card"><div class="head"><h2>Descubiertos</h2><b>${got}/${tot}</b></div><div class="bar"><i style="width:${got/tot*100}%"></i></div>
   <p class="hint" style="margin:8px 0 0">Cada especie tiene 4 colores: normal, albino (×3), sombra (×5) y dorado (×10). Descubrir uno nuevo da una recompensa.</p>`+
@@ -532,7 +541,7 @@ function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((
  const pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri),q=Math.random();
  return{sp:pool[Math.random()*pool.length|0],v:q<.01?3:q<.03?2:q<.07?1:0,open:false,sold:false,nw:false}}
 function buy(i,free){const p=PACKS[i];if(!free&&S.c<p.cost)return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
- if(!free)S.c-=p.cost;const now=Date.now(),inst=free==='inst';
+ if(!free)S.c-=p.cost;const now=Date.now(),inst=free==='inst'||S.tut===2;
  for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*1000})}
  $('#ov').hidden=true;vib(15);save();incUI();return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(PACKS[e.p].cost*.4*(sec/3600)**.8)+1};
@@ -541,8 +550,8 @@ function incUI(){const el=$('#inc'),now=Date.now();if(!S.inc.length){el.innerHTM
  el.innerHTML=S.inc.map(e=>{const sp=SP[e.sp],p=PACKS[e.p],rem=(e.done-now)/1000,ok=rem<=0,pr=ok?1:Math.min(1,(now-e.st)/(e.done-e.st));
   return `<button class="ie${ok?' ok':''}" data-act="egg" data-id="${e.id}" aria-label="Huevo ${RAR[sp.r].n}${ok?', listo':''}" style="--rc:${RAR[sp.r].c}">
   ${S.dex[e.sp+'-'+e.v]?'':'<i class="nwi" title="Nuevo">★</i>'}<span class="rl">${['Común','P. común','Raro','Épico','Legend.'][sp.r]}</span>${egg(p.e,p.p,30)}<span class="tm">${ok?'¡Listo!':tfmt(rem).replace(' min ','m ').replace(' s','s').replace(' h ','h ')}</span><span class="pb"><i style="width:${pr*100}%"></i></span></button>`}).join('')+
-  (ready>1?`<button class="ie all" data-act="eggall">Abrir ${ready}</button>`:'')}
-function openEggs(list){if(!list.length||S.hatch)return;S.inc=S.inc.filter(e=>!list.includes(e));
+  (ready>1?`<button class="ie all${S.tut===3?' hl':''}" data-act="eggall">Abrir ${ready}</button>`:'')}
+function openEggs(list){if(!list.length||S.hatch)return;S.inc=S.inc.filter(e=>!list.includes(e));if(S.tut===3)tutGo(4);
  S.hatch={p:list[0].p,eggs:list.map(e=>({p:e.p,sp:e.sp,v:e.v,open:false,sold:false,nw:false}))};save();incUI();hatchUI()}
 function eggUI(id){const e=S.inc.find(z=>z.id===id);if(!e)return;if(e.done<=Date.now()){openEggs([e]);return}
  const m=$('#modal'),sp=SP[e.sp],p=PACKS[e.p],c=skipCost(e);m.hidden=false;
@@ -552,13 +561,13 @@ function eggUI(id){const e=S.inc.find(z=>z.id===id);if(!e)return;if(e.done<=Date
 
 function hatchUI(){const m=$('#modal'),h=S.hatch;if(!h){m.hidden=true;return}m.hidden=false;const p=PACKS[h.p],ttl=h.eggs.length>3||h.eggs.some(e=>e.p!=null&&e.p!==h.p)?'¡Han nacido!':p.n;
  const keep=h.eggs.filter(e=>e.open&&!e.sold).length,all=h.eggs.every(e=>e.open),free=cap()-S.dn.length;
- m.innerHTML=`<div class="hatch" role="dialog" aria-label="${ttl}"><h2>${ttl}</h2><p class="hint" style="margin:0">${all?'Elige a quién llevas al valle y a quién vendes.':'Toca cada huevo para abrirlo.'}</p>
+ m.innerHTML=`<div class="hatch" role="dialog" aria-label="${ttl}"><h2>${ttl}</h2><p class="hint" style="margin:0">${all?'Elige a quién llevas al parque y a quién vendes.':'Toca cada huevo para abrirlo.'}</p>
  <div class="slots" style="grid-template-columns:repeat(${Math.min(3,h.eggs.length)},minmax(0,${h.eggs.length<3?'200px':'1fr'}));justify-content:center">${h.eggs.map((e,i)=>{if(!e.open)return `<button class="slot eg" data-act="open" data-i="${i}" aria-label="Abrir huevo">${egg(PACKS[e.p??h.p].e,PACKS[e.p??h.p].p,64)}<span class="tap">Tocar</span></button>`;
   const sp=SP[e.sp],v=Math.round(BV[sp.r]*VAR[e.v].m*.2);
   return `<div class="slot rv">${e.nw?`<span class="nw">¡Nuevo en el Dinodex! +${fmt(e.nb||0)}</span>`:''}<div class="win"><canvas data-sp="${e.sp}" data-v="${e.v}" data-w="96" data-h="70"></canvas></div><b>${sp.n}</b><div>${tags(sp,e.v)}</div>
   ${e.sold?'<span class="sold">Vendido</span>':`<button class="btn s g" data-act="hsell" data-i="${i}">${COIN}${fmt(v)}</button>`}</div>`}).join('')}</div>
- ${all?`<p class="warn">${keep>free?`Solo tienes ${free} hueco${free==1?'':'s'} libre${free==1?'':'s'}: vende ${keep-free} o mejora el valle.`:''}</p>
-  <button class="btn" style="width:100%" data-act="keep" ${keep>free?'disabled':''}>${keep?`Llevar al valle (${keep})`:'Cerrar'}</button>`
+ ${all?`<p class="warn">${keep>free?`Solo tienes ${free} hueco${free==1?'':'s'} libre${free==1?'':'s'}: vende ${keep-free} o amplía el parque.`:''}</p>
+  <button class="btn" style="width:100%" data-act="keep" ${keep>free?'disabled':''}>${keep?`Llevar al parque (${keep})`:'Cerrar'}</button>`
   :`<button class="btn" style="width:100%" data-act="openall">Abrir todos</button>`}</div>`;
  fillThumbs(m)}
 function crack(i,later){const e=S.hatch.eggs[i];if(e.open)return;e.open=true;const k=e.sp+'-'+e.v;
@@ -598,7 +607,7 @@ function initCloud(){if(!window.supabase||!window.supabase.createClient)return;
 const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 function acctUI(el){
  if(!sb){el.innerHTML=`<div class="card"><p style="margin:0">Ahora mismo no se puede conectar con el servidor. Tu partida sigue guardada en este dispositivo.</p></div>`;return}
- if(!user){el.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">Guarda tu valle en la nube</h3><p class="muted" style="margin:0 0 12px">Inicia sesión con Google para no perder tus dinos y seguir jugando en otro móvil u ordenador.</p>
+ if(!user){el.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">Guarda tu parque en la nube</h3><p class="muted" style="margin:0 0 12px">Inicia sesión con Google para no perder tus dinos y seguir jugando en otro móvil u ordenador.</p>
   <button class="gbtn" data-act="login">${GLOGO}Continuar con Google</button><p class="muted" style="margin:12px 0 0">Solo usamos tu cuenta para guardar tu partida. <a href="privacidad.html">Privacidad</a></p></div>`;return}
  const em=esc(user.email||(user.user_metadata&&user.user_metadata.email)||'tu cuenta de Google');
  if(pending){el.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">Tienes dos partidas distintas</h3><p class="muted" style="margin:0">Elige con cuál quieres seguir. La otra se perderá.</p>
@@ -620,19 +629,37 @@ async function loadRank(){await submitScore(false);let r;try{r=await rpc('dv_get
  const me=r.me;b.innerHTML=(r.top.length?`<ol class="rk">${r.top.map(x=>`<li class="${me&&x.pos===me.pos&&x.score===me.score?'me':''}"><i>${x.pos}</i><span>${esc(x.name)}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Aún no hay nadie esta semana. ¡Sé el primero!</p>')+
   `<p class="muted" style="margin:10px 0 0">${me?`Vas en el puesto ${me.pos} de ${r.players}.`:`${r.players} jugador${r.players==1?'':'es'} esta semana.`}</p>`}
 
-/* ---------- acciones ---------- */
+/* ---------- tutorial: Neko, la guarda del parque ---------- */
+const NEKO=pix(['..XX........XX..','.XOOX.GGGG.XOOX.','.XOPXGGGGGGXPOX.','.XOOGGGYYGGGOOX.','.XGGGGGGGGGGGGX.','XOOOOOOOOOOOOOOX','XOOWWOOOOOOWWOOX','XOOWKOOOOOOWKOOX','XOOOOOOPPOOOOOOX','XOWOOOOXXOOOOWOX','.XOOOOOOOOOOOOX.','..XXOOOOOOOOXX..','....XXXXXXXX....'],{X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'},64);
+const TUT=[
+ {t:'¡Hola, jefe! Soy Neko, la guarda de NekoPark. Desde hoy eres el dueño de este parque jurásico… pero todavía está vacío.',next:'Siguiente',pos:'b'},
+ {t:'Vamos a por tus primeros dinos. Toca el botón Tienda.',hl:'.tl [data-t=huevos]',pos:'b'},
+ {t:'Compra un Huevo de pantano. Trae 3 huevos.',hl:'[data-act=buy][data-i="0"]',pos:'b'},
+ {t:'Los huevos se incuban arriba y suelen tardar un rato, pero estos te los he adelantado. Toca «Abrir 3».',hl:'#inc .all',pos:'b'},
+ {t:'Toca cada huevo para abrirlo y lleva a los dinos al parque.',pos:'t'},
+ {t:'¡Qué monos! Toca un dino para acariciarlo: te da monedas y crece más rápido.',pos:'t'},
+ {t:'Cuando sean adultos darán monedas solos. Véndelos o quédatelos para completar el Dinodex, y amplía el parque en Mejoras. ¡El parque es tuyo!',next:'¡A jugar!',pos:'b'}];
+if(S.tut==null)S.tut=(!S.earn&&!S.dn.length&&!(S.inc||[]).length)?0:99;
+function tutGo(n){if(S.tut===99||n<=S.tut&&n!==0)return;S.tut=n;save();tutUI()}
+function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));const el=$('#tut'),st=TUT[S.tut];if(!st){el.hidden=true;return}
+ el.hidden=false;el.className='tut '+st.pos;
+ el.innerHTML=`${NEKO}<div><p>${st.t}</p><div class="row2">${st.next?`<button class="btn s g" data-act="tutnext">${st.next}</button>`:''}<button class="skip" data-act="tutskip">Saltar tutorial</button></div></div>`;
+ if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
+
 function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
  pop(p.x,p.y-50*p.s,'+'+fmt(v));if(sel===id){sel=null;info()}save()}
 document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
- if(a=='tab'){tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0}
- else if(a=='closeov')$('#ov').hidden=true;
+ if(a=='tab'){tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0;if(S.tut===1&&tab=='huevos')tutGo(2);tutUI()}
+ else if(a=='closeov'){$('#ov').hidden=true;tutUI()}
  else if(a=='fs')fullscreen();
  else if(a=='login'){if(sb)sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(r=>{if(r.error)toast('No se pudo iniciar sesión')})}
  else if(a=='logout'){cloudSave().finally(()=>sb.auth.signOut().then(()=>{user=null;cloudReady=false;render();toast('Sesión cerrada. Tu partida sigue en este dispositivo')}))}
  else if(a=='savenow'){cloudSave().then(()=>toast(cloudErr||'Guardado en la nube'))}
  else if(a=='usecloud'){if(pending)applyRemote(pending)}
  else if(a=='uselocal'){pending=null;cloudReady=true;cloudSave().then(()=>toast('Guardada esta partida en la nube'));render()}
- else if(a=='buy')buy(i);
+ else if(a=='buy'){if(buy(i)&&S.tut===2)tutGo(3)}
+ else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI()}}
+ else if(a=='tutskip'){S.tut=99;save();tutUI()}
  else if(a=='egg')eggUI(+b.dataset.id);
  else if(a=='eggall')openEggs(S.inc.filter(e=>e.done<=Date.now()));
  else if(a=='closem'){$('#modal').hidden=true;hatchUI()}
@@ -645,8 +672,8 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='openall'){S.hatch.eggs.forEach((_,k)=>crack(k));hatchUI()}
  else if(a=='hsell'){const eg=S.hatch.eggs[i],v=Math.round(BV[SP[eg.sp].r]*VAR[eg.v].m*.2);eg.sold=true;earnC(v);save();hatchUI();hud()}
  else if(a=='keep'){for(const eg of S.hatch.eggs)if(!eg.sold)S.dn.push(prep({id:S.id++,sp:eg.sp,v:eg.v,g:0,x:.1+Math.random()*.8,d:Math.random()}));
-  S.hatch=null;save();hatchUI();render()}
- else if(a=='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(x){}S=fresh();sel=null;info();hatchUI();render();toast('Partida nueva')}
+  S.hatch=null;save();hatchUI();render();if(S.tut===4)tutGo(5)}
+ else if(a=='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(x){}S=fresh();S.tut=0;sel=null;info();hatchUI();incUI();render();tutUI();toast('Partida nueva')}
   else{b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez';b.style.background='#c92a2a'}}
 });
 
@@ -656,7 +683,7 @@ if(document.fullscreenEnabled)$('#fsb').hidden=false;
 /* ---------- arranque ---------- */
 const away=(Date.now()-(S.t||Date.now()))/1000;
 if(away>60&&S.dn.length){const a=Math.min(away,28800),c0=S.c;grow(a);income(a);const g=S.c-c0;setTimeout(()=>toast(g>0?`Mientras no estabas, tu parque ganó ${fmt(g)} monedas`:'Mientras no estabas, tus dinos siguieron creciendo'),600)}
-resize();render();hatchUI();incUI();requestAnimationFrame(frame);
+resize();render();hatchUI();incUI();tutUI();requestAnimationFrame(frame);
 setInterval(hud,400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
 window.addEventListener('load',()=>{initCloud();setTimeout(()=>submitScore(false),4000);
