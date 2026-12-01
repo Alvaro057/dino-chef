@@ -74,13 +74,15 @@ with sync_playwright() as p:
         assert 0 in state()['obj'] and state()['c'] > c0, 'no se pudo recoger el objetivo'
         pg.click('[data-act=closeov]')
         # Sonido: apagar y encender la música
-        pg.click('[data-t=mejoras]'); pg.wait_for_timeout(200)
+        pg.click('[data-t=menu]'); pg.wait_for_timeout(200); pg.click('.mbtn[data-t=mejoras]'); pg.wait_for_timeout(200)
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150)
         assert state()['snd']['m'] == 0, 'no se apagó la música'
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150); pg.click('[data-act=closeov]')
         # Todas las pantallas
-        for t in ['manada', 'dex', 'mejoras', 'rank', 'cuenta', 'mapa', 'obj']:
-            pg.click(f'[data-t={t}]'); pg.wait_for_timeout(400)
+        for t in ['manada', 'dex', 'mapa', 'obj', 'mejoras', 'rank', 'cuenta']:
+            if t in ('mejoras', 'rank', 'cuenta'): pg.click('[data-t=menu]'); pg.wait_for_timeout(200); pg.click(f'.mbtn[data-t={t}]')
+            else: pg.click(f'.hud [data-t={t}]')
+            pg.wait_for_timeout(400)
             if shots: pg.screenshot(path=f'{shots}/{name}-{t}.png')
             pg.click('[data-act=closeov]')
         if shots: pg.screenshot(path=f'{shots}/{name}-valle.png')
