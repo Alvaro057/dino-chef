@@ -449,7 +449,12 @@ const UPS=[
  {n:'Helechos nutritivos',d:'Crecen un 20% más rápido',b:300,k:2.4,max:10},
  {n:'Caricias doradas',d:'Más monedas al tocar dinos',b:150,k:2,max:10},
  {n:'Incubadora',d:'Más suerte con las rarezas',b:1000,k:3,max:5},
- {n:'Más nidos',d:'+3 huevos a la vez en la incubadora',b:500,k:3,max:4}
+ {n:'Más nidos',d:'+3 huevos a la vez en la incubadora',b:500,k:3,max:4},
+ {n:'Incubadora rápida',d:'Los huevos se abren un 10% antes',b:800,k:2.6,max:5},
+ {n:'Veterinario',d:'Dinos más sanos: valen y producen un 10% más',b:1200,k:2.8,max:5},
+ {n:'Taquilla',d:'Los visitantes gastan un 20% más',b:1000,k:2.5,max:5},
+ {n:'Laboratorio genético',d:'+2% de probabilidad de mutación al crecer',b:2500,k:3,max:5},
+ {n:'Radar de Neko',d:'Los acontecimientos aparecen más a menudo',b:1500,k:2.7,max:4}
 ];
 const COIN='<svg class="coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#7a4a00"/><rect x="1" y="1" width="1" height="1" fill="#7a4a00"/><rect x="2" y="1" width="4" height="1" fill="#ffd43b"/><rect x="6" y="1" width="1" height="1" fill="#7a4a00"/><rect x="0" y="2" width="1" height="1" fill="#7a4a00"/><rect x="1" y="2" width="1" height="1" fill="#ffd43b"/><rect x="2" y="2" width="1" height="1" fill="#fff6c0"/><rect x="3" y="2" width="3" height="1" fill="#ffd43b"/><rect x="6" y="2" width="1" height="1" fill="#e8a400"/><rect x="7" y="2" width="1" height="1" fill="#7a4a00"/><rect x="0" y="3" width="1" height="1" fill="#7a4a00"/><rect x="1" y="3" width="1" height="1" fill="#fff6c0"/><rect x="2" y="3" width="4" height="1" fill="#ffd43b"/><rect x="6" y="3" width="1" height="1" fill="#e8a400"/><rect x="7" y="3" width="1" height="1" fill="#7a4a00"/><rect x="0" y="4" width="1" height="1" fill="#7a4a00"/><rect x="1" y="4" width="5" height="1" fill="#ffd43b"/><rect x="6" y="4" width="1" height="1" fill="#e8a400"/><rect x="7" y="4" width="1" height="1" fill="#7a4a00"/><rect x="0" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="5" width="4" height="1" fill="#ffd43b"/><rect x="5" y="5" width="2" height="1" fill="#e8a400"/><rect x="7" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="6" width="4" height="1" fill="#e8a400"/><rect x="6" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="7" width="4" height="1" fill="#7a4a00"/></svg>';
 const EGG=['....XXXX....','...XAAAAX...','..XAHAAAAX..','.XAHAAAAAAX.','.XAAAASSAAX.','XAAAAASSAAAX','XAASSAAAAAAX','XAASSAAAAAAX','XAAAAAAASSAX','XAAAAAAASSAX','.XAAASAAAAX.','.XAAAAAAAAX.','..XXAAAAXX..','....XXXX....'];
@@ -467,7 +472,7 @@ while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];
 const cap=()=>8+3*S.up[0], gmul=()=>1+.2*S.up[1], incCap=()=>6+3*S.up[4];
 const HT=[300,900,3600,10800,28800];
 const fam=i=>S.dex[i+'-0']&&S.dex[i+'-1']&&S.dex[i+'-2']&&S.dex[i+'-3']?1.5:1;
-const val=d=>Math.round((SP[d.sp].ss&&d.zm?BV[SP[d.sp].r]*d.zm:bv(d.sp))*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
+const val=d=>Math.round((1+.1*(S.up[6]||0))*(SP[d.sp].ss&&d.zm?BV[SP[d.sp].r]*d.zm:bv(d.sp))*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
 /* registra en el Dinodex; devuelve la recompensa si es nuevo */
 function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;S.dex[k]=1;addXP(20*(SP[i].r+1));const b=Math.round(bv(i)*VAR[v].m*.5);earnC(b);
  if(fam(i)>1)setTimeout(()=>toast(`¡Familia completa! Los ${SP[i].n} valen ×1,5`),1400);return b}
@@ -490,14 +495,14 @@ const instOf=z=>S.inst[z]||(S.inst[z]={mirador:0,cafe:0,tienda:0});
 const zoneDinos=z=>z===S.z?S.dn:(S.zd[z]||[]);
 function attr(z){const l=zoneDinos(z);if(!l.length)return 0;const vr=new Set(l.map(d=>d.sp)).size,rare=l.reduce((a,d)=>a+SP[d.sp].r+1+(d.v?2:0),0),dc=(S.deco[z]||[]).length;return Math.round((vr*8+rare*2+dc*4)*(1+.25*instOf(z).mirador))}
 const visitors=z=>Math.min(60,Math.floor(attr(z)/12));
-const spend=z=>{const l=zoneDinos(z),avg=l.length?l.reduce((a,d)=>a+val(d),0)/l.length:0;return Math.max(1.5*ZONES[z].mul,avg*.004)*(1+.25*(instOf(z).cafe+instOf(z).tienda))};
+const spend=z=>{const l=zoneDinos(z),avg=l.length?l.reduce((a,d)=>a+val(d),0)/l.length:0;return Math.max(1.5*ZONES[z].mul,avg*.004)*(1+.25*(instOf(z).cafe+instOf(z).tienda))*(1+.2*(S.up[7]||0))};
 const rateVis=()=>S.zn.reduce((a,z)=>a+visitors(z)*spend(z)/60,0);
 const stars=z=>Math.max(1,Math.min(5,Math.floor(attr(z)/60)+1));
 const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r*decoMul()+rateVis()};
 function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=Math.floor(S.acc);if(w>0){S.acc-=w;earnC(w)}}
 function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/gtOf(d.sp));if(d.g>=1&&!d.mu)mutate(d)}}
 /* al hacerse adulto, un dino normal puede mutar de color */
-function mutate(d){d.mu=1;if(d.v!==0||Math.random()>=.05)return;const q=Math.random(),v=q<.6?1:q<.9?2:3,sp=SP[d.sp];d.v=v;const b=regDex(d.sp,v);
+function mutate(d){d.mu=1;if(d.v!==0||Math.random()>=.05+.02*(S.up[8]||0))return;const q=Math.random(),v=q<.6?1:q<.9?2:3,sp=SP[d.sp];d.v=v;const b=regDex(d.sp,v);
  toast(`¡Mutación! Tu ${sp.n} ahora es ${VAR[v].n.toLowerCase()}${b?` · nuevo en el Dinodex +${fmt(b)}`:''}`);vib([40,40,80]);sfx('mut');
  try{const p=wpos(d);for(let i=0;i<14;i++)spark(p.x+(Math.random()-.5)*60*p.s,p.y-Math.random()*70*p.s)}catch(e){}save()}
 const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('es-ES');if(n<1e6)return(n/1e3).toFixed(n<1e5?1:0).replace('.',',')+' k';return(n/1e6).toFixed(2).replace('.',',')+' M'};
@@ -956,7 +961,7 @@ function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((
  return{sp:pool[Math.random()*pool.length|0],v:q<.01?3:q<.03?2:q<.07?1:0,open:false,sold:false,nw:false}}
 function buy(i,free){const p=PACKS[i];if(!free&&S.c<pcost(p))return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
  if(!free)S.c-=pcost(p);const now=Date.now(),inst=free==='inst'||S.tut===2;
- for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*1000})}
+ for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*(1-.1*(S.up[5]||0))*1000})}
  $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(pcost(PACKS[e.p])*.4*(sec/3600)**.8)+1};
 let incKey='';
@@ -1151,10 +1156,10 @@ function evTap(){const k=EV.k;let msg='',m=0;
  let c=0;if(m){c=evCoins(m);earnC(c)}addXP(k==='meteoro'?40:20);sfx(k==='meteoro'?'rare':'coin');
  const p=evPos();pop(p.x,p.y-30,c?'+'+fmt(c):'¡!');for(let i=0;i<12;i++)spark(p.x+(Math.random()-.5)*60,p.y-Math.random()*50);
  toast(msg||({meteoro:'Un trozo de meteorito: ',huellas:'Al final de las huellas había un fósil: ',fosil:'¡Un fósil! ',neko:'Neko: «¡Toma, jefe!» '}[k]+'+'+fmt(c)+' monedas'));
- const wasMet=k==='meteoro';EV=null;evNext=T+150+Math.random()*210;save();
+ const wasMet=k==='meteoro';EV=null;evNext=T+(150+Math.random()*210)*(1-.15*(S.up[9]||0));save();
  if(wasMet)setTimeout(()=>moment('¡Ha caído un meteorito en mi parque!',ZONES[S.z].n+' · NekoPark'),900)}
 function drawEvent(c,dt){if(!EV){if(T>evNext&&S.tut===99&&!S.hatch&&!document.hidden)spawnEv();return}
- const k=LW/W,ky=LH/H,E0=EV;E0.t-=dt;if(E0.t<=0&&!(E0.k==='meteoro'&&E0.f>0)){EV=null;evNext=T+150+Math.random()*210;return}
+ const k=LW/W,ky=LH/H,E0=EV;E0.t-=dt;if(E0.t<=0&&!(E0.k==='meteoro'&&E0.f>0)){EV=null;evNext=T+(150+Math.random()*210)*(1-.15*(S.up[9]||0));return}
  let px=Math.round(E0.x*LW),py=Math.round(LH*(.58+.3*E0.d));const bob=Math.round(T*3)%2;
  const R=(col,x0,y0,w,h)=>{c.fillStyle=col;c.fillRect(x0,y0,w,h)};
  if(E0.k==='meteoro'){if(E0.f>0){E0.f-=dt;const q=Math.max(0,E0.f/1.2),mx=px+Math.round(q*LW*.35),my=py-Math.round(q*LH*.9);
