@@ -412,7 +412,12 @@ const SP=[
 ,
  // Temporada: Navidad prehistórica
  ['Duendesaurio',0,'raptor',120,55,42,.65,'hat',0,'navidad'],['Renodonte',1,'ceratops',25,45,42,.9,'reno',0,'navidad'],
- ['Turronosaurio',2,'ankylo',38,45,70,1,'hat',0,'navidad'],['Papá Noelsaurio',4,'theropod',0,72,46,1.3,'noel',0,'navidad']
+ ['Turronosaurio',2,'ankylo',38,45,70,1,'hat',0,'navidad'],['Papá Noelsaurio',4,'theropod',0,72,46,1.3,'noel',0,'navidad'],
+ // Nuevas especies (al final para no mover las ya guardadas)
+ ['Terizinosaurio',2,'therizino',90,30,50,1.1,'',0],['Microraptor',1,'flyer',220,50,40,.6,'',0],['Coritosaurio',1,'hadro',15,50,50,1,'crest',0],['Uranosaurio',3,'hadro',30,45,48,1.2,'',0],
+ ['Deinoqueiro',3,'therizino',20,40,48,1.35,'',1],['Alxasaurio',1,'therizino',45,40,60,.9,'',1],['Halszkaraptor',0,'raptor',200,25,55,.55,'',1],['Velafrons',2,'hadro',35,55,52,1.05,'crest',1],
+ ['Erlikosaurio',2,'therizino',200,25,62,1,'',2],['Criodrakon',3,'flyer',190,35,70,1.25,'',2],['Polacanthus',1,'ankylo',210,20,55,1,'',2],['Hipacrosaurio',0,'hadro',185,25,62,.8,'crest',2],
+ ['Segnosaurio',1,'therizino',5,45,40,.95,'',3],['Hatzegopteryx',3,'flyer',10,50,38,1.35,'',3],['Ceratosaurio',2,'theropod',15,60,42,1.1,'horns',3],['Scelidosaurio',0,'ankylo',0,35,38,.75,'',3]
 ].map(a=>({n:a[0],r:a[1],a:a[2],h:a[3],s:a[4],l:a[5],z:a[6],f:a[7],zo:a[8]||0,ss:a[9]||''}));
 /* ---------- temporadas (configurables: solo hay que añadir entradas) ---------- */
 const SEASONS=[{id:'navidad',n:'Navidad prehistórica',on:d=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6),fin:'6 de enero',
@@ -568,6 +573,12 @@ function drawDino(ctx,sp,v,t,ph,mv,sil,hop){X=ctx;const c=pal(sp,v,sil),a=sp.a,f
   Ln(15,-33,21,-27,3,c.d);Ln(12,-40,18,-48,8,c.b);E(25,-50,11,8.5,.1,c.b);
   if(f!='nodome'){E(22,-56,10,7.5,0,c.a);for(let i=0;i<3;i++)E(14+i*4,-55-(i==1?2:0),1.8,1.8,0,c.hn)}
   eye(27,-51,2.8,c);
+ }else if(a=='therizino'){
+  leg(-2,-26,g,8,ph+O,mv,c.d);P(c.b,-12,-40,-10,-28,-40,-32+w);P(c.a,-16,-56,-6,-68,-1,-56);P(c.a,-10,-60,0,-72,4,-60);
+  E(0,-40,20,22,.1,c.b);E(5,-34,13,15,0,c.lt);leg(6,-26,g,9,ph,mv,c.b);
+  Ln(8,-56,16,-74,8,c.b);E(20,-78,8.5,6,.1,c.b);E(24,-76,5,2.2,.1,c.lt);
+  Ln(10,-50,22,-44,4,c.d);for(const q of[-2,0,2])Ln(22,-44,30+q,-31,1.6,c.hn);
+  eye(22,-80,2.4,c);
  }else{ // volador
   const fl=sil?.6:Math.sin(t*5);
   P(c.d,-4,-46,10,-46,-6-fl*4,-46-30*fl);Ln(-12,-44,-20,-43,3,c.b);
@@ -808,7 +819,7 @@ function think(d,dt){d.hop=Math.max(0,d.hop-dt);if(d.emT>0)d.emT-=dt;
 /* burbujas de emoción en pixel art */
 const EMO={z:[['XXXX','..X.','.X..','XXXX'],'#5f6b8a'],heart:[['.X.X.','XXXXX','XXXXX','.XXX.','..X..'],'#e03131'],note:[['..XX','..XX','..X.','XXX.','XX..'],'#1c7ed6'],
  '?':[['.XXX.','X...X','...X.','..X..','.....','..X..'],'#6741d9'],'!':[['X','X','X','X','.','X'],'#e8590c'],drop:[['..X..','.XXX.','XXXXX','XXXXX','.XXX.'],'#1c7ed6']};
-const HA={theropod:80,raptor:60,sauropod:105,ceratops:50,stego:52,ankylo:38,hadro:84,pachy:62,flyer:58};
+const HA={therizino:84,theropod:80,raptor:60,sauropod:105,ceratops:50,stego:52,ankylo:38,hadro:84,pachy:62,flyer:58};
 function drawEmo(c,k,x,y){const[m,col]=EMO[k],w=m[0].length,h=m.length,bw=w+4,bh=h+4,bx=x-(bw>>1),by=y-bh;
  c.fillStyle='#21172b';c.fillRect(bx+1,by,bw-2,bh);c.fillRect(bx,by+1,bw,bh-2);c.fillRect(x,by+bh,1,2);
  c.fillStyle='#ffffff';c.fillRect(bx+1,by+1,bw-2,bh-2);c.fillStyle=col;
@@ -1100,7 +1111,7 @@ const OBJ=[
  ['Completa una familia (4 colores)',1,fams],['Ten 20 dinos en el parque',20,()=>allDinos().length],['Consigue un dino épico',1,()=>maxR()>=3?1:0],
  ['Descubre 25 especies',25,species],['Llega al nivel 12',12,()=>S.lv],['Desbloquea el Glaciar',1,()=>S.zn.includes(2)?1:0],['Consigue un dino legendario',1,()=>maxR()>=4?1:0],
  ['Gana 1 millón de monedas en total',1e6,()=>S.earn],['Descubre 40 especies',40,species],['Llega al nivel 20',20,()=>S.lv],['Desbloquea el Volcán',1,()=>S.zn.includes(3)?1:0],
- ['Completa 5 familias',5,fams],['Descubre las 51 especies',51,species],['Completa 15 familias',15,fams]];
+ ['Completa 5 familias',5,fams],[`Descubre las ${SP.filter(q=>!q.ss).length} especies`,SP.filter(q=>!q.ss).length,species],['Completa 15 familias',15,fams]];
 if(!S.obj)S.obj=[];
 const objRew=i=>({c:Math.round(100*1.9**i),x:20+12*i});
 const objActive=()=>OBJ.map((o,i)=>i).filter(i=>!S.obj.includes(i)).slice(0,3);
