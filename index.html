@@ -203,6 +203,8 @@ button.hb:active{transform:translateY(2px)}
 .day.done{filter:grayscale(.7) brightness(.8)}.day.now{background:linear-gradient(#7ad35a,#2f9e44);box-shadow:0 -3px 0 #14521f,0 3px 0 #14521f,-3px 0 0 #14521f,3px 0 0 #14521f;animation:bob 1s steps(2) infinite}
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){.days{gap:4px;margin:8px 0}.day{font-size:11px}.day .coin{width:20px;height:20px}}
 .dx{position:relative}.dx.fam{background:#fff3c4!important}.dx .fb{position:absolute;top:2px;right:2px;background:#ffd43b;color:#3b2f1a;font-size:11px;padding:0 4px}
+.zc{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center}.zp{height:60px;box-shadow:0 0 0 2px #17403a}
+@media (max-width:480px){.zc{grid-template-columns:60px minmax(0,1fr)}.zc>:last-child{grid-column:1/-1}}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
 .hb,.btn,.pane,.slot,.info,.card,.tag,.gbtn,.dx,.field input,.bar,.bar i,.toast,.slot .win,.row canvas,.lv i,.odds{border-radius:0!important}
 .hb{border:0!important;margin:3px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)!important}
@@ -234,6 +236,7 @@ button.hb:active{transform:translateY(2px)}
  </div>
  <div class="hud tr">
   <button class="hb ic" data-act="fs" id="fsb" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
+  <button class="hb ic" data-act="tab" data-t="mapa" aria-label="Mapa del parque" title="Mapa del parque"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-.8v12.6l6 3V8.2z"/></svg></button>
   <button class="hb ic" data-act="tab" data-t="rank" aria-label="Ranking semanal" title="Ranking semanal"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg></button>
   <button class="hb ic" data-act="tab" data-t="manada" aria-label="Tu manada" title="Tu manada"><svg viewBox="0 0 24 24"><path d="M12 20c-3.5 0-5.5-1.9-5.5-4.1S9 12.3 12 12.3s5.5 1.4 5.5 3.6S15.5 20 12 20zM6.3 10.5a2 2.4 0 1 0 0-.1zM10 7a2 2.4 0 1 0 0-.1zM14 7a2 2.4 0 1 0 0-.1zM17.7 10.5a2 2.4 0 1 0 0-.1z" fill="currentColor"/></svg></button>
   <button class="hb ic" data-act="tab" data-t="dex" aria-label="Dinodex" title="Dinodex"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 5.5C5 4 8.5 4 11.2 6v14C8.5 18.3 5 18.3 2 19.6zM12.8 6C15.5 4 19 4 22 5.5v14.1c-3-1.3-6.5-1.3-9.2.4z"/></svg></button>
@@ -261,13 +264,40 @@ const SP=[
  ['Braquiosaurio',3,'sauropod',172,28,52,1.25,''],['Espinosaurio',3,'theropod',192,40,42,1.25,'sail'],['Diplodocus',3,'sauropod',55,35,56,1.3,''],
  ['Quetzalcoatlus',3,'flyer',350,50,58,1.3,''],
  ['Tiranosaurio rex',4,'theropod',140,30,38,1.4,''],['Argentinosaurio',4,'sauropod',265,22,46,1.5,'']
-].map(a=>({n:a[0],r:a[1],a:a[2],h:a[3],s:a[4],l:a[5],z:a[6],f:a[7]}));
+,
+ // Desierto
+ ['Psitacosaurio',0,'ceratops',40,45,60,.75,'',1],['Mononykus',0,'raptor',30,50,66,.6,'nocrest',1],['Shuvuuia',0,'raptor',15,40,72,.55,'',1],
+ ['Pinacosaurio',1,'ankylo',30,40,55,1,'',1],['Citipati',1,'raptor',350,45,55,.9,'',1],['Bagaceratops',1,'ceratops',20,50,55,.8,'',1],
+ ['Tarbosaurio',2,'theropod',25,45,45,1.15,'',1],['Saurolophus',2,'hadro',45,50,50,1.1,'crest',1],
+ ['Nemegtosaurio',3,'sauropod',35,35,55,1.3,'',1],['Gigantoraptor',4,'raptor',10,55,50,1.4,'',1],
+ // Glaciar
+ ['Leaellynasaura',0,'pachy',190,30,60,.6,'nodome',2],['Ugrunaaluk',0,'hadro',200,20,60,.85,'',2],['Alaskacephale',0,'pachy',210,25,55,.8,'',2],
+ ['Edmontosaurio',1,'hadro',180,20,50,1,'crest',2],['Muttaburrasaurio',1,'hadro',160,25,55,1.05,'',2],['Antarctopelta',1,'ankylo',200,25,50,.95,'',2],
+ ['Paquirinosaurio',2,'ceratops',30,30,55,1.1,'',2],['Criolofosaurio',2,'theropod',200,45,55,1.05,'frill',2],
+ ['Glacialisaurio',3,'sauropod',195,30,62,1.25,'',2],['Nanuqsaurio',4,'theropod',220,25,78,1.35,'',2],
+ // Volcán
+ ['Eoraptor',0,'raptor',5,55,45,.6,'',3],['Celofisis',0,'raptor',20,55,50,.7,'nocrest',3],['Masiakasaurio',0,'raptor',350,50,45,.7,'',3],
+ ['Herrerasaurio',1,'theropod',10,50,40,.9,'',3],['Dracorex',1,'pachy',0,55,40,.85,'',3],['Plateosaurio',1,'sauropod',15,40,45,.95,'',3],
+ ['Majungasaurio',2,'theropod',355,60,40,1.1,'horns',3],['Euoplocéfalo',2,'ankylo',10,40,35,1.05,'',3],
+ ['Rapetosaurio',3,'sauropod',0,45,38,1.3,'',3],['Giganotosaurio',4,'theropod',5,65,35,1.45,'',3]
+].map(a=>({n:a[0],r:a[1],a:a[2],h:a[3],s:a[4],l:a[5],z:a[6],f:a[7],zo:a[8]||0}));
+const ZONES=[
+ {n:'Pradera',d:'Helechos, un lago y el volcán dormido.',cost:0,mul:1,th:{ground:['#a3d05e','#96c757','#89bd4f','#7cb348','#6fa941','#64a03b'],hill:'#86bb7d',hill2:'#74a96c',mount:'volcan',lake:['#3f97b0','#57b5cc','#8fdbe8'],plant:'fern',pc:['#2f7d3a','#3b8f40','#24662e'],det:['#4f8a32','#c9c6b4','#9c9a88','#77766a','#ff8fab','#fff3b0','#2f7d3a'],wx:''}},
+ {n:'Desierto',d:'Dunas, mesetas rojas y un oasis.',cost:25000,mul:8,th:{ground:['#f2d38a','#ecc97c','#e3bd6e','#d9b062','#cfa457','#c4994d'],hill:'#e7b77a',hill2:'#d9a066',mount:'mesas',lake:['#2f8fa8','#4fb3c9','#a8e6f0'],plant:'cactus',pc:['#5a9a4a','#7bbf5e','#3f7a35'],det:['#b98b5a','#e9d3b0','#c79f72','#9a744e','#f4ead2','#ff8fab','#9a744e'],wx:'dust'}},
+ {n:'Glaciar',d:'Picos nevados y un lago helado.',cost:300000,mul:64,th:{ground:['#eef6fb','#e3eff7','#d6e7f2','#c9deec','#bcd5e6','#b0cce0'],hill:'#cfe3ef',hill2:'#b9d2e3',mount:'picos',lake:['#6fb7d6','#a8dcef','#e6f7ff'],plant:'pine',pc:['#2f6b5a','#3d7d69','#24574a'],det:['#a9c4d6','#ffffff','#c5d9e6','#8fa9bd','#ffffff','#d6ecff','#8fa9bd'],wx:'snow'}},
+ {n:'Volcán',d:'Ríos de lava y ceniza caliente.',cost:4000000,mul:512,th:{ground:['#5a4a46','#524240','#4a3b3a','#433534','#3c2f2f','#352a2a'],hill:'#4a3a40',hill2:'#3a2e33',mount:'volcanG',lake:['#c2410c','#ff6b2c','#ffc14d'],plant:'dead',pc:['#2a2020','#3a2c2a','#1c1515'],det:['#6b5a58','#8a7a78','#6b5a58','#4a3d3c','#ff8a3d','#ffc14d','#4a3d3c'],wx:'ash',sky:['#6a3a4a','#8a4a52','#b05a4c','#d0784c','#e8985a','#f4b870']}}];
 const PACKS=[
  {n:'Huevo de pantano',d:'Lo que deja la marea del pantano.',cost:50,w:[80,18,2,0,0],e:'#a9cf6a',p:'#5f8f2b'},
  {n:'Huevo volcánico',d:'Incubado junto a la lava.',cost:400,w:[40,40,17,3,0],e:'#ff9a5a',p:'#a33a10'},
  {n:'Huevo de ámbar',d:'Conservado durante millones de años.',cost:3000,w:[0,30,45,22,3],e:'#ffc94a',p:'#b0700a'},
  {n:'Huevo fósil real',d:'Para los mejores paleontólogos.',cost:20000,w:[0,0,40,45,15],e:'#c9c3e8',p:'#5f548f'}
 ];
+PACKS.forEach((p,i)=>{p.z=0;p.t=i});
+[[1,[['Huevo de arena','Medio enterrado en una duna.','#f2d38a','#c4994d'],['Huevo de duna','Calentito por el sol del desierto.','#e8a75a','#9a5a2a'],['Huevo del oasis','Guardado junto al agua fresca.','#7fd0c0','#2f8f7a']]],
+ [2,[['Huevo de escarcha','Cubierto de una fina capa de hielo.','#e6f4fb','#8fb8d6'],['Huevo de nieve','Encontrado en una ventisca.','#c9e6f7','#5f9bc4'],['Huevo de hielo eterno','Congelado desde hace eras.','#a8dcef','#3f7fb0']]],
+ [3,[['Huevo de ceniza','Gris y todavía templado.','#8a7a78','#3a2e2e'],['Huevo de magma','Brilla por dentro.','#ff7a3a','#8a2a08'],['Huevo de obsidiana','Negro, duro y muy raro.','#3a2e3e','#a07ab8']]]
+].forEach(([z,l])=>l.forEach(([n,d,e,p],t)=>PACKS.push({n,d,e,p,z,t,cost:[50,400,3000][t]*ZONES[z].mul,w:[[70,25,5,0,0],[30,40,25,5,0],[0,25,45,25,5]][t]})));
+const bv=i=>BV[SP[i].r]*ZONES[SP[i].zo].mul,gtOf=i=>GT[SP[i].r]*(1+.5*SP[i].zo);
 const UPS=[
  {n:'Parque más grande',d:'+3 huecos para dinos',b:200,k:2.1,max:10},
  {n:'Helechos nutritivos',d:'Crecen un 20% más rápido',b:300,k:2.4,max:10},
@@ -283,7 +313,7 @@ const egg=(c,p,s)=>pix(EGG,{X:'#3a2414',A:c,S:p,H:'#ffffff'},s);
 /* ---------- estado ---------- */
 let S;
 const uuid=()=>{try{return crypto.randomUUID()}catch(e){return'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}};
-const fresh=()=>({c:120,dn:[],dex:{},up:[0,0,0,0],t:Date.now(),id:1,earn:0,hatch:null,inc:[],pid:uuid(),name:'',wk:'',wearn:0});
+const fresh=()=>({c:120,dn:[],dex:{},up:[0,0,0,0],t:Date.now(),id:1,earn:0,hatch:null,inc:[],z:0,zn:[0],zd:{},pid:uuid(),name:'',wk:'',wearn:0});
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.dn))S=Object.assign(fresh(),j)}catch(e){}
 if(!S)S=fresh();
 if(!S.pid)S.pid=uuid();
@@ -291,21 +321,23 @@ while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];
 const cap=()=>8+3*S.up[0], gmul=()=>1+.2*S.up[1], incCap=()=>6+3*S.up[4];
 const HT=[300,900,3600,10800,28800];
 const fam=i=>S.dex[i+'-0']&&S.dex[i+'-1']&&S.dex[i+'-2']&&S.dex[i+'-3']?1.5:1;
-const val=d=>Math.round(BV[SP[d.sp].r]*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
+const val=d=>Math.round(bv(d.sp)*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
 /* registra en el Dinodex; devuelve la recompensa si es nuevo */
-function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;S.dex[k]=1;const b=Math.round(BV[SP[i].r]*VAR[v].m*.5);earnC(b);
+function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;S.dex[k]=1;const b=Math.round(bv(i)*VAR[v].m*.5);earnC(b);
  if(fam(i)>1)setTimeout(()=>toast(`¡Familia completa! Los ${SP[i].n} valen ×1,5`),1400);return b}
 const prep=d=>{d.tx=d.x;d.td=d.d;d.face=Math.random()<.5?1:-1;d.ph=0;d.idle=Math.random()*3;d.cool=0;d.hop=0;d.mv=false;return d};
 S.dn.forEach(prep);
-const ser=()=>({...S,dn:S.dn.map(d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:+d.x.toFixed(3),d:+d.d.toFixed(3),mu:d.mu||0}))});
+const minD=d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:+d.x.toFixed(3),d:+d.d.toFixed(3),mu:d.mu||0});
+const ser=()=>({...S,dn:S.dn.map(minD),zd:Object.fromEntries(Object.entries(S.zd||{}).map(([k,l])=>[k,l.map(minD)]))});
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}}
 const wkId=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=t.getUTCFullYear();return y+'-'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
 function earnC(x){S.c+=x;S.earn+=x;const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}S.wearn+=x}
-const allDinos=()=>S.dn;
+if(S.z==null)S.z=0;if(!Array.isArray(S.zn))S.zn=[0];if(!S.zd)S.zd={};
+const allDinos=()=>{let a=S.dn;for(const k in S.zd)a=a.concat(S.zd[k]);return a};
 const rateOf=d=>d.g>=1?val(d)*.0006:0;
 const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r};
 function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=Math.floor(S.acc);if(w>0){S.acc-=w;earnC(w)}}
-function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/GT[SP[d.sp].r]);if(d.g>=1&&!d.mu)mutate(d)}}
+function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/gtOf(d.sp));if(d.g>=1&&!d.mu)mutate(d)}}
 /* al hacerse adulto, un dino normal puede mutar de color */
 function mutate(d){d.mu=1;if(d.v!==0||Math.random()>=.05)return;const q=Math.random(),v=q<.6?1:q<.9?2:3,sp=SP[d.sp];d.v=v;const b=regDex(d.sp,v);
  toast(`¡Mutación! Tu ${sp.n} ahora es ${VAR[v].n.toLowerCase()}${b?` · nuevo en el Dinodex +${fmt(b)}`:''}`);vib([40,40,80]);sfx('mut');
@@ -441,44 +473,61 @@ const PHASES={
 const hourNow=()=>window.NP_HOUR??new Date().getHours();
 const phaseNow=()=>{const h=hourNow();return h>=21||h<6?'noche':h<8?'amanecer':h<19?'dia':'atardecer'};
 let PH='dia',flies=[];
-function buildBG(){PH=phaseNow();const ph=PHASES[PH];const c=document.createElement('canvas');c.width=LW;c.height=LH;const x=c.getContext('2d',{willReadFrequently:true}),hz=Math.round(LH*.47),R=(a,b)=>a+Math.random()*(b-a);
- bands(x,ph.sky,0,hz);
+let VOLC=null;
+const MTPAL=['#6d5d78','#584a63','#463a52','#7d6c88','#ff6b2c','#ffc14d','#c8774a','#e0915a','#a85f3a','#b86a40','#8fa3b8','#72869c','#ffffff','#dfe9f2','#3a2e3e','#2c2230','#4a3a4e'];
+function drawVolcano(x,vx,vb,vw,vh,c1,c2,rock,R,big){const tw=Math.round(vw*.09);
+ x.fillStyle=c1;x.beginPath();x.moveTo(vx-vw/2,vb);x.lineTo(vx-tw,vb-vh);x.lineTo(vx+tw,vb-vh);x.lineTo(vx+vw/2,vb);x.fill();
+ x.fillStyle=c2;x.beginPath();x.moveTo(vx+tw*.3,vb-vh);x.lineTo(vx+tw,vb-vh);x.lineTo(vx+vw/2,vb);x.lineTo(vx+vw*.14,vb);x.fill();
+ for(let i=0;i<Math.round(vw/6);i++){const yy=R(.25,.95),xx=vx+(R(-.5,.5))*vw*yy*.9;x.fillStyle=Math.random()<.5?rock[0]:rock[1];x.fillRect(Math.round(xx),Math.round(vb-vh+yy*vh),Math.random()<.4?2:1,1)}
+ x.fillStyle='#ff6b2c';x.beginPath();x.moveTo(vx-tw,vb-vh);x.lineTo(vx+tw,vb-vh);x.lineTo(vx+tw*.45,vb-vh*.7);x.lineTo(vx,vb-vh*.82);x.lineTo(vx-tw*.55,vb-vh*.6);x.fill();
+ if(big)for(const k of[-.6,-.2,.25,.55]){x.fillStyle='#ff6b2c';let px=vx+k*tw*2,py=vb-vh+2;for(let j=0;j<vh*.8;j++){px+=Math.round(R(-1,1)+k*.6);x.fillRect(Math.round(px),Math.round(py+j),j%5==0?2:1,1)}}
+ x.fillStyle='#ffc14d';x.fillRect(vx-tw+1,vb-vh,2*tw-1,1);x.fillRect(vx-1,vb-vh+1,2,Math.round(vh*.12));VOLC={x:vx,top:vb-vh,tw}}
+function plantV(x,type,fx,fy,h,k,sw,pc){if(type==='fern'){fernV(x,fx,fy,h,k,sw);return}
+ const P0=Math.round(fx),Y=Math.round(fy),hh=Math.round(h);
+ if(type==='cactus'){const w=Math.max(2,Math.round(h/5));x.fillStyle=pc[0];x.fillRect(P0-(w>>1),Y-hh,w,hh);x.fillRect(P0-(w>>1)-w-1,Y-Math.round(hh*.65),w,Math.round(hh*.35));x.fillRect(P0-(w>>1)-w-1,Y-Math.round(hh*.35),w+2,w);
+  x.fillRect(P0+(w>>1)+1,Y-Math.round(hh*.8),w,Math.round(hh*.3));x.fillRect(P0+(w>>1)-1,Y-Math.round(hh*.55),w+2,w);x.fillStyle=pc[1];x.fillRect(P0-(w>>1),Y-hh,1,hh-1);x.fillStyle=pc[2];x.fillRect(P0+(w>>1)-1+(w>2?0:0),Y-hh+1,1,hh-1)}
+ else if(type==='pine'){for(let i=0;i<3;i++){const ty=Y-hh+Math.round(i*hh*.28),wd=Math.round(hh*(.18+i*.12));x.fillStyle=pc[i%2?1:0];x.beginPath();x.moveTo(P0,ty);x.lineTo(P0-wd,ty+Math.round(hh*.38));x.lineTo(P0+wd,ty+Math.round(hh*.38));x.fill();x.fillStyle='#ffffff';x.fillRect(P0-1,ty,2,1)}x.fillStyle='#5a4030';x.fillRect(P0-1,Y-Math.round(hh*.12),2,Math.round(hh*.12))}
+ else{x.strokeStyle=pc[0];x.lineWidth=Math.max(1,h/10);x.beginPath();x.moveTo(P0,Y);x.lineTo(P0+sw*.3,Y-hh);x.moveTo(P0,Y-hh*.55);x.lineTo(P0-hh*.35,Y-hh*.85);x.moveTo(P0+sw*.15,Y-hh*.7);x.lineTo(P0+hh*.3,Y-hh*.95);x.stroke()}}
+function buildBG(){PH=phaseNow();const ph=PHASES[PH],Z=ZONES[S.z||0],th=Z.th;const c=document.createElement('canvas');c.width=LW;c.height=LH;const x=c.getContext('2d',{willReadFrequently:true}),hz=Math.round(LH*.47),R=(a,b)=>a+Math.random()*(b-a);
+ const sky=PH==='dia'&&th.sky?th.sky:ph.sky;bands(x,sky,0,hz);
  const sx=Math.round(LW*.83),sy=Math.round(LH*ph.sy),sr=Math.max(4,Math.round(LH*.065));
  if(ph.night){for(let i=0;i<Math.round(LW*hz/90);i++){x.fillStyle=Math.random()<.7?'#ffffff':'#c8d4ff';x.fillRect(Math.round(R(0,LW)),Math.round(R(0,hz*.85)),1,1)}
   disc(x,sx,sy,sr,'#f2f0d8');x.fillStyle='#c9c6ad';x.fillRect(sx-Math.round(sr*.4),sy-Math.round(sr*.2),2,2);x.fillRect(sx+Math.round(sr*.2),sy+Math.round(sr*.3),2,1);x.fillRect(sx,sy-Math.round(sr*.55),1,1)}
  else{disc(x,sx,sy,Math.round(sr*1.7),ph.halo,true);disc(x,sx,sy,sr,ph.sun)}
- // volcán con rocas y ríos de lava
- const vx=Math.round(LW*.27),vb=hz+3,vw=Math.round(Math.min(LW*.46,LH*1.1)),vh=Math.round(LH*.3),tw=Math.round(vw*.09);
- x.fillStyle='#6d5d78';x.beginPath();x.moveTo(vx-vw/2,vb);x.lineTo(vx-tw,vb-vh);x.lineTo(vx+tw,vb-vh);x.lineTo(vx+vw/2,vb);x.fill();
- x.fillStyle='#584a63';x.beginPath();x.moveTo(vx+tw*.3,vb-vh);x.lineTo(vx+tw,vb-vh);x.lineTo(vx+vw/2,vb);x.lineTo(vx+vw*.14,vb);x.fill();
- for(let i=0;i<Math.round(vw/6);i++){const yy=R(.25,.95),xx=vx+(R(-.5,.5))*vw*yy*.9;x.fillStyle=Math.random()<.5?'#463a52':'#7d6c88';x.fillRect(Math.round(xx),Math.round(vb-vh+yy*vh),Math.random()<.4?2:1,1)}
- x.fillStyle='#ff6b2c';x.beginPath();x.moveTo(vx-tw,vb-vh);x.lineTo(vx+tw,vb-vh);x.lineTo(vx+tw*.45,vb-vh*.7);x.lineTo(vx,vb-vh*.82);x.lineTo(vx-tw*.55,vb-vh*.6);x.fill();
- x.fillStyle='#ffc14d';x.fillRect(vx-tw+1,vb-vh,2*tw-1,1);x.fillRect(vx-1,vb-vh+1,2,Math.round(vh*.12));
- // colinas lejanas
- x.fillStyle='#86bb7d';x.beginPath();x.moveTo(0,hz+3);for(let xx=0;xx<=LW;xx+=3)x.lineTo(xx,hz-2-Math.sin(xx/LW*7+1)*LH*.022-Math.sin(xx/LW*17)*LH*.009);x.lineTo(LW,hz+3);x.fill();
- x.fillStyle='#74a96c';for(let xx=0;xx<LW;xx+=1)if(Math.sin(xx*.7)>.6)x.fillRect(xx,hz-1,1,1);
- // suelo a franjas con tramado
- bands(x,['#a3d05e','#96c757','#89bd4f','#7cb348','#6fa941','#64a03b'],hz,LH);
- // lago
- const lx=Math.round(LW*.74),ly=Math.round(LH*.54),lr=Math.round(LW*.2),lry=Math.max(3,Math.round(LH*.035));
- x.fillStyle='#3f97b0';for(let y=-lry;y<=lry;y++){const w=Math.round(lr*Math.sqrt(1-(y/(lry+.5))**2));x.fillRect(lx-w,ly+y,2*w+1,1)}
- x.fillStyle='#57b5cc';for(let y=-lry;y<lry;y++){const w=Math.round((lr-2)*Math.sqrt(1-(y/(lry+.5))**2));x.fillRect(lx-w,ly+y,2*w+1,1)}
- x.fillStyle='#8fdbe8';x.fillRect(lx-Math.round(lr*.5),ly-1,Math.round(lr*.3),1);x.fillRect(lx+Math.round(lr*.2),ly+1,Math.round(lr*.18),1);
- // detalles del suelo: matas, piedras y flores
+ VOLC=null;const vb=hz+3;
+ if(th.mount==='volcan')drawVolcano(x,Math.round(LW*.27),vb,Math.round(Math.min(LW*.46,LH*1.1)),Math.round(LH*.3),'#6d5d78','#584a63',['#463a52','#7d6c88'],R);
+ else if(th.mount==='volcanG')drawVolcano(x,Math.round(LW*.42),vb,Math.round(Math.min(LW*.7,LH*1.6)),Math.round(LH*.4),'#3a2e3e','#2c2230',['#4a3a4e','#ff6b2c'],R,1);
+ else if(th.mount==='mesas'){for(const[k,wf,hf]of[[.18,.16,.17],[.36,.1,.24],[.58,.2,.13]]){const mx=Math.round(LW*k),mw=Math.round(LW*wf),mh=Math.round(LH*hf);
+   x.fillStyle='#c8774a';x.beginPath();x.moveTo(mx-mw/2-mh*.3,vb);x.lineTo(mx-mw/2,vb-mh);x.lineTo(mx+mw/2,vb-mh);x.lineTo(mx+mw/2+mh*.3,vb);x.fill();
+   x.fillStyle='#a85f3a';x.fillRect(Math.round(mx+mw*.2),vb-mh,Math.round(mw*.3+mh*.3),mh);x.fillStyle='#e0915a';x.fillRect(Math.round(mx-mw/2),vb-mh,mw,1);
+   x.fillStyle='#b86a40';for(let y=vb-mh+3;y<vb;y+=3)x.fillRect(Math.round(mx-mw/2),y,mw,1)}}
+ else if(th.mount==='picos'){for(const[k,wf,hf]of[[.15,.3,.3],[.4,.36,.38],[.66,.28,.26]]){const mx=Math.round(LW*k),mw=Math.round(LW*wf),mh=Math.round(LH*hf);
+   x.fillStyle='#8fa3b8';x.beginPath();x.moveTo(mx-mw/2,vb);x.lineTo(mx,vb-mh);x.lineTo(mx+mw/2,vb);x.fill();
+   x.fillStyle='#72869c';x.beginPath();x.moveTo(mx,vb-mh);x.lineTo(mx+mw/2,vb);x.lineTo(mx+mw*.12,vb);x.fill();
+   x.fillStyle='#ffffff';x.beginPath();x.moveTo(mx,vb-mh);x.lineTo(mx-mw*.15,vb-mh*.68);x.lineTo(mx-mw*.05,vb-mh*.74);x.lineTo(mx+mw*.04,vb-mh*.66);x.lineTo(mx+mw*.15,vb-mh*.7);x.fill()}}
+ x.fillStyle=th.hill;x.beginPath();x.moveTo(0,hz+3);for(let xx=0;xx<=LW;xx+=3)x.lineTo(xx,hz-2-Math.sin(xx/LW*7+1)*LH*.022-Math.sin(xx/LW*17)*LH*.009);x.lineTo(LW,hz+3);x.fill();
+ x.fillStyle=th.hill2;for(let xx=0;xx<LW;xx+=1)if(Math.sin(xx*.7)>.6)x.fillRect(xx,hz-1,1,1);
+ bands(x,th.ground,hz,LH);
+ const lx=Math.round(LW*.74),ly=Math.round(LH*.54),lr=Math.round(LW*.2),lry=Math.max(3,Math.round(LH*.035)),L=th.lake;
+ x.fillStyle=L[0];for(let y=-lry;y<=lry;y++){const w=Math.round(lr*Math.sqrt(1-(y/(lry+.5))**2));x.fillRect(lx-w,ly+y,2*w+1,1)}
+ x.fillStyle=L[1];for(let y=-lry;y<lry;y++){const w=Math.round((lr-2)*Math.sqrt(1-(y/(lry+.5))**2));x.fillRect(lx-w,ly+y,2*w+1,1)}
+ x.fillStyle=L[2];x.fillRect(lx-Math.round(lr*.5),ly-1,Math.round(lr*.3),1);x.fillRect(lx+Math.round(lr*.2),ly+1,Math.round(lr*.18),1);
+ const D=th.det;
  for(let i=0;i<Math.round(LW*LH/700);i++){const xx=Math.round(R(0,LW)),yy=Math.round(R(hz+4,LH-2)),q=Math.random();
-  if(q<.5){x.fillStyle='#4f8a32';x.fillRect(xx,yy,1,1);x.fillRect(xx+2,yy,1,1);x.fillRect(xx+1,yy-1,1,1)}
-  else if(q<.7){x.fillStyle='#9c9a88';x.fillRect(xx,yy,3,2);x.fillStyle='#c9c6b4';x.fillRect(xx,yy,2,1);x.fillStyle='#77766a';x.fillRect(xx+1,yy+1,2,1)}
-  else if(q<.85){x.fillStyle='#ff8fab';x.fillRect(xx,yy,1,1);x.fillStyle='#2f7d3a';x.fillRect(xx,yy+1,1,1)}
-  else{x.fillStyle='#fff3b0';x.fillRect(xx,yy,1,1);x.fillStyle='#2f7d3a';x.fillRect(xx,yy+1,1,1)}}
- // helechos del fondo
- const n=Math.round(LW/17);for(let i=0;i<n;i++)fernV(x,(i+Math.random())*LW/n,hz+R(2,LH*.06),R(6,11)*LH/190,Math.random(),0);
- crisp(x,LW,LH,BGPAL.concat(ph.sky,[ph.sun,ph.halo,'#ffffff','#c8d4ff','#f2f0d8','#c9c6ad']));BG=c;
- flies=Array.from({length:ph.night?14:0},()=>({x:Math.random(),y:.55+Math.random()*.4,p:Math.random()*9}))}
+  if(q<.5){x.fillStyle=D[0];x.fillRect(xx,yy,1,1);x.fillRect(xx+2,yy,1,1);x.fillRect(xx+1,yy-1,1,1)}
+  else if(q<.7){x.fillStyle=D[2];x.fillRect(xx,yy,3,2);x.fillStyle=D[1];x.fillRect(xx,yy,2,1);x.fillStyle=D[3];x.fillRect(xx+1,yy+1,2,1)}
+  else if(q<.85){x.fillStyle=D[4];x.fillRect(xx,yy,1,1);x.fillStyle=D[6];x.fillRect(xx,yy+1,1,1)}
+  else{x.fillStyle=D[5];x.fillRect(xx,yy,1,1);x.fillStyle=D[6];x.fillRect(xx,yy+1,1,1)}}
+ const n=Math.round(LW/17);for(let i=0;i<n;i++)plantV(x,th.plant,(i+Math.random())*LW/n,hz+R(2,LH*.06),R(6,11)*LH/190,Math.random(),0,th.pc);
+ crisp(x,LW,LH,BGPAL.concat(sky,[ph.sun,ph.halo,'#ffffff','#c8d4ff','#f2f0d8','#c9c6ad',th.hill,th.hill2,'#5a4030'],th.ground,th.lake,th.pc,th.det,MTPAL));BG=c;
+ flies=Array.from({length:ph.night&&S.z==0?14:0},()=>({x:Math.random(),y:.55+Math.random()*.4,p:Math.random()*9}));
+ WX=Array.from({length:th.wx==='snow'?70:th.wx==='ash'?50:th.wx==='dust'?25:0},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,e:Math.random()<.35}))}
+let WX=[];
 function cloudSpr(sz){const r=Math.max(3,Math.round(sz)),w=r*5,h=r*3,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
  const parts=[[r*2.5,r*1.6,r],[r*1.3,r*1.9,r*.75],[r*3.7,r*1.9,r*.7]];
  for(const[a,b,rr]of parts)disc(x,Math.round(a),Math.round(b)+1,Math.round(rr),'#d3e3ea');for(const[a,b,rr]of parts)disc(x,Math.round(a),Math.round(b),Math.round(rr),'#ffffff');return c}
-function fernSpr(h,k,f){const w=Math.ceil(h*1.6)+4,hh=Math.ceil(h)+3,c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d',{willReadFrequently:true});
- fernV(x,w/2,hh-1,h,k,f?h*.08:-h*.08);x.strokeStyle='#24662e';crisp(x,w,hh,['#2f7d3a','#3b8f40','#24662e']);return c}
+function fernSpr(h,k,f){const th=ZONES[S.z||0].th,w=Math.ceil(h*1.6)+4,hh=Math.ceil(h)+3,c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d',{willReadFrequently:true});
+ plantV(x,th.plant,w/2,hh-1,h,k,f?h*.08:-h*.08,th.pc);crisp(x,w,hh,th.pc.concat(['#ffffff','#5a4030']));return c}
 function resize(){W=cv.clientWidth||300;H=cv.clientHeight||300;PX=Math.max(2,Math.round(H/190));LW=Math.round(W/PX);LH=Math.round(H/PX);cv.width=LW;cv.height=LH;
  SPR.clear();buildBG();
  front=[];for(let i=0;i<6;i++){const h=Math.round((14+Math.random()*10)*LH/190),k=Math.random();front.push({x:Math.round((i+.2+Math.random()*.6)*LW/6),f:[fernSpr(h,k,0),fernSpr(h,k,1)]})}
@@ -486,9 +535,9 @@ function resize(){W=cv.clientWidth||300;H=cv.clientHeight||300;PX=Math.max(2,Mat
 const ro=new ResizeObserver(resize);ro.observe(cv);
 function bg(t){const c=cx;c.drawImage(BG,0,0);
  for(const k of clouds){k.x+=k.v/60;if(k.x>1.25)k.x=-.25;c.drawImage(k.c,Math.round(k.x*LW-k.c.width/2),Math.round(k.y*LH))}
- const hz=Math.round(LH*.47),vx=Math.round(LW*.27),vt=hz+3-Math.round(LH*.3);
- for(let i=0;i<5;i++){const p=(t*.07+i/5)%1;disc(c,Math.round(vx+Math.sin(p*5+i)*3+p*LW*.03),Math.round(vt-2-p*LH*.24),Math.round(1+p*LH*.06),['#f1eef3','#dcd6e2','#c7c0cf'][Math.min(2,p*3|0)])}
- c.fillStyle='#ffffff';const gx=Math.round(LW*.66+Math.sin(t)*2);c.fillRect(gx,Math.round(LH*.535),3,1)}
+ if(VOLC){const vx=VOLC.x,vt=VOLC.top;
+ for(let i=0;i<5;i++){const p=(t*.07+i/5)%1;disc(c,Math.round(vx+Math.sin(p*5+i)*3+p*LW*.03),Math.round(vt-2-p*LH*.24),Math.round(1+p*LH*.06),['#f1eef3','#dcd6e2','#c7c0cf'][Math.min(2,p*3|0)])}}
+ c.fillStyle=ZONES[S.z||0].th.lake[2];const gx=Math.round(LW*.66+Math.sin(t)*2);c.fillRect(gx,Math.round(LH*.535),3,1)}
 function wpos(d){const sp=SP[d.sp],fly=sp.a=='flyer',s=Math.min(W,H*1.45,640)/430*sp.z*(.45+.55*d.g)*(.78+.32*d.d)*.88;
  return{x:d.x*W,y:fly?H*(.1+.22*d.d)+45*s+Math.sin(T*1.4+d.id)*4:H*(.6+.34*d.d),s,fly}}
 function think(d,dt){const fly=SP[d.sp].a=='flyer';d.hop=Math.max(0,d.hop-dt);
@@ -509,9 +558,14 @@ function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.0
   if(d.v==3&&Math.random()<.04)spark(p.x+(Math.random()-.5)*40*p.s,p.y-(20+Math.random()*50)*p.s)}
  for(const f of front){const im=f.f[Math.floor(T*1.2+f.x)%2];c.drawImage(im,f.x-(im.width>>1),LH-im.height+2)}
  {const ph=PHASES[PH];if(ph.tint){c.fillStyle=ph.tint;c.fillRect(0,0,LW,LH)}
-  if(ph.night){const hz=Math.round(LH*.47),vx=Math.round(LW*.27),vt=hz+3-Math.round(LH*.3),tw=Math.round(Math.min(LW*.46,LH*1.1)*.09);
-   c.fillStyle=T%1<.5?'#ff8a3d':'#ffb347';c.fillRect(vx-tw+1,vt,2*tw-1,1);c.fillStyle='#ff6b2c';c.fillRect(vx-1,vt+1,2,Math.round(LH*.035));
+  if(ph.night){if(VOLC){const vx=VOLC.x,vt=VOLC.top,tw=VOLC.tw;
+   c.fillStyle=T%1<.5?'#ff8a3d':'#ffb347';c.fillRect(vx-tw+1,vt,2*tw-1,1);c.fillStyle='#ff6b2c';c.fillRect(vx-1,vt+1,2,Math.round(LH*.035))}
    for(const f of flies){f.p+=dt;const on=Math.sin(f.p*2.3)>.2;if(!on)continue;c.fillStyle='#d8ff6a';c.fillRect(Math.round((f.x+Math.sin(f.p*.4)*.03)*LW),Math.round((f.y+Math.cos(f.p*.5)*.02)*LH),1,1)}}}
+ {const wx=ZONES[S.z||0].th.wx;for(const q of WX){
+   if(wx==='snow'){q.y+=q.v*dt;q.x+=Math.sin(T+q.v*90)*.0006;c.fillStyle='#ffffff'}
+   else if(wx==='ash'){if(q.e){q.y-=q.v*dt*.8;c.fillStyle=T*3%1<.5?'#ff8a3d':'#ffc14d'}else{q.y+=q.v*dt*.5;c.fillStyle='#8a7a78'}}
+   else{q.x+=q.v*dt*.6;q.y+=Math.sin(T*2+q.v*50)*.0005;c.fillStyle='#e9d3b0'}
+   if(q.y>1)q.y=0;if(q.y<0)q.y=1;if(q.x>1)q.x=0;c.fillRect(Math.round(q.x*LW),Math.round(q.y*LH),1,1)}}
  sparks=sparks.filter(s0=>(s0.t-=dt)>0);for(const s0 of sparks){const x0=Math.round(s0.x*k),y0=Math.round((s0.y-(.5-s0.t)*20)*ky);c.fillStyle=s0.t>.25?'#ffffff':'#fff3a0';c.fillRect(x0,y0,1,1);if(s0.t>.2){c.fillStyle='#fff3a0';c.fillRect(x0-1,y0,1,1);c.fillRect(x0+1,y0,1,1);c.fillRect(x0,y0-1,1,1);c.fillRect(x0,y0+1,1,1)}}
  requestAnimationFrame(frame)}
 let sparks=[];const spark=(x,y)=>sparks.push({x,y,t:.5});
@@ -527,16 +581,16 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
 
 /* ---------- ficha ---------- */
 function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=true;sel=null;return}
- const sp=SP[d.sp],rem=(1-d.g)*GT[sp.r]/gmul();el.hidden=false;
+ const sp=SP[d.sp],rem=(1-d.g)*gtOf(d.sp)/gmul();el.hidden=false;
  el.innerHTML=`<div><h3>${sp.n}</h3><div style="margin:3px 0 6px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
  <small style="color:var(--mute)">${d.g>=1?'¡Adulto! Vale lo máximo.':'Adulto en '+tfmt(rem)}</small></div>
  <button class="btn s" data-act="sell" data-id="${d.id}">${COIN}${fmt(val(d))}</button><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
-let tab='huevos';
-function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta'}[tab];
- if(tab=='huevos'){el.innerHTML=`<p class="hint">Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{const t=p.w.reduce((a,b)=>a+b);
+let tab='huevos',dexZ=null;
+function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Mapa del parque'}[tab];
+ if(tab=='huevos'){el.innerHTML=`<p class="hint"><b>Huevos de ${ZONES[S.z].n}.</b> Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.z!==S.z)return'';const t=p.w.reduce((a,b)=>a+b);
   return `<div class="card pack"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}</h3><p>${p.d} Trae 3 huevos.</p>
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
   <div class="leg">${p.w.map((x,r)=>x?`<span style="--c:${RAR[r].c}">${RAR[r].n} ${Math.round(x/t*100)}%</span>`:'').join('')}</div></div>
@@ -548,12 +602,18 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
    <div><b>${sp.n}</b><div style="margin:2px 0 5px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div></div>
    <button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(val(d))}</span></button></div>`}).join('')
   :`<div class="empty">Tu parque está vacío.<br>Compra un huevo para empezar.</div>`)+`</div>`}
- else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length;
+ else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length,DZ=dexZ??S.z;
   el.innerHTML=`<div class="card"><div class="head"><h2>Descubiertos</h2><b>${got}/${tot}</b></div><div class="bar"><i style="width:${got/tot*100}%"></i></div>
+  <div class="field" style="margin-top:10px">${ZONES.map((z,i)=>`<button class="btn s${i===DZ?' g':''}" data-act="dexz" data-z="${i}" aria-pressed="${i===DZ}">${z.n}</button>`).join('')}</div>
   <p class="hint" style="margin:8px 0 0">Cada especie tiene 4 colores: normal, albino (×3), sombra (×5) y dorado (×10). Descubrir uno da una recompensa y, con los 4, la familia vale ×1,5. Al hacerse adultos, los dinos normales pueden mutar de color.</p>`+
-  RAR.map((r,ri)=>`<div class="rh" style="--c:${r.c}">${r.n}</div><div class="dex">`+SP.map((sp,i)=>{if(sp.r!=ri)return'';const has=[0,1,2,3].map(v=>!!S.dex[i+'-'+v]),fv=has.indexOf(true);
+  RAR.map((r,ri)=>`<div class="rh" style="--c:${r.c}">${r.n}</div><div class="dex">`+SP.map((sp,i)=>{if(sp.r!=ri||sp.zo!==DZ)return'';const has=[0,1,2,3].map(v=>!!S.dex[i+'-'+v]),fv=has.indexOf(true);
    return `<div class="dx${fam(i)>1?' fam':''}">${fam(i)>1?'<span class="fb">×1,5</span>':''}<canvas data-sp="${i}" data-v="${Math.max(0,fv)}" data-sil="${fv<0?1:0}" data-w="84" data-h="62"></canvas><b>${fv<0?'???':sp.n}</b>
    <div class="dots">${has.map((h,v)=>`<i class="${h?'on':''}" style="background:${VAR[v].c}" title="${VAR[v].n}"></i>`).join('')}</div></div>`}).join('')+`</div>`).join('')+`</div>`}
+ else if(tab=='mapa'){el.innerHTML=`<p class="hint">Cada zona del parque tiene sus propias especies, sus huevos y su paisaje. Tus dinos siguen creciendo y dando monedas aunque no estés mirando su zona.</p>`+
+  ZONES.map((z,i)=>{const own=S.zn.includes(i),here=i===S.z,n=here?S.dn.length:(S.zd[i]||[]).length,sp=SP.filter(q=>q.zo===i).length,got=SP.reduce((a,q,k)=>a+(q.zo===i&&[0,1,2,3].some(v=>S.dex[k+'-'+v])?1:0),0);
+   return `<div class="card zc"><div class="zp" style="background:linear-gradient(${(z.th.sky||PHASES.dia.sky).slice(0,3).join(',')} 55%,${z.th.ground[0]} 55%,${z.th.ground[5]})"></div><div><h3 style="margin:0">${z.n}</h3><p class="muted" style="margin:2px 0 4px">${z.d}</p>
+   <small class="muted">${own?`${n} dinos · `:''}${got}/${sp} especies descubiertas</small></div>
+   ${here?'<b style="color:var(--leaf);white-space:nowrap">Estás aquí</b>':own?`<button class="btn s g" data-act="zone" data-z="${i}">Ir</button>`:`<button class="btn s" data-act="unlock" data-z="${i}" data-cost="${z.cost}">${COIN}${fmt(z.cost)}</button>`}</div>`}).join('')}
  else if(tab=='rank')rankUI(el);
  else if(tab=='cuenta')acctUI(el);
  else{el.innerHTML=`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`+UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=Math.round(u.b*u.k**lv);
@@ -562,7 +622,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   `<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
   <button class="btn s" style="background:#8a8f7a;box-shadow:0 3px 0 #5e6352" data-act="reset" id="rs">Reiniciar partida</button></div></div>`}
  fillThumbs(el);hud()}
-function hud(){$('#cn').textContent=fmt(S.c);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Parque: '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60;$('#rt').textContent=r>0?'+'+fmt(Math.max(1,r))+' por minuto':''}
+function hud(){$('#cn').textContent=fmt(S.c);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent=ZONES[S.z||0].n+': '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60;$('#rt').textContent=r>0?'+'+fmt(Math.max(1,r))+' por minuto':''}
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.c<+b.dataset.cost);
  if(tab=='manada'){for(const d of S.dn){const r=document.getElementById('r'+d.id);if(!r)continue;const b=r.querySelector('.bar');b.firstChild.style.width=d.g*100+'%';b.classList.toggle('full',d.g>=1);r.querySelector('.vl').textContent=fmt(val(d))}
   const n=S.dn.filter(d=>d.g>=1).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
@@ -571,11 +631,11 @@ function hud(){$('#cn').textContent=fmt(S.c);incUI();{const t=$('#eggt');if(t&&!
 /* ---------- huevos ---------- */
 function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((a,b)=>a+b);let r=Math.random()*tot,ri=0;
  for(;ri<4;ri++){if(r<w[ri])break;r-=w[ri]}
- const pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri),q=Math.random();
+ const pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri&&SP[i].zo==(p.z||0)),q=Math.random();
  return{sp:pool[Math.random()*pool.length|0],v:q<.01?3:q<.03?2:q<.07?1:0,open:false,sold:false,nw:false}}
 function buy(i,free){const p=PACKS[i];if(!free&&S.c<p.cost)return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
  if(!free)S.c-=p.cost;const now=Date.now(),inst=free==='inst'||S.tut===2;
- for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*1000})}
+ for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*1000})}
  $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(PACKS[e.p].cost*.4*(sec/3600)**.8)+1};
 function incUI(){const el=$('#inc'),now=Date.now();if(!S.inc.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;
@@ -596,7 +656,7 @@ function hatchUI(){const m=$('#modal'),h=S.hatch;if(!h){m.hidden=true;return}m.h
  const keep=h.eggs.filter(e=>e.open&&!e.sold).length,all=h.eggs.every(e=>e.open),free=cap()-S.dn.length;
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="${ttl}"><h2>${ttl}</h2><p class="hint" style="margin:0">${all?'Elige a quién llevas al parque y a quién vendes.':'Toca cada huevo para abrirlo.'}</p>
  <div class="slots" style="grid-template-columns:repeat(${Math.min(3,h.eggs.length)},minmax(0,${h.eggs.length<3?'200px':'1fr'}));justify-content:center">${h.eggs.map((e,i)=>{if(!e.open)return `<button class="slot eg" data-act="open" data-i="${i}" aria-label="Abrir huevo">${egg(PACKS[e.p??h.p].e,PACKS[e.p??h.p].p,64)}<span class="tap">Tocar</span></button>`;
-  const sp=SP[e.sp],v=Math.round(BV[sp.r]*VAR[e.v].m*.2);
+  const sp=SP[e.sp],v=Math.round(bv(e.sp)*VAR[e.v].m*.2);
   return `<div class="slot rv">${e.nw?`<span class="nw">¡Nuevo en el Dinodex! +${fmt(e.nb||0)}</span>`:''}<div class="win"><canvas data-sp="${e.sp}" data-v="${e.v}" data-w="96" data-h="70"></canvas></div><b>${sp.n}</b><div>${tags(sp,e.v)}</div>
   ${e.sold?'<span class="sold">Vendido</span>':`<button class="btn s g" data-act="hsell" data-i="${i}">${COIN}${fmt(v)}</button>`}</div>`}).join('')}</div>
  ${all?`<p class="warn">${keep>free?`Solo tienes ${free} hueco${free==1?'':'s'} libre${free==1?'':'s'}: vende ${keep-free} o amplía el parque.`:''}</p>
@@ -699,10 +759,10 @@ function checkDaily(){if(S.tut!==99||S.hatch)return;const dl=S.daily||{last:'',s
  const st=dl.last===today(-1)?dl.streak+1:1;dailyUI(st)}
 function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info();
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días seguidos cuidando el parque!`:'Vuelve cada día: los premios mejoran con la racha.'}</p>
- <div class="days">${DAYS.map((d,i)=>`<div class="day${i<cur?' done':i===cur?' now':''}"><span>Día ${i+1}</span>${d.egg!=null?egg(PACKS[d.egg].e,PACKS[d.egg].p,24):COIN}<b>${d.egg!=null?PACKS[d.egg].n.replace('Huevo ','').replace(/^de /,''):fmt(dayCoins(d.c))}</b></div>`).join('')}</div>
+ <div class="days">${DAYS.map((d,i)=>`<div class="day${i<cur?' done':i===cur?' now':''}"><span>Día ${i+1}</span>${d.egg!=null?(q=>egg(q.e,q.p,24))(PACKS[Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg))]):COIN}<b>${d.egg!=null?PACKS[Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg))].n.replace('Huevo ','').replace(/^de(l)? /,''):fmt(dayCoins(d.c))}</b></div>`).join('')}</div>
  <button class="btn g" style="width:100%;max-width:420px" data-act="daily" data-st="${st}">Recoger</button></div>`}
 function claimDaily(st){sfx('daily');const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
- if(d.egg!=null){if(!buy(d.egg,true)){const c=PACKS[d.egg].cost;earnC(c);toast(`Incubadora llena: te doy ${fmt(c)} monedas`)}else toast('¡'+PACKS[d.egg].n+' a la incubadora!')}
+ if(d.egg!=null){const pi=Math.max(0,PACKS.findIndex(p=>p.z===S.z&&p.t===d.egg));if(!buy(pi,true)){const c=PACKS[pi].cost;earnC(c);toast(`Incubadora llena: te doy ${fmt(c)} monedas`)}else toast('¡'+PACKS[pi].n+' a la incubadora!')}
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
 /* ---------- tutorial: Neko, la guarda del parque ---------- */
@@ -722,6 +782,7 @@ function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove(
  el.innerHTML=`${NEKO}<div><p>${st.t}</p><div class="row2">${st.next?`<button class="btn s g" data-act="tutnext">${st.next}</button>`:''}<button class="skip" data-act="tutskip">Saltar tutorial</button></div></div>`;
  if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
 
+function goZone(n){if(n===S.z||!S.zn.includes(n))return;S.zd[S.z]=S.dn;S.dn=(S.zd[n]||[]).map(prep);delete S.zd[n];S.z=n;dexZ=null;sel=null;info();resize();save();render();hud()}
 function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;sfx('coin');const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
  pop(p.x,p.y-50*p.s,'+'+fmt(v));if(sel===id){sel=null;info()}save()}
 document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
@@ -736,6 +797,9 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='buy'){if(buy(i)&&S.tut===2)tutGo(3)}
  else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI();setTimeout(checkDaily,800)}}
  else if(a=='daily')claimDaily(+b.dataset.st);
+ else if(a=='zone'){goZone(+b.dataset.z);$('#ov').hidden=true}
+ else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&!S.zn.includes(z)){S.c-=c;S.zn.push(z);sfx('daily');goZone(z);$('#ov').hidden=true;toast(`¡Nueva zona: ${ZONES[z].n}! Compra sus huevos en la Tienda`)}}
+ else if(a=='dexz'){dexZ=+b.dataset.z;render()}
  else if(a=='snd'){const k=b.dataset.k;SND()[k]=SND()[k]?0:1;sndSet();save();render();if(k==='f')sfx('coin')}
  else if(a=='tutskip'){S.tut=99;save();tutUI();setTimeout(checkDaily,800)}
  else if(a=='egg')eggUI(+b.dataset.id);
@@ -748,7 +812,7 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='up'){const c=Math.round(UPS[i].b*UPS[i].k**S.up[i]);if(S.c>=c&&S.up[i]<UPS[i].max){S.c-=c;S.up[i]++;save();render();toast(UPS[i].n+' — nivel '+S.up[i])}}
  else if(a=='open'){b.classList.add('crack');vib(10);setTimeout(()=>{crack(i);hatchUI()},380)}
  else if(a=='openall'){S.hatch.eggs.forEach((_,k)=>crack(k));hatchUI()}
- else if(a=='hsell'){const eg=S.hatch.eggs[i],v=Math.round(BV[SP[eg.sp].r]*VAR[eg.v].m*.2);eg.sold=true;earnC(v);save();hatchUI();hud()}
+ else if(a=='hsell'){const eg=S.hatch.eggs[i],v=Math.round(bv(eg.sp)*VAR[eg.v].m*.2);eg.sold=true;earnC(v);save();hatchUI();hud()}
  else if(a=='keep'){for(const eg of S.hatch.eggs)if(!eg.sold)S.dn.push(prep({id:S.id++,sp:eg.sp,v:eg.v,g:0,x:.1+Math.random()*.8,d:Math.random()}));
   S.hatch=null;save();hatchUI();render();if(S.tut===4)tutGo(5)}
  else if(a=='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(x){}S=fresh();S.tut=0;sel=null;info();hatchUI();incUI();render();tutUI();toast('Partida nueva')}
