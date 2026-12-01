@@ -44,7 +44,9 @@ with sync_playwright() as p:
             sx, sy = (Rt - ly, Tp + lx) if rot else (L + lx, Tp + ly)
             pg.mouse.click(sx, sy); pg.wait_for_timeout(200)
         assert state()['tut'] == 6, f"el tutorial no avanzó: {state()['tut']}"
+        if pg.is_visible('#mom'): pg.click('[data-act=closemom]')  # tarjeta de nacimiento especial (dorado)
         pg.click('[data-act=tutnext]'); pg.wait_for_timeout(1200)
+        if pg.is_visible('#mom'): pg.click('[data-act=closemom]'); pg.wait_for_timeout(900)
         assert state()['tut'] == 99 and not pg.is_visible('#tut')
         # Recompensa diaria (día 1)
         assert pg.is_visible('#dly [data-act=daily]'), 'no aparece la recompensa diaria'

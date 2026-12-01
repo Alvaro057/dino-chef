@@ -134,6 +134,7 @@ button.hb:active{transform:translateY(2px)}
 .hb .coin{width:24px;height:24px}
 .money{background:#4a9d93}
 .capt.rate{font-size:16px;color:#fff3a0;margin-top:-6px}
+.hud .capt{pointer-events:none;flex-basis:auto;width:100%;max-width:max-content}.tl{flex-direction:row}
 .pop.c{font-size:15px;color:#fff3a0}
 .capt{flex-basis:100%;color:#fff;font-weight:700;font-size:20px;text-shadow:2px 0 #17301f,-2px 0 #17301f,0 2px #17301f,0 -2px #17301f,2px 2px #17301f,-2px -2px #17301f,2px -2px #17301f,-2px 2px #17301f}
 .info{right:auto;left:max(10px,var(--sl));bottom:max(10px,var(--sb));width:min(430px,calc(100% - 20px - var(--sl)))}
@@ -220,7 +221,7 @@ button.hb:active{transform:translateY(2px)}
 /* modo construcción */
 .dmb{position:absolute;z-index:12;left:50%;bottom:max(14px,calc(var(--sb) + 8px));transform:translateX(-50%);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fffaee;color:#1f2b1c;padding:8px 12px;box-shadow:0 -4px 0 #17403a,0 4px 0 #17403a,-4px 0 0 #17403a,4px 0 0 #17403a;max-width:calc(100% - 24px)}
 .dmb[hidden]{display:none}.dmb span{font-size:15px}
-.stabs{display:flex;gap:8px;margin:0 2px 10px}
+.stabs{display:flex;gap:8px;margin:0 2px 10px;flex-wrap:wrap}
 .decos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.decos .card{margin:2px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .decos canvas{background:#cfe6a8;box-shadow:0 0 0 2px #9cc46a}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
@@ -358,7 +359,17 @@ const allDinos=()=>{let a=S.dn;for(const k in S.zd)a=a.concat(S.zd[k]);return a}
 const rateOf=d=>d.g>=1?val(d)*.0006:0;
 const decoAll=()=>Object.values(S.deco||{}).flat();
 const decoMul=()=>1+Math.min(.6,decoAll().reduce((a,o)=>a+(DECOS.find(q=>q.id===o.t)?.prize?.1:.03),0));
-const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r*decoMul()};
+/* ---------- visitantes e instalaciones ---------- */
+const INST=[{id:'mirador',n:'Mirador',d:'Atrae un 25% más de visitantes por nivel.',b:2000},{id:'cafe',n:'Cafetería',d:'Cada visitante gasta un 25% más por nivel.',b:1500},{id:'tienda',n:'Tienda de recuerdos',d:'Cada visitante gasta un 25% más por nivel.',b:3000}];
+if(!S.inst)S.inst={};
+const instOf=z=>S.inst[z]||(S.inst[z]={mirador:0,cafe:0,tienda:0});
+const zoneDinos=z=>z===S.z?S.dn:(S.zd[z]||[]);
+function attr(z){const l=zoneDinos(z);if(!l.length)return 0;const vr=new Set(l.map(d=>d.sp)).size,rare=l.reduce((a,d)=>a+SP[d.sp].r+1+(d.v?2:0),0),dc=(S.deco[z]||[]).length;return Math.round((vr*8+rare*2+dc*4)*(1+.25*instOf(z).mirador))}
+const visitors=z=>Math.min(60,Math.floor(attr(z)/12));
+const spend=z=>{const l=zoneDinos(z),avg=l.length?l.reduce((a,d)=>a+val(d),0)/l.length:0;return Math.max(1.5*ZONES[z].mul,avg*.004)*(1+.25*(instOf(z).cafe+instOf(z).tienda))};
+const rateVis=()=>S.zn.reduce((a,z)=>a+visitors(z)*spend(z)/60,0);
+const stars=z=>Math.max(1,Math.min(5,Math.floor(attr(z)/60)+1));
+const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r*decoMul()+rateVis()};
 function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=Math.floor(S.acc);if(w>0){S.acc-=w;earnC(w)}}
 function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/gtOf(d.sp));if(d.g>=1&&!d.mu)mutate(d)}}
 /* al hacerse adulto, un dino normal puede mutar de color */
@@ -541,8 +552,13 @@ function buildBG(){PH=phaseNow();const ph=PHASES[PH],Z=ZONES[S.z||0],th=Z.th;con
   else if(q<.7){x.fillStyle=D[2];x.fillRect(xx,yy,3,2);x.fillStyle=D[1];x.fillRect(xx,yy,2,1);x.fillStyle=D[3];x.fillRect(xx+1,yy+1,2,1)}
   else if(q<.85){x.fillStyle=D[4];x.fillRect(xx,yy,1,1);x.fillStyle=D[6];x.fillRect(xx,yy+1,1,1)}
   else{x.fillStyle=D[5];x.fillRect(xx,yy,1,1);x.fillStyle=D[6];x.fillRect(xx,yy+1,1,1)}}
+ {const I=instOf(S.z),hz2=hz+2;const bld=(bx,col,roof,h,w)=>{x.fillStyle=col;x.fillRect(bx-w,hz2-h,2*w,h);x.fillStyle=roof;x.beginPath();x.moveTo(bx-w-2,hz2-h);x.lineTo(bx,hz2-h-Math.round(h*.6));x.lineTo(bx+w+2,hz2-h);x.fill();x.fillStyle='#3a2414';x.fillRect(bx-1,hz2-Math.round(h*.5),3,Math.round(h*.5))};
+  const u=Math.max(3,Math.round(LH/45));
+  if(I.cafe)bld(Math.round(LW*.06),'#f4ead2','#e03131',u*2,u*2);if(I.tienda)bld(Math.round(LW*.94),'#f4ead2','#1c7ed6',u*2,u*2);
+  if(I.mirador){const mx=Math.round(LW*.55);x.fillStyle='#7a5230';x.fillRect(mx-1,hz2-u*5,2,u*5);x.fillRect(mx-u*1.5,hz2-u*5,u*3,2);x.fillStyle='#a0703a';x.fillRect(mx-u*1.5,hz2-u*6,u*3,u);x.fillStyle='#e03131';x.fillRect(mx,hz2-u*8,1,u*2);x.fillRect(mx+1,hz2-u*8,u,Math.max(1,u>>1))}}
+ {const pc=S.z===2?['#dfe9f2','#c5d9e6']:S.z===3?['#2a2020','#3a2c2a']:S.z===1?['#d9b062','#c4994d']:['#c8a46a','#b08a50'];x.fillStyle=pc[0];x.fillRect(0,Math.round(LH*.95),LW,LH);x.fillStyle=pc[1];for(let i=0;i<LW;i+=3)x.fillRect(i,Math.round(LH*.95),1,1);for(let i=0;i<LW/5;i++)x.fillRect(Math.round(Math.random()*LW),Math.round(LH*(.96+Math.random()*.035)),1,1);th._path=pc}
  const n=Math.round(LW/17);for(let i=0;i<n;i++)plantV(x,th.plant,(i+Math.random())*LW/n,hz+R(2,LH*.06),R(6,11)*LH/190,Math.random(),0,th.pc);
- crisp(x,LW,LH,BGPAL.concat(sky,[ph.sun,ph.halo,'#ffffff','#c8d4ff','#f2f0d8','#c9c6ad',th.hill,th.hill2,'#5a4030'],th.ground,th.lake,th.pc,th.det,MTPAL));BG=c;
+ crisp(x,LW,LH,BGPAL.concat(sky,[ph.sun,ph.halo,'#ffffff','#c8d4ff','#f2f0d8','#c9c6ad',th.hill,th.hill2,'#5a4030'],th.ground,th.lake,th.pc,th.det,MTPAL,th._path||[],['#f4ead2','#e03131','#1c7ed6','#3a2414','#7a5230','#a0703a']));BG=c;
  flies=Array.from({length:ph.night&&S.z==0?14:0},()=>({x:Math.random(),y:.55+Math.random()*.4,p:Math.random()*9}));
  WX=Array.from({length:th.wx==='snow'?70:th.wx==='ash'?50:th.wx==='dust'?25:0},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,e:Math.random()<.35}))}
 let WX=[];
@@ -604,6 +620,16 @@ function decoUI(){const el=$('#dm');if(!DM){el.hidden=true;return}el.hidden=fals
 function buyDeco(id){const D=DECOS.find(q=>q.id===id),pr=D.c*ZONES[S.z].mul;if(S.c<pr)return;S.c-=pr;
  const o={id:S.id++,t:id,x:.15+Math.random()*.7,d:Math.random()*.6,pr};(S.deco[S.z]||(S.deco[S.z]=[])).push(o);addXP(8);sfx('buy');
  $('#ov').hidden=true;DM=true;dSel=o;decoUI();save();toast(D.n+' colocado. Arrástralo donde quieras')}
+/* gente del parque */
+let VIS=[];
+const SKIN=['#f2c9a0','#d9a679','#c68642','#8d5524'],SHIRT=['#e03131','#1c7ed6','#f59f00','#2f9e44','#ae3ec9','#ffffff','#0ca678','#f783ac'],HAIR=['#3a2414','#1d1d1d','#c98a3a','#e8d27a','#8a3a1a'];
+function syncVis(){const n=Math.min(14,visitors(S.z));while(VIS.length<n)VIS.push({x:Math.random(),v:(Math.random()<.5?-1:1)*(.012+Math.random()*.014),y:Math.random(),sk:SKIN[Math.random()*4|0],sh:SHIRT[Math.random()*8|0],ha:HAIR[Math.random()*5|0],hat:Math.random()<.3,st:0,ph:Math.random()*9});VIS.length=n}
+function drawVis(c,dt){for(const p of VIS){p.ph+=dt;if(p.st>0){p.st-=dt}else{p.x+=p.v*dt;if(Math.random()<dt*.05)p.st=1.5+Math.random()*2}
+  if(p.x>1.05)p.x=-.05;if(p.x<-.05)p.x=1.05;
+  const x0=Math.round(p.x*LW),y0=Math.round(LH*(.955+.03*p.y)),f=p.st>0?0:Math.floor(p.ph*6)%2,R=(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x0+x,y0+y,w,h)};
+  R('rgba(30,40,20,.25)',-2,0,5,1);R('#3a3a5a',-1,-4,1,4-f);R('#3a3a5a',1,-4,1,3+f);R(p.sh,-2,-8,5,4);R(p.sk,-1,-11,3,3);R(p.ha,-1,-12,3,1);if(p.hat){R('#f4ead2',-2,-12,5,1);R('#f4ead2',-1,-13,3,1)}
+  if(p.st>0&&p.st%1<.12)R('#ffffff',p.v>0?2:-3,-10,2,2)}}
+const VCOM=['¡Qué {d} tan bonito!','Mamá, ¡quiero un {d}!','Este parque es lo mejor del verano.','¿Dónde está la cafetería?','¡Un {d}! Haré una foto.','¿Los {d} muerden?','Volveré con mis amigos.','El {d} me ha guiñado un ojo.'];
 /* ---------- personalidades y comportamientos ---------- */
 const PERS=['Curioso','Dormilón','Sociable','Juguetón','Tímido','Aventurero'];
 const ACTS={walk:'Paseando',idle:'Mirando el parque',sleep:'Durmiendo',play:'Jugando',social:'Buscando a un amigo',chat:'Charlando con un amigo',drink:'Bebiendo agua',explore:'Explorando el parque',flee:'Escondiéndose'};
@@ -660,6 +686,7 @@ function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.0
   if(d.em&&d.emT>0&&!document.hidden)drawEmo(c,d.em,px+Math.round(d.face*22*p.s*k),py-hp-Math.round((HA[SP[d.sp].a]||70)*p.s*ky)-2-(d.em==='z'?Math.round((T*2)%3):0));
   if(d.g>=1){d.cp=(d.cp??Math.random()*8)-dt;if(d.cp<=0){d.cp=8;const n=Math.round(rateOf(d)*8);if(n>=1&&!document.hidden)pop(p.x,p.y-(fly?55:75)*p.s,'+'+fmt(n),'c')}}
   if(d.v==3&&Math.random()<.04)spark(p.x+(Math.random()-.5)*40*p.s,p.y-(20+Math.random()*50)*p.s)}
+ syncVis();drawVis(c,dt);
  for(const f of front){const im=f.f[Math.floor(T*1.2+f.x)%2];c.drawImage(im,f.x-(im.width>>1),LH-im.height+2)}
  {const ph=PHASES[PH];if(ph.tint){c.fillStyle=ph.tint;c.fillRect(0,0,LW,LH)}
   if(ph.night){if(VOLC){const vx=VOLC.x,vt=VOLC.top,tw=VOLC.tw;
@@ -683,6 +710,7 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
  if(DM){let hit=null,bs=-1;for(const o of S.deco[S.z]||[]){const q=decoPos(o);if(Math.abs(x-q.x)<Math.max(28,45*q.s)&&y<q.y+12&&y>q.y-Math.max(40,90*q.s)&&o.d>bs){bs=o.d;hit=o}}
   dSel=hit;dDrag=hit?{o:hit,rt}:null;decoUI();return}
  if(EV){const q=evPos();if(Math.hypot(x-q.x,y-(q.y-12))<44){evTap();return}}
+ if(y>H*.93){const p=VIS.find(q=>Math.abs(q.x*W-x)<22);if(p){const d=S.dn[Math.random()*S.dn.length|0];toast('Visitante: «'+VCOM[Math.random()*VCOM.length|0].replace('{d}',d?SP[d.sp].n:'dinosaurio')+'»');p.st=2;return}}
  for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(36,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
  if(!best){sel=null;info();return}
  sel=best.id;
@@ -691,24 +719,36 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
  info()});
 
 /* ---------- ficha ---------- */
-function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=true;sel=null;return}
+let infoKey='';
+function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=true;sel=null;infoKey='';return}
  const sp=SP[d.sp],rem=(1-d.g)*gtOf(d.sp)/gmul();el.hidden=false;
+ const key=d.id+'|'+d.v+'|'+(d.g>=1)+'|'+fam(d.sp);
+ if(key===infoKey){const q=el.querySelector('.bar i');if(q)q.style.width=d.g*100+'%';const t=el.querySelector('#itm');if(t)t.textContent=d.g>=1?'¡Adulto! Vale lo máximo.':'Adulto en '+tfmt(rem);
+  const a=el.querySelector('#iac');if(a)a.textContent=`${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}`;
+  const v=el.querySelector('#ivl');if(v)v.textContent=fmt(val(d));return}
+ infoKey=key;
  el.innerHTML=`<div><h3>${sp.n}</h3><div style="margin:3px 0 6px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
- <small style="color:var(--mute)">${d.g>=1?'¡Adulto! Vale lo máximo.':'Adulto en '+tfmt(rem)}</small>
- <small style="display:block;color:var(--mute)">${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}</small></div>
- <div class="field" style="justify-content:flex-end"><button class="btn s g" data-act="photodino" data-id="${d.id}" aria-label="Compartir este dino">Foto</button><button class="btn s" data-act="sell" data-id="${d.id}">${COIN}${fmt(val(d))}</button></div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
+ <small id="itm" style="color:var(--mute)">${d.g>=1?'¡Adulto! Vale lo máximo.':'Adulto en '+tfmt(rem)}</small>
+ <small id="iac" style="display:block;color:var(--mute)">${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}</small></div>
+ <div class="field" style="justify-content:flex-end"><button class="btn s g" data-act="photodino" data-id="${d.id}" aria-label="Compartir este dino">Foto</button><button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span id="ivl">${fmt(val(d))}</span></button></div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
 let tab='huevos',dexZ=null,shopT='egg';
+const stabs=()=>`<div class="stabs">${[['egg','Huevos'],['deco','Decoración'],['inst','Instalaciones']].map(([k,n])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${n}</button>`).join('')}</div>`;
 function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Mapa del parque',obj:'Nivel y objetivos'}[tab];
- if(tab=='huevos'&&shopT==='deco'){const own=(S.deco[S.z]||[]).length;
-  el.innerHTML=`<div class="stabs"><button class="btn s" data-act="shopt" data-s="egg">Huevos</button><button class="btn s g" data-act="shopt" data-s="deco" aria-pressed="true">Decoración</button></div>
+ if(tab=='huevos'&&shopT==='inst'){const z=S.z,I=instOf(z),v=visitors(z),st=stars(z);
+  el.innerHTML=`${stabs()}<div class="card"><div class="head"><h2>${ZONES[z].n}</h2><b style="color:#e8a400;letter-spacing:2px" aria-label="${st} de 5 estrellas">${'★'.repeat(st)}${'☆'.repeat(5-st)}</b></div>
+  <p class="muted" style="margin:4px 0 0">Atractivo ${fmt(attr(z))} · ${v} visitantes · cada uno gasta ${fmt(spend(z))} por minuto · +${fmt(v*spend(z))} por minuto en total.</p>
+  <p class="muted" style="margin:6px 0 0">Atraes más visitantes con especies distintas, dinos raros o de colores, decoración y el mirador.</p></div>`+
+  INST.map(q=>{const lv=I[q.id],mx=lv>=5,c=Math.round(q.b*ZONES[z].mul*3**lv);return `<div class="card up"><div><h3>${q.n}</h3><p>${q.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="inst" data-id="${q.id}" data-cost="${c}">${COIN}${fmt(c)}</button>`}<div class="lv" style="grid-column:1/-1">${[0,1,2,3,4].map(k=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')}
+ else if(tab=='huevos'&&shopT==='deco'){const own=(S.deco[S.z]||[]).length;
+  el.innerHTML=`${stabs()}
   <p class="hint">Decora ${ZONES[S.z].n}: cada objeto da un 3% más de monedas a todo el parque (hasta un 60%). Bonus actual: +${Math.round((decoMul()-1)*100)}%.</p>
   ${own?`<p style="margin:0 2px 10px"><button class="btn s g" data-act="decomode">Mover decoración (${own})</button></p>`:''}
   <div class="decos">${DECOS.filter(q=>!q.prize).map(q=>{const pr=q.c*ZONES[S.z].mul;return `<div class="card"><canvas data-deco="${q.id}" data-w="96" data-h="80"></canvas><b>${q.n}</b><button class="btn s" data-act="buydeco" data-id="${q.id}" data-cost="${pr}">${COIN}${fmt(pr)}</button></div>`}).join('')}</div>`;
   el.querySelectorAll('canvas[data-deco]').forEach(cn=>{const w=96,h=80,lw=48,lh=40;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,.42);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-3-o.oy))})}
- else if(tab=='huevos'){el.innerHTML=`<div class="stabs"><button class="btn s g" data-act="shopt" data-s="egg" aria-pressed="true">Huevos</button><button class="btn s" data-act="shopt" data-s="deco">Decoración</button></div><p class="hint"><b>Huevos de ${ZONES[S.z].n}.</b> Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.z!==S.z)return'';const t=p.w.reduce((a,b)=>a+b);
+ else if(tab=='huevos'){el.innerHTML=`${stabs()}<p class="hint"><b>Huevos de ${ZONES[S.z].n}.</b> Los huevos van a la incubadora y tardan en abrirse según su rareza: común 5 min, poco común 15 min, raro 1 h, épico 3 h y legendario 8 h. Incubadora: ${S.inc.length}/${incCap()}.</p><div class="packs">`+PACKS.map((p,i)=>{if(p.z!==S.z)return'';const t=p.w.reduce((a,b)=>a+b);
   return `<div class="card pack"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}</h3><p>${p.d} Trae 3 huevos.</p>
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
   <div class="leg">${p.w.map((x,r)=>x?`<span style="--c:${RAR[r].c}">${RAR[r].n} ${Math.round(x/t*100)}%</span>`:'').join('')}</div></div>
@@ -741,7 +781,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   `<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
   <button class="btn s" style="background:#8a8f7a;box-shadow:0 3px 0 #5e6352" data-act="reset" id="rs">Reiniciar partida</button></div></div>`}
  fillThumbs(el);hud()}
-function hud(){$('#cn').textContent=fmt(S.c);$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent=ZONES[S.z||0].n+': '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60;$('#rt').textContent=r>0?'+'+fmt(Math.max(1,r))+' por minuto':''}
+function hud(){$('#cn').textContent=fmt(S.c);$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent=ZONES[S.z||0].n+': '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60,v=visitors(S.z);$('#rt').textContent=(r>0?'+'+fmt(Math.max(1,r))+' por minuto':'')+(v?` · ${v} visitantes`:'')}
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.c<+b.dataset.cost);
  if(tab=='manada'){for(const d of S.dn){const r=document.getElementById('r'+d.id);if(!r)continue;const b=r.querySelector('.bar');b.firstChild.style.width=d.g*100+'%';b.classList.toggle('full',d.g>=1);r.querySelector('.vl').textContent=fmt(val(d))}
   const n=S.dn.filter(d=>d.g>=1).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
@@ -757,8 +797,11 @@ function buy(i,free){const p=PACKS[i];if(!free&&S.c<p.cost)return false;if(S.inc
  for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*1000})}
  $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(PACKS[e.p].cost*.4*(sec/3600)**.8)+1};
-function incUI(){const el=$('#inc'),now=Date.now();if(!S.inc.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;
- const ready=S.inc.filter(e=>e.done<=now).length;
+let incKey='';
+function incUI(){const el=$('#inc'),now=Date.now();if(!S.inc.length){el.innerHTML='';el.hidden=true;incKey='';return}el.hidden=false;
+ const ready=S.inc.filter(e=>e.done<=now).length,key=S.inc.map(e=>e.id+(e.done<=now?'r':'')+(S.dex[e.sp+'-'+e.v]?'d':'')).join()+'|'+S.tut;
+ if(key===incKey){for(const e of S.inc){const b=el.querySelector(`[data-id="${e.id}"]`);if(!b)continue;const rem=(e.done-now)/1000;if(rem>0){b.querySelector('.tm').textContent=tfmt(rem).replace(' min ','m ').replace(' s','s').replace(' h ','h ');b.querySelector('.pb i').style.width=Math.min(1,(now-e.st)/(e.done-e.st))*100+'%'}}return}
+ incKey=key;
  el.innerHTML=S.inc.map(e=>{const sp=SP[e.sp],p=PACKS[e.p],rem=(e.done-now)/1000,ok=rem<=0,pr=ok?1:Math.min(1,(now-e.st)/(e.done-e.st));
   return `<button class="ie${ok?' ok':''}" data-act="egg" data-id="${e.id}" aria-label="Huevo ${RAR[sp.r].n}${ok?', listo':''}" style="--rc:${RAR[sp.r].c}">
   ${S.dex[e.sp+'-'+e.v]?'':'<i class="nwi" title="Nuevo">★</i>'}<span class="rl">${['Común','P. común','Raro','Épico','Legend.'][sp.r]}</span>${egg(p.e,p.p,30)}<span class="tm">${ok?'¡Listo!':tfmt(rem).replace(' min ','m ').replace(' s','s').replace(' h ','h ')}</span><span class="pb"><i style="width:${pr*100}%"></i></span></button>`}).join('')+
@@ -970,7 +1013,7 @@ async function shareMom(){if(!momBlob)return;const f=new File([momBlob],'nekopar
 const DAYS=[{c:100},{c:200},{egg:0},{c:500},{egg:1},{c:1000},{egg:2}];
 const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayCoins=b=>Math.max(b,Math.round(rateTot()*60*b/20));
-function checkDaily(){if(S.tut!==99||S.hatch)return;const dl=S.daily||{last:'',streak:0};if(dl.last===today())return;
+function checkDaily(){if(S.tut!==99||S.hatch||!$('#mom').hidden||!$('#modal').hidden||!$('#dly').hidden)return;const dl=S.daily||{last:'',streak:0};if(dl.last===today())return;
  const st=(dl.streak||0)+1;dailyUI(st)}
 function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info();
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días cuidando el parque! Tu racha nunca se pierde: si faltas, te espera aquí.`:'Cada día que entres recoges el siguiente premio. Si faltas, no pierdes nada.'}</p>
@@ -997,7 +1040,7 @@ function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove(
  el.innerHTML=`${NEKO}<div><p>${st.t}</p><div class="row2">${st.next?`<button class="btn s g" data-act="tutnext">${st.next}</button>`:''}<button class="skip" data-act="tutskip">Saltar tutorial</button></div></div>`;
  if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
 
-function goZone(n){if(n===S.z||!S.zn.includes(n))return;DM=false;dSel=null;decoUI();S.zd[S.z]=S.dn;S.dn=(S.zd[n]||[]).map(prep);delete S.zd[n];S.z=n;dexZ=null;sel=null;info();resize();save();render();hud()}
+function goZone(n){if(n===S.z||!S.zn.includes(n))return;VIS=[];DM=false;dSel=null;decoUI();S.zd[S.z]=S.dn;S.dn=(S.zd[n]||[]).map(prep);delete S.zd[n];S.z=n;dexZ=null;sel=null;info();resize();save();render();hud()}
 function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;sfx('coin');st().sold++;addXP(2+2*SP[S.dn[i].sp].r);const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
  pop(p.x,p.y-50*p.s,'+'+fmt(v));if(sel===id){sel=null;info()}save()}
 document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
@@ -1015,11 +1058,12 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='obj')claimObj(i);
  else if(a=='shopt'){shopT=b.dataset.s;render()}
  else if(a=='buydeco')buyDeco(b.dataset.id);
+ else if(a=='inst'){const q=INST.find(z=>z.id===b.dataset.id),I=instOf(S.z),c=Math.round(q.b*ZONES[S.z].mul*3**I[q.id]);if(S.c>=c&&I[q.id]<5){S.c-=c;I[q.id]++;addXP(12);sfx('buy');save();render();buildBG();toast(q.n+' — nivel '+I[q.id])}}
  else if(a=='decomode'){$('#ov').hidden=true;DM=true;dSel=null;decoUI()}
  else if(a=='decodone'){DM=false;dSel=null;decoUI();save()}
  else if(a=='decodel'){if(dSel){const l=S.deco[S.z]||[];S.deco[S.z]=l.filter(o=>o!==dSel);earnC(Math.round((dSel.pr||0)/2));dSel=null;decoUI();save();toast('Objeto quitado')}}
  else if(a=='share')shareMom();
- else if(a=='closemom')$('#mom').hidden=true;
+ else if(a=='closemom'){$('#mom').hidden=true;setTimeout(checkDaily,500)}
  else if(a=='photo'){$('#ov').hidden=true;setTimeout(()=>moment('Este es mi parque',`${ZONES[S.z].n} · nivel ${S.lv} · ${species()} especies`),120)}
  else if(a=='photodino'){const d=S.dn.find(q=>q.id===+b.dataset.id);if(d)moment(`¡Mira mi ${SP[d.sp].n}!`,`${RAR[SP[d.sp].r].n}${d.v?' · '+VAR[d.v].n:''} · ${PERS[d.pe??0]}`,d)}
  else if(a=='zone'){goZone(+b.dataset.z);$('#ov').hidden=true}
