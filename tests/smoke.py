@@ -40,7 +40,7 @@ with sync_playwright() as p:
         Wc, Hc, L, Tp, Rt, rot = dims
         for d in state()['dn']:
             if state()['tut'] >= 6: break
-            lx, ly = d['x'] * Wc, Hc * (.6 + .34 * d['d']) - 12
+            lx, ly = d['x'] * Wc, Hc * (.58 + .3 * d['d']) - 12
             sx, sy = (Rt - ly, Tp + lx) if rot else (L + lx, Tp + ly)
             pg.mouse.click(sx, sy); pg.wait_for_timeout(200)
         assert state()['tut'] == 6, f"el tutorial no avanzó: {state()['tut']}"
@@ -74,13 +74,14 @@ with sync_playwright() as p:
         assert 0 in state()['obj'] and state()['c'] > c0, 'no se pudo recoger el objetivo'
         pg.click('[data-act=closeov]')
         # Sonido: apagar y encender la música
-        pg.click('[data-t=menu]'); pg.wait_for_timeout(200); pg.click('.mbtn[data-t=mejoras]'); pg.wait_for_timeout(200)
+        pg.click('[data-t=menu]'); pg.wait_for_timeout(200)
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150)
         assert state()['snd']['m'] == 0, 'no se apagó la música'
         pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150); pg.click('[data-act=closeov]')
         # Todas las pantallas
-        for t in ['manada', 'dex', 'mapa', 'obj', 'mejoras', 'rank', 'cuenta']:
-            if t in ('mejoras', 'rank', 'cuenta'): pg.click('[data-t=menu]'); pg.wait_for_timeout(200); pg.click(f'.mbtn[data-t={t}]')
+        for t in ['manada', 'dex', 'mapa', 'obj', 'rank', 'cuenta', 'up', 'deco', 'inst']:
+            if t in ('rank', 'cuenta'): pg.click('[data-t=menu]'); pg.wait_for_timeout(200); pg.click(f'.mbtn[data-t={t}]')
+            elif t in ('up', 'deco', 'inst'): pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(200); pg.click(f'[data-act=shopt][data-s={t}]')
             else: pg.click(f'.hud [data-t={t}]')
             pg.wait_for_timeout(400)
             if shots: pg.screenshot(path=f'{shots}/{name}-{t}.png')
