@@ -133,6 +133,8 @@ button.hb:active{transform:translateY(2px)}
 .hb.ic[hidden]{display:none}
 .hb .coin{width:24px;height:24px}
 .money{background:#4a9d93}
+.capt.rate{font-size:16px;color:#fff3a0;margin-top:-6px}
+.pop.c{font-size:15px;color:#fff3a0}
 .capt{flex-basis:100%;color:#fff;font-weight:700;font-size:20px;text-shadow:2px 0 #17301f,-2px 0 #17301f,0 2px #17301f,0 -2px #17301f,2px 2px #17301f,-2px -2px #17301f,2px -2px #17301f,-2px 2px #17301f}
 .info{right:auto;left:max(10px,var(--sl));bottom:max(10px,var(--sb));width:min(430px,calc(100% - 20px - var(--sl)))}
 .ov{position:absolute;inset:0;z-index:8;background:rgba(8,18,14,.5);display:flex;align-items:center;justify-content:center;padding:max(10px,var(--st)) max(10px,var(--sr)) max(10px,var(--sb)) max(10px,var(--sl))}
@@ -211,6 +213,7 @@ button.hb:active{transform:translateY(2px)}
   <button class="hb" data-act="tab" data-t="huevos">Tienda</button>
   <div class="hb money" title="Monedas"><svg class="coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#7a4a00"/><rect x="1" y="1" width="1" height="1" fill="#7a4a00"/><rect x="2" y="1" width="4" height="1" fill="#ffd43b"/><rect x="6" y="1" width="1" height="1" fill="#7a4a00"/><rect x="0" y="2" width="1" height="1" fill="#7a4a00"/><rect x="1" y="2" width="1" height="1" fill="#ffd43b"/><rect x="2" y="2" width="1" height="1" fill="#fff6c0"/><rect x="3" y="2" width="3" height="1" fill="#ffd43b"/><rect x="6" y="2" width="1" height="1" fill="#e8a400"/><rect x="7" y="2" width="1" height="1" fill="#7a4a00"/><rect x="0" y="3" width="1" height="1" fill="#7a4a00"/><rect x="1" y="3" width="1" height="1" fill="#fff6c0"/><rect x="2" y="3" width="4" height="1" fill="#ffd43b"/><rect x="6" y="3" width="1" height="1" fill="#e8a400"/><rect x="7" y="3" width="1" height="1" fill="#7a4a00"/><rect x="0" y="4" width="1" height="1" fill="#7a4a00"/><rect x="1" y="4" width="5" height="1" fill="#ffd43b"/><rect x="6" y="4" width="1" height="1" fill="#e8a400"/><rect x="7" y="4" width="1" height="1" fill="#7a4a00"/><rect x="0" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="5" width="4" height="1" fill="#ffd43b"/><rect x="5" y="5" width="2" height="1" fill="#e8a400"/><rect x="7" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="6" width="4" height="1" fill="#e8a400"/><rect x="6" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="7" width="4" height="1" fill="#7a4a00"/></svg><span id="cn">0</span></div>
   <div class="capt" id="cp">Capacidad: 0/8</div>
+  <div class="capt rate" id="rt"></div>
  </div>
  <div class="hud tr">
   <button class="hb ic" data-act="fs" id="fsb" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
@@ -277,6 +280,10 @@ const ser=()=>({...S,dn:S.dn.map(d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}}
 const wkId=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=t.getUTCFullYear();return y+'-'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
 function earnC(x){S.c+=x;S.earn+=x;const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}S.wearn+=x}
+const allDinos=()=>S.dn;
+const rateOf=d=>d.g>=1?val(d)*.0006:0;
+const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r};
+function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=Math.floor(S.acc);if(w>0){S.acc-=w;earnC(w)}}
 function grow(sec){const m=gmul();for(const d of S.dn)if(d.g<1)d.g=Math.min(1,d.g+sec*m/GT[SP[d.sp].r])}
 const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('es-ES');if(n<1e6)return(n/1e3).toFixed(n<1e5?1:0).replace('.',',')+' k';return(n/1e6).toFixed(2).replace('.',',')+' M'};
 const tfmt=s=>{s=Math.ceil(s);if(s<60)return s+' s';const m=Math.floor(s/60);return m<60?m+' min '+(s%60)+' s':Math.floor(m/60)+' h '+(m%60)+' min'};
@@ -452,7 +459,7 @@ function think(d,dt){const fly=SP[d.sp].a=='flyer';d.hop=Math.max(0,d.hop-dt);
  if(dist<v||dist<.001){d.x=d.tx;d.d=d.td;d.idle=fly?0:1+Math.random()*4;d.tx=Math.max(.08,Math.min(.92,d.x+(Math.random()-.5)*.6));d.td=Math.random();d.mv=false}
  else{d.x+=dx/dist*v;d.d+=dd/dist*v;if(Math.abs(dx)>.002)d.face=dx>0?1:-1;d.mv=!fly;d.ph+=dt*9}}
 let last=performance.now();
-function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.05);last=now;T+=dt;grow(rdt);
+function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.05);last=now;T+=dt;grow(rdt);income(rdt);
  const c=cx,k=LW/W,ky=LH/H;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;if(!BG)resize();bg(T);
  const list=S.dn.slice().sort((a,b)=>(SP[a.sp].a=='flyer')-(SP[b.sp].a=='flyer')||a.d-b.d);
  for(const d of list){think(d,dt);const p=wpos(d),fly=p.fly,px=Math.round(p.x*k),py=Math.round(p.y*ky);
@@ -460,12 +467,13 @@ function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.0
   if(sel===d.id){c.fillStyle='#ffffff';const rx=Math.round(32*p.s*k)+2,ry=Math.max(2,Math.round(7*p.s*ky)),cy=fly?Math.round((p.y-40*p.s)*ky):py;for(let i=0;i<40;i+=2){const a=i/40*PI*2+T;c.fillRect(px+Math.round(Math.cos(a)*rx),cy+Math.round(Math.sin(a)*ry),1,1)}}
   const f=fly?Math.floor((T+d.id)*8)%4:d.mv?Math.floor(d.ph/(PI/2))%4:Math.floor((T+d.id)*2)%2,o=sprite(d.sp,d.v,p.s*k,d.face,d.mv,f,false),hp=d.hop>0?Math.round(Math.sin(d.hop/.35*PI)*9*p.s*ky):0;
   c.drawImage(o.c,px-o.ox,py-hp-o.oy);
+  if(d.g>=1){d.cp=(d.cp??Math.random()*8)-dt;if(d.cp<=0){d.cp=8;const n=Math.round(rateOf(d)*8);if(n>=1&&!document.hidden)pop(p.x,p.y-(fly?55:75)*p.s,'+'+fmt(n),'c')}}
   if(d.v==3&&Math.random()<.04)spark(p.x+(Math.random()-.5)*40*p.s,p.y-(20+Math.random()*50)*p.s)}
  for(const f of front){const im=f.f[Math.floor(T*1.2+f.x)%2];c.drawImage(im,f.x-(im.width>>1),LH-im.height+2)}
  sparks=sparks.filter(s0=>(s0.t-=dt)>0);for(const s0 of sparks){const x0=Math.round(s0.x*k),y0=Math.round((s0.y-(.5-s0.t)*20)*ky);c.fillStyle=s0.t>.25?'#ffffff':'#fff3a0';c.fillRect(x0,y0,1,1);if(s0.t>.2){c.fillStyle='#fff3a0';c.fillRect(x0-1,y0,1,1);c.fillRect(x0+1,y0,1,1);c.fillRect(x0,y0-1,1,1);c.fillRect(x0,y0+1,1,1)}}
  requestAnimationFrame(frame)}
 let sparks=[];const spark=(x,y)=>sparks.push({x,y,t:.5});
-function pop(x,y,txt,h){const e=document.createElement('div');e.className='pop'+(h?' h':'');e.style.left=x+'px';e.style.top=y+'px';e.textContent=txt;$('#fx').appendChild(e);setTimeout(()=>e.remove(),950)}
+function pop(x,y,txt,h){const e=document.createElement('div');e.className='pop'+(h==='c'?' c':h?' h':'');e.style.left=x+'px';e.style.top=y+'px';e.textContent=txt;$('#fx').appendChild(e);setTimeout(()=>e.remove(),950)}
 const ROT=matchMedia('(orientation:portrait) and (pointer:coarse)');
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.matches,x=rt?e.clientY-r.top:e.clientX-r.left,y=rt?r.right-e.clientX:e.clientY-r.top;let best=null,bs=-1,bp;
  for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(26,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
@@ -512,7 +520,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   `<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
   <button class="btn s" style="background:#8a8f7a;box-shadow:0 3px 0 #5e6352" data-act="reset" id="rs">Reiniciar partida</button></div></div>`}
  fillThumbs(el);hud()}
-function hud(){$('#cn').textContent=fmt(S.c);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Capacidad: '+S.dn.length+'/'+cap();
+function hud(){$('#cn').textContent=fmt(S.c);incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Parque: '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60;$('#rt').textContent=r>0?'+'+fmt(Math.max(1,r))+' por minuto':''}
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.c<+b.dataset.cost);
  if(tab=='manada'){for(const d of S.dn){const r=document.getElementById('r'+d.id);if(!r)continue;const b=r.querySelector('.bar');b.firstChild.style.width=d.g*100+'%';b.classList.toggle('full',d.g>=1);r.querySelector('.vl').textContent=fmt(val(d))}
   const n=S.dn.filter(d=>d.g>=1).length,sa=$('#sa');if(sa){sa.disabled=!n;sa.textContent=`Vender adultos (${n})`}}
@@ -647,7 +655,7 @@ async function fullscreen(){try{if(document.fullscreenElement){await document.ex
 if(document.fullscreenEnabled)$('#fsb').hidden=false;
 /* ---------- arranque ---------- */
 const away=(Date.now()-(S.t||Date.now()))/1000;
-if(away>60&&S.dn.length){grow(Math.min(away,28800));setTimeout(()=>toast('Mientras no estabas, tu manada siguió creciendo'),600)}
+if(away>60&&S.dn.length){const a=Math.min(away,28800),c0=S.c;grow(a);income(a);const g=S.c-c0;setTimeout(()=>toast(g>0?`Mientras no estabas, tu parque ganó ${fmt(g)} monedas`:'Mientras no estabas, tus dinos siguieron creciendo'),600)}
 resize();render();hatchUI();incUI();requestAnimationFrame(frame);
 setInterval(hud,400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
