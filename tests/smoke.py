@@ -66,6 +66,11 @@ with sync_playwright() as p:
         # Tocar el parque varias veces
         for i in range(5):
             pg.mouse.click(box[0] + box[2] * (.3 + i * .1), box[1] + box[3] * .7); pg.wait_for_timeout(120)
+        # Sonido: apagar y encender la música
+        pg.click('[data-t=mejoras]'); pg.wait_for_timeout(200)
+        pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150)
+        assert state()['snd']['m'] == 0, 'no se apagó la música'
+        pg.click('[data-act=snd][data-k=m]'); pg.wait_for_timeout(150); pg.click('[data-act=closeov]')
         # Todas las pantallas
         for t in ['manada', 'dex', 'mejoras', 'rank', 'cuenta']:
             pg.click(f'[data-t={t}]'); pg.wait_for_timeout(400)

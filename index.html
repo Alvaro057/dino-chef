@@ -308,7 +308,7 @@ function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=M
 function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/GT[SP[d.sp].r]);if(d.g>=1&&!d.mu)mutate(d)}}
 /* al hacerse adulto, un dino normal puede mutar de color */
 function mutate(d){d.mu=1;if(d.v!==0||Math.random()>=.05)return;const q=Math.random(),v=q<.6?1:q<.9?2:3,sp=SP[d.sp];d.v=v;const b=regDex(d.sp,v);
- toast(`¡Mutación! Tu ${sp.n} ahora es ${VAR[v].n.toLowerCase()}${b?` · nuevo en el Dinodex +${fmt(b)}`:''}`);vib([40,40,80]);
+ toast(`¡Mutación! Tu ${sp.n} ahora es ${VAR[v].n.toLowerCase()}${b?` · nuevo en el Dinodex +${fmt(b)}`:''}`);vib([40,40,80]);sfx('mut');
  try{const p=wpos(d);for(let i=0;i<14;i++)spark(p.x+(Math.random()-.5)*60*p.s,p.y-Math.random()*70*p.s)}catch(e){}save()}
 const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('es-ES');if(n<1e6)return(n/1e3).toFixed(n<1e5?1:0).replace('.',',')+' k';return(n/1e6).toFixed(2).replace('.',',')+' M'};
 const tfmt=s=>{s=Math.ceil(s);if(s<60)return s+' s';const m=Math.floor(s/60);return m<60?m+' min '+(s%60)+' s':Math.floor(m/60)+' h '+(m%60)+' min'};
@@ -522,7 +522,7 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
  if(!best){sel=null;info();return}
  sel=best.id;
  if(T-best.cool>.5){best.cool=T;best.hop=.35;const sp=SP[best.sp],gain=Math.ceil((1+sp.r*2)*(1+.5*S.up[2]));earnC(gain);best.g=Math.min(1,best.g+.015);
-  pop(bp.x,bp.y-(bp.fly?60:70)*bp.s,'+'+gain);pop(bp.x+18,bp.y-(bp.fly?50:55)*bp.s,'♥',1);vib(8);if(S.tut===5)tutGo(6)}
+  pop(bp.x,bp.y-(bp.fly?60:70)*bp.s,'+'+gain);pop(bp.x+18,bp.y-(bp.fly?50:55)*bp.s,'♥',1);vib(8);sfx('pet');if(S.tut===5)tutGo(6)}
  info()});
 
 /* ---------- ficha ---------- */
@@ -556,7 +556,7 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
    <div class="dots">${has.map((h,v)=>`<i class="${h?'on':''}" style="background:${VAR[v].c}" title="${VAR[v].n}"></i>`).join('')}</div></div>`}).join('')+`</div>`).join('')+`</div>`}
  else if(tab=='rank')rankUI(el);
  else if(tab=='cuenta')acctUI(el);
- else{el.innerHTML=UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=Math.round(u.b*u.k**lv);
+ else{el.innerHTML=`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`+UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=Math.round(u.b*u.k**lv);
   return `<div class="card up"><div><h3>${u.n}</h3><p>${u.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="up" data-i="${i}" data-cost="${cost}">${COIN}${fmt(cost)}</button>`}
   <div class="lv" style="grid-column:1/-1">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')+
   `<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
@@ -576,7 +576,7 @@ function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((
 function buy(i,free){const p=PACKS[i];if(!free&&S.c<p.cost)return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
  if(!free)S.c-=p.cost;const now=Date.now(),inst=free==='inst'||S.tut===2;
  for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*1000})}
- $('#ov').hidden=true;vib(15);save();incUI();return true}
+ $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(PACKS[e.p].cost*.4*(sec/3600)**.8)+1};
 function incUI(){const el=$('#inc'),now=Date.now();if(!S.inc.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;
  const ready=S.inc.filter(e=>e.done<=now).length;
@@ -603,7 +603,7 @@ function hatchUI(){const m=$('#modal'),h=S.hatch;if(!h){m.hidden=true;return}m.h
   <button class="btn" style="width:100%" data-act="keep" ${keep>free?'disabled':''}>${keep?`Llevar al parque (${keep})`:'Cerrar'}</button>`
   :`<button class="btn" style="width:100%" data-act="openall">Abrir todos</button>`}</div>`;
  fillThumbs(m)}
-function crack(i,later){const e=S.hatch.eggs[i];if(e.open)return;e.open=true;const k=e.sp+'-'+e.v;
+function crack(i,later){const e=S.hatch.eggs[i];if(e.open)return;e.open=true;const k=e.sp+'-'+e.v;sfx('crack');sfx(SP[e.sp].r>=4?'legend':SP[e.sp].r>=2||e.v?'rare':'');
  {const b=regDex(e.sp,e.v);if(b){e.nw=true;e.nb=b}}
  if(SP[e.sp].r>=3||e.v)vib([30,40,60]);save()}
 
@@ -662,6 +662,35 @@ async function loadRank(){await submitScore(false);let r;try{r=await rpc('dv_get
  const me=r.me;b.innerHTML=(r.top.length?`<ol class="rk">${r.top.map(x=>`<li class="${me&&x.pos===me.pos&&x.score===me.score?'me':''}"><i>${x.pos}</i><span>${esc(x.name)}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Aún no hay nadie esta semana. ¡Sé el primero!</p>')+
   `<p class="muted" style="margin:10px 0 0">${me?`Vas en el puesto ${me.pos} de ${r.players}.`:`${r.players} jugador${r.players==1?'':'es'} esta semana.`}</p>`}
 
+/* ---------- sonido 8 bits (Web Audio, sin archivos) ---------- */
+const SND=()=>S.snd||(S.snd={m:1,f:1});
+let AC=null,MG=null,FG=null,musT=null,nextT=0,step=0;
+function audioInit(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();FG=AC.createGain();MG.connect(AC.destination);FG.connect(AC.destination);sndSet()}catch(e){AC=null;return}}
+ if(AC.state==='suspended')AC.resume();if(!musT)musT=setInterval(music,100)}
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,audioInit,{passive:true}));
+function sndSet(){if(MG)MG.gain.value=SND().m?.06:0;if(FG)FG.gain.value=SND().f?.12:0}
+function tone(f,t,d,type,g,dest,slide){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+ a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a);a.connect(dest);o.start(t);o.stop(t+d+.03)}
+function noise(t,d,g){const b=AC.createBuffer(1,Math.ceil(AC.sampleRate*d),AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);
+ const s0=AC.createBufferSource(),a=AC.createGain();a.gain.value=g;s0.buffer=b;s0.connect(a);a.connect(FG);s0.start(t)}
+const NF=n=>440*2**((n-69)/12),CH=[[48,52,55],[45,48,52],[41,45,48],[43,47,50]],PEN=[60,62,64,67,69,72,74,76];
+/* música tranquila: bajo, arpegio y una melodía pentatónica que cambia sola */
+function music(){if(!AC||!SND().m||document.hidden)return;const sp=60/(PH==='noche'?72:84)/2;if(nextT<AC.currentTime)nextT=AC.currentTime+.05;
+ while(nextT<AC.currentTime+.4){const bar=Math.floor(step/8)%4,ch=CH[bar],i=step%8;
+  if(i===0)tone(NF(ch[0]-12),nextT,sp*7,'triangle',.9,MG);
+  if(i%2===0)tone(NF(ch[(i/2)%3]+12),nextT,sp*.9,'square',.16,MG);
+  if(Math.random()<.42)tone(NF(PEN[Math.random()*PEN.length|0]+12),nextT,sp*1.6,'triangle',.35,MG);
+  nextT+=sp;step++}}
+function sfx(k){if(!AC||!SND().f)return;const t=AC.currentTime+.01;
+ if(k==='pet')tone(880,t,.07,'square',.5,FG,1320);
+ else if(k==='coin'){tone(1319,t,.06,'square',.4,FG);tone(1760,t+.06,.1,'square',.4,FG)}
+ else if(k==='buy'){tone(523,t,.06,'square',.4,FG);tone(784,t+.06,.08,'square',.4,FG)}
+ else if(k==='crack'){noise(t,.09,.6);tone(180,t,.1,'triangle',.6,FG,90)}
+ else if(k==='rare')[523,659,784,1047].forEach((f,i)=>tone(f,t+.1+i*.07,.14,'square',.35,FG));
+ else if(k==='legend'){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,t+.1+i*.08,.2,'square',.35,FG));tone(2093,t+.6,.5,'triangle',.4,FG)}
+ else if(k==='mut')[1568,1319,1760,2093].forEach((f,i)=>tone(f,t+i*.05,.12,'triangle',.4,FG));
+ else if(k==='daily')[392,523,659,784,1047].forEach((f,i)=>tone(f,t+i*.07,.15,'square',.35,FG))}
+document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
 /* ---------- recompensa diaria ---------- */
 const DAYS=[{c:100},{c:200},{egg:0},{c:500},{egg:1},{c:1000},{egg:2}];
 const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -672,7 +701,7 @@ function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días seguidos cuidando el parque!`:'Vuelve cada día: los premios mejoran con la racha.'}</p>
  <div class="days">${DAYS.map((d,i)=>`<div class="day${i<cur?' done':i===cur?' now':''}"><span>Día ${i+1}</span>${d.egg!=null?egg(PACKS[d.egg].e,PACKS[d.egg].p,24):COIN}<b>${d.egg!=null?PACKS[d.egg].n.replace('Huevo ','').replace(/^de /,''):fmt(dayCoins(d.c))}</b></div>`).join('')}</div>
  <button class="btn g" style="width:100%;max-width:420px" data-act="daily" data-st="${st}">Recoger</button></div>`}
-function claimDaily(st){const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
+function claimDaily(st){sfx('daily');const d=DAYS[(st-1)%7];S.daily={last:today(),streak:st};
  if(d.egg!=null){if(!buy(d.egg,true)){const c=PACKS[d.egg].cost;earnC(c);toast(`Incubadora llena: te doy ${fmt(c)} monedas`)}else toast('¡'+PACKS[d.egg].n+' a la incubadora!')}
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
@@ -693,7 +722,7 @@ function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove(
  el.innerHTML=`${NEKO}<div><p>${st.t}</p><div class="row2">${st.next?`<button class="btn s g" data-act="tutnext">${st.next}</button>`:''}<button class="skip" data-act="tutskip">Saltar tutorial</button></div></div>`;
  if(st.hl){const h=$(st.hl);if(h)h.classList.add('hl')}}
 
-function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
+function sell(id){const i=S.dn.findIndex(d=>d.id===id);if(i<0)return;sfx('coin');const d=S.dn[i],v=val(d),p=wpos(d);earnC(v);S.dn.splice(i,1);
  pop(p.x,p.y-50*p.s,'+'+fmt(v));if(sel===id){sel=null;info()}save()}
 document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
  if(a=='tab'){tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0;if(S.tut===1&&tab=='huevos')tutGo(2);tutUI()}
@@ -707,6 +736,7 @@ document.addEventListener('click',e=>{if(e.target.id=='ov'){e.target.hidden=true
  else if(a=='buy'){if(buy(i)&&S.tut===2)tutGo(3)}
  else if(a=='tutnext'){if(S.tut===0)tutGo(1);else{S.tut=99;save();tutUI();setTimeout(checkDaily,800)}}
  else if(a=='daily')claimDaily(+b.dataset.st);
+ else if(a=='snd'){const k=b.dataset.k;SND()[k]=SND()[k]?0:1;sndSet();save();render();if(k==='f')sfx('coin')}
  else if(a=='tutskip'){S.tut=99;save();tutUI();setTimeout(checkDaily,800)}
  else if(a=='egg')eggUI(+b.dataset.id);
  else if(a=='eggall')openEggs(S.inc.filter(e=>e.done<=Date.now()));
