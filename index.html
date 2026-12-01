@@ -405,7 +405,7 @@ button.hb:active{transform:translateY(2px)}
 @media (max-width:560px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ===== estilo visual NekoPark: cartas, chips e iconos ===== */
 .olt{text-shadow:2px 0 var(--ol),-2px 0 var(--ol),0 2px var(--ol),0 -2px var(--ol),2px 2px var(--ol),-2px -2px var(--ol),2px -2px var(--ol),-2px 2px var(--ol)}
-.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.sbar .stabs{margin:0;flex:1 1 auto}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}#panel>.sbar:first-child{padding-right:24px}.sbar .stabs{margin:0;flex:1 1 auto}
 .chip{display:inline-flex;align-items:center;gap:5px;background:#3b2412;color:#fff;padding:3px 10px 3px 6px;box-shadow:0 0 0 2px var(--ol),inset 0 2px 0 rgba(255,255,255,.15);font-size:16px;white-space:nowrap}
 .chip b{font-size:17px}.chip small{font-size:12px;opacity:.85}.chip .coin{width:18px;height:18px}.chip.up b{color:#a8e36b}
 .chip.pts.on{background:linear-gradient(#ffb300,#e8590c);animation:bob 1s steps(2) infinite}
@@ -474,6 +474,70 @@ button.hb:active{transform:translateY(2px)}
  .decos{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:8px!important}.dc .nm{font-size:12px;padding:3px}.dc canvas{width:72px!important;height:60px!important}.dc .pb3{top:24px}
  .tw{grid-template-columns:minmax(0,1fr) 190px;gap:8px}.tnd{width:44px;height:44px}.tnd>svg{width:22px;height:auto}.tnd.key{width:48px;height:48px}.tnd.key>svg{width:26px}.tc{gap:20px}.tnd+.tnd::before{top:-23px;height:20px}.tc .th{font-size:11px}
  .tdet{padding:8px;margin:7px}.tdet .ti{width:52px;height:52px}.tdet .ti svg{width:32px;height:auto}.tdet .tn2{font-size:14px}.tdet p{font-size:12px}
+}
+/* ===== parte 2: manada, dinodex, Tina, nivel ===== */
+.chip.big b{font-size:19px}.chip.big b small{font-size:13px;opacity:.8}
+.bar.dxb{flex:1 1 80px;height:12px;min-width:60px;box-shadow:0 0 0 2px var(--ol)}
+/* manada */
+.herd{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;padding:4px 3px}
+.hc{--t:#7d8a6a;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 8px;margin:6px;
+ background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.6),transparent 60%),linear-gradient(color-mix(in srgb,var(--t) 40%,#fff),color-mix(in srgb,var(--t) 75%,#000));
+ box-shadow:0 0 0 3px var(--ol),0 0 0 6px color-mix(in srgb,var(--t) 65%,#fff),0 0 0 8px var(--ol),0 7px 0 8px rgba(0,0,0,.22)}
+.hc .nm{width:100%;text-align:center;font-weight:700;color:#fff;font-size:13px;padding:4px;background:rgba(0,0,0,.3);text-shadow:2px 0 var(--ol),-2px 0 var(--ol),0 2px var(--ol),0 -2px var(--ol);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc canvas{background:transparent!important}
+.hc .bar{width:84%;height:8px;box-shadow:0 0 0 2px var(--ol)}
+.hc .btn{width:84%;justify-content:center}
+.hc .vg{position:absolute;top:28px;left:4px;font-size:11px;font-weight:700;color:var(--ol);padding:0 4px;box-shadow:0 0 0 2px var(--ol);z-index:1}
+.hc .fvs{position:absolute;top:26px;right:6px;color:#ffd43b;font-size:20px;text-shadow:1px 1px 0 var(--ol),-1px -1px 0 var(--ol),1px -1px 0 var(--ol),-1px 1px 0 var(--ol)}
+.hc.fv{box-shadow:0 0 0 3px var(--ol),0 0 0 6px #ffd43b,0 0 0 8px var(--ol),0 7px 0 8px rgba(0,0,0,.22)}
+.empty{text-align:center;padding:24px;color:var(--mute);font-size:17px}
+/* dinodex */
+.fams{gap:5px!important;margin:0 0 10px!important}.fch{box-shadow:0 0 0 2px var(--line)}.fch.ok{box-shadow:0 0 0 2px #2f9e44}
+.goal.ok{background:#e1f7cf;box-shadow:0 0 0 3px #69c34d,0 4px 0 3px #2f9e44}
+.goal .gn small{display:inline-flex;align-items:center;gap:2px}
+.hints{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 3px 10px;font-size:13px}
+.hn{display:inline-flex;align-items:center;gap:3px;font-weight:700;background:#fff;padding:2px 6px;box-shadow:0 0 0 2px var(--line)}
+.hn>i{width:12px;height:12px;background:var(--c);box-shadow:0 0 0 1px var(--ol)}.hn .arrow{color:var(--mute);margin:0 1px}
+.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:12px!important;padding:2px 3px}
+.dx{--t:#7d8a6a;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.65),transparent 60%),linear-gradient(color-mix(in srgb,var(--t) 35%,#fff),color-mix(in srgb,var(--t) 70%,#000))!important;
+ box-shadow:0 0 0 3px var(--ol),0 0 0 6px color-mix(in srgb,var(--t) 60%,#fff),0 0 0 8px var(--ol),0 6px 0 8px rgba(0,0,0,.2)!important;margin:6px!important;padding:6px 3px 6px!important}
+.dx b{color:#fff;text-shadow:2px 0 var(--ol),-2px 0 var(--ol),0 2px var(--ol),0 -2px var(--ol);min-height:0!important;margin-top:2px}
+.dx.nx{--t:#6b6f75}.dx.nx b{color:#d8d8d8}
+.dx .dots i{width:10px;height:10px;opacity:.3;box-shadow:0 0 0 1px var(--ol)}.dx .dots i.on{opacity:1}
+.rh{color:#fff;background:var(--c);padding:3px 10px;width:max-content;text-shadow:1px 1px 0 var(--ol);box-shadow:0 0 0 2px var(--ol)}
+/* Tina */
+.xds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:4px 3px}
+.xc{--t:#5fbf3f;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 10px;margin:6px;background:linear-gradient(color-mix(in srgb,var(--t) 35%,#fff),color-mix(in srgb,var(--t) 70%,#000));box-shadow:0 0 0 3px var(--ol),0 0 0 6px color-mix(in srgb,var(--t) 55%,#fff),0 0 0 8px var(--ol),0 7px 0 8px rgba(0,0,0,.22)}
+.xc .nm{width:100%;text-align:center;font-weight:700;color:#fff;font-size:14px;padding:4px;background:rgba(0,0,0,.3);text-shadow:2px 0 var(--ol),-2px 0 var(--ol),0 2px var(--ol),0 -2px var(--ol)}
+.xc .xi{width:84px;height:70px;display:grid;place-items:center;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px var(--ol)}
+.du{display:inline-flex;align-items:center;gap:4px;background:var(--ol);color:#fff;font-weight:700;font-size:13px;padding:1px 7px}
+.lr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.li{display:inline-flex;align-items:center;gap:3px;background:#fffaea;padding:2px 6px;box-shadow:0 0 0 2px var(--ol);font-size:13px}.li .coin{width:16px;height:16px}.li b{font-size:13px}
+.xc .btn{width:84%;justify-content:center}
+.xbig{display:flex;align-items:center;gap:14px;padding:14px;margin:6px 3px;background:#fffaea;box-shadow:0 0 0 3px var(--ol),0 0 0 7px #e8b04a,0 0 0 9px var(--ol),0 8px 0 9px rgba(0,0,0,.2)}
+.xbig .xt{font-size:18px}.xbig small{display:block;color:var(--mute)}.xbig .tmr{display:block;font-size:30px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.xbig.ready{background:#fff1b8;animation:bob 1s steps(2) infinite}.xbig .btn.big{min-height:52px;font-size:18px;margin-left:auto}
+.walk{animation:hop2 .5s steps(2) infinite;display:inline-block}
+.loot{text-align:center;padding:12px;margin:6px 3px 16px;background:#e9f8de;box-shadow:0 0 0 3px var(--ol),0 0 0 7px #69c34d,0 0 0 9px var(--ol);animation:pop2 .4s cubic-bezier(.3,1.6,.5,1)}
+.loot .lt{font-size:20px;font-weight:700}.loot p{margin:4px 0 10px;color:var(--mute);font-size:14px}.loot .li{font-size:16px;padding:4px 10px}.loot .li b{font-size:17px}.loot .li .coin{width:22px;height:22px}
+/* nivel y objetivos */
+.lvh{display:flex;gap:14px;align-items:center;padding:10px 12px;margin:0 3px 14px;background:#fffaea;box-shadow:0 0 0 3px var(--ol),0 5px 0 3px rgba(0,0,0,.2)}
+.shd{width:70px;height:78px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(#ffe066 0 45%,#f2b705 45%);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);text-shadow:2px 0 var(--ol),-2px 0 var(--ol),0 2px var(--ol),0 -2px var(--ol)}
+.shd small{font-size:11px;font-weight:700}.shd b{font-size:32px;line-height:1}
+.bar.xpb2,.oc .bar{position:relative;height:18px;box-shadow:0 0 0 2px var(--ol)}.bar.xpb2 span,.oc .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:#fff;text-shadow:1px 1px 0 var(--ol),-1px -1px 0 var(--ol),1px -1px 0 var(--ol),-1px 1px 0 var(--ol)}
+.road{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.rs{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;background:#efe3c6;box-shadow:0 0 0 2px var(--line);font-size:13px}.rs small{color:var(--mute)}.rs.ok{background:#d8f5c4;box-shadow:0 0 0 2px #69c34d}
+.ocs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:3px}
+.oc{display:flex;flex-direction:column;gap:6px;padding:10px;background:#fffaea;box-shadow:0 0 0 3px var(--ol),0 5px 0 3px rgba(0,0,0,.2);margin:3px}
+.oc>b{font-size:15px;line-height:1.2}.oc.ok{background:#e1f7cf;animation:bob 1s steps(2) infinite}.oc .orw{display:flex;gap:6px}.oc .btn{justify-content:center}
+@media (max-width:560px){.xds{grid-template-columns:1fr}}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){
+ .herd{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.hc canvas{width:66px!important;height:48px!important}.hc .nm{font-size:11.5px;padding:3px}.hc .vg{top:22px}.hc .fvs{top:20px}
+ .dex{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))!important;gap:8px!important}.dx canvas{width:64px!important;height:47px!important}.dx b{font-size:11px!important}
+ .xds{gap:8px}.xc .xi{width:62px;height:50px}.xc .xi svg{width:40px;height:auto}.xc .nm{font-size:12px;padding:3px}.du{font-size:11px}.li{font-size:11px;padding:1px 4px}.li b{font-size:11px}
+ .xbig{padding:8px;gap:10px}.xbig .tmr{font-size:22px}.xbig .btn.big{min-height:40px;font-size:15px}
+ .lvh{padding:6px 8px;gap:10px;margin-bottom:8px}.shd{width:52px;height:58px}.shd b{font-size:24px}.road{margin-top:6px;gap:5px}.rs{font-size:11px}
+ .fams{flex-wrap:nowrap!important;overflow-x:auto;padding:2px 2px 4px}.fch{flex:none;font-size:11px}
+ .ocs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.oc{padding:7px;gap:4px}.oc>b{font-size:13px}
 }
 /* móvil: HUD compacto (debe ir al final para ganar a los estilos de arriba) */
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){
@@ -692,11 +756,20 @@ const IC={
  party:['y.....r..','...g.....','.r.....y.','....y....','..g...r..','y....g...','...r.....','.y....g..','.........'],
  pts:['....y....','...yay...','..yyyyy..','yyyyyyyyy','.yyyyyyy.','..yyoyy..','..yyoyy..','.yyo.oyy.','.yo...oy.'],
  lock:['..kkkkk..','.k.....k.','.k.....k.','kkkkkkkkk','kyyyyyyyk','kyyykyyyk','kyyykyyyk','kyyyyyyyk','kkkkkkkkk'],
+ dino:['....ggg..','....gkgg.','....gggg.','..g.ggg..','.gggggg..','gggggggg.','..gg.gg..','..g...g..','.........'],
+ xp:['....u....','...uau...','..uaauu..','.uauuuuu.','uuuuuuuuu','.uuuuuuu.','..uuuuu..','...uuu...','....u....'],
+ forest:['....g....','...ggg...','..ggggg..','.ggglggg.','ggggggggg','...bbb...','...bbb...','.........','.........'],
+ canyon:['.........','.........','.oooo....','.oBBo.ooo','.oBBoooBo','ooBBBoBBo','oBBBBBBBo','BBBBBBBBB','.........'],
+ volcano:['...r.r...','....r....','...kkk...','..kbbbk..','..bbBbb..','.bbBBBbb.','bbBBBBBbb','bbbbbbbbb','.........'],
  egg:['...www...','..wwwww..','.wwwawww.','.wwaawww.','wwwwwwwww','wwwwwwwww','wwwwwwwww','.wwwwwww.','..wwwww..']};
 const ico=(k,s)=>pix(IC[k],ICP,s||28);
 const HELP={
  shop:['Huevos',['Cada huevo trae <b>3 dinos</b>.','Más rareza = más tiempo en la incubadora.','Cada 10 huevos, mínimo un <b>raro</b>; cada 30, un <b>épico</b>; cada 90, un <b>legendario</b>.','Las especies que aún no tienes salen un poco más.']],
  deco:['Decoración',['Cada objeto: <b>+3%</b> de monedas para todo el parque (máximo +60%).','Toca «Mover» para colocarlos donde quieras.']],
+ dex:['Dinodex',['Cada especie descubierta: <b>+2%</b> de producción para todo el parque.','Completa una familia (todas sus especies): <b>+10%</b> y <b>+1 punto</b> de mejora.','Cada especie tiene 4 colores: normal, albino ×3, sombra ×5 y dorado ×10.','Con los 4 colores, esa especie vale ×1,5.']],
+ herd:['Tu manada',['Los dinos adultos producen monedas sin parar.','Vender un adulto da 1,5 veces su valor.','Los favoritos (★) no se venden con «Vender adultos».']],
+ tina:['Tina, la exploradora',['Elige un destino: cuanto más lejos, mejor botín.','Puedes cerrar el juego: Tina te espera con el botín.','Sube de nivel cada 3 expediciones: +15% de monedas por nivel.']],
+ lv:['Nivel y objetivos',['Ganas experiencia abriendo huevos, descubriendo especies, vendiendo y cumpliendo objetivos.','Cada nivel: <b>+1 punto de mejora</b> y monedas. Cada 5 niveles: un huevo.','Los objetivos no caducan.']],
  tree:['Árbol de mejoras',['<b>+1 punto</b> por cada nivel.','<b>+1 punto</b> por cada familia de dinos completa.','<b>+2 puntos</b> por cada colección de región.','Las mejoras con ★ cambian cómo juegas.','Puedes repartir los puntos otra vez gratis.']]};
 function helpUI(k){const h=HELP[k];if(!h)return;const m=$('#modal');m.hidden=false;
  m.innerHTML=`<div class="hatch helpb" role="dialog" aria-label="${h[0]}"><div class="card"><h2>${h[0]}</h2><ul>${h[1].map(t=>`<li>${t}</li>`).join('')}</ul><button class="btn g" data-act="closem">¡Entendido!</button></div></div>`}
@@ -706,8 +779,8 @@ const fam=i=>S.dex[i+'-0']&&S.dex[i+'-1']&&S.dex[i+'-2']&&S.dex[i+'-3']?1.5:1;
 const val=d=>Math.round((1+.12*(S.up[6]||0))*(SP[d.sp].ss&&d.zm?BV[SP[d.sp].r]*d.zm:bv(d.sp))*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
 /* registra en el Dinodex; devuelve la recompensa si es nuevo */
 const dexHint=z=>{const miss=regSp(z).filter(i=>!hasSp(i));if(!miss.length)return '';const rs=[...new Set(miss.map(i=>SP[i].r))].sort();
- return 'Pistas: '+rs.map(r=>{const n=miss.filter(i=>SP[i].r===r).length,pk=PACKS.filter(p=>!p.ss&&!p.gold&&!p.gift&&p.z===z&&p.w[r]>0).sort((a,b)=>b.w[r]/b.w.reduce((x,y)=>x+y)-a.w[r]/a.w.reduce((x,y)=>x+y))[0];
-  return `${n} ${(n>1?['comunes','poco comunes','raros','épicos','legendarios']:['común','poco común','raro','épico','legendario'])[r]}${pk?` (salen más en el ${pk.n})`:''}`}).join(', ')+'.'};
+ return '<div class="hints"><b>Te faltan:</b>'+rs.map(r=>{const n=miss.filter(i=>SP[i].r===r).length,pk=PACKS.filter(p=>!p.ss&&!p.gold&&!p.gift&&p.z===z&&p.w[r]>0).sort((a,b)=>b.w[r]/b.w.reduce((x,y)=>x+y)-a.w[r]/a.w.reduce((x,y)=>x+y))[0];
+  return `<span class="hn" style="--c:${RAR[r].c}" title="${RAR[r].n}${pk?' · sale más en el '+pk.n:''}"><i></i>×${n}${pk?`<span class="arrow">→</span>${egg(pk.e,pk.p,18)}`:''}</span>`}).join('')+'</div>'};
 const colPrize=z=>Math.round(20000*ZONES[z].mul);
 const regSp=z=>SP.map((q,i)=>i).filter(i=>SP[i].zo===z&&!SP[i].ss),hasSp=i=>[0,1,2,3].some(v=>S.dex[i+'-'+v]),regLeft=z=>regSp(z).filter(i=>!hasSp(i)).length;
 function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;const first=!hasSp(i);S.dex[k]=1;addXP(20*(SP[i].r+1)*(1+.5*SP[i].zo));
@@ -1195,22 +1268,20 @@ function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$
    if(p.ss?p.ss!==(seasonNow()||{}).id:S.lv<ZONES[p.z].lv){const nz=ZONES.findIndex(z=>S.lv<z.lv);return !p.ss&&p.z===nz&&p.t===0?`<div class="ec lock"><div class="nm">${ZONES[p.z].n}</div><div class="eg">${egg('#55606a','#3a424a',64)}<span class="lk">${ico('lock',26)}</span></div><b class="lkv">Nivel ${ZONES[p.z].lv}</b></div>`:''}
    return `<div class="ec${p.ss?' ssn':''}" style="--t:${RAR[mr].c}" title="${p.d}">${p.z>0?`<span class="zc">${ZONES[p.z].n}</span>`:''}<div class="nm">${p.n.replace(/^Huevo (de |del )?/,'').replace(/^./,c=>c.toUpperCase())}</div><div class="eg">${egg(p.e,p.p,64)}<span class="x3">×3</span></div>${bar}<button class="btn" data-act="buy" data-i="${i}" data-cost="${pcost(p)}">${COIN}${fmt(pcost(p))}</button></div>`}).join('')+'</div>'}
  else if(tab=='manada'){const g=S.dn.filter(d=>d.g>=1&&!d.fav);
-  el.innerHTML=`<div class="card"><div class="head"><h2>Dinos · ${S.dn.length}/${cap()}</h2>
-  <button class="btn s g" data-act="sellall" id="sa" ${g.length?'':'disabled'}>Vender adultos (${g.length})</button></div>`+
-  (S.dn.length?S.dn.slice().sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||b.g-a.g).map(d=>{const sp=SP[d.sp];return `<div class="row" id="r${d.id}"><canvas data-sp="${d.sp}" data-v="${d.v}" data-w="64" data-h="52"></canvas>
-   <div><b>${d.fav?'★ ':''}${d.nm?esc(d.nm)+' · ':''}${sp.n}</b><div style="margin:2px 0 5px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div></div>
-   ${d.fav?'<b class="fav">★</b><span class="vl" hidden></span>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button>`}</div>`}).join('')
-  :`<div class="empty">Tu parque está vacío.<br>Compra un huevo para empezar.</div>`)+`</div>`}
+  el.innerHTML=`<div class="sbar"><span class="chip">${ico('dino',20)}<b>${S.dn.length}/${cap()}</b></span><button class="btn s g" data-act="sellall" id="sa" ${g.length?'':'disabled'}>Vender adultos (${g.length})</button>${helpBtn('herd')}</div>`+
+  (S.dn.length?`<div class="herd">`+S.dn.slice().sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||b.g-a.g).map(d=>{const sp=SP[d.sp];return `<div class="hc${d.fav?' fv':''}" id="r${d.id}" style="--t:${RAR[sp.r].c}"><div class="nm">${d.nm?esc(d.nm):sp.n}</div>
+   ${d.v?`<span class="vg" style="background:${VAR[d.v].c}" title="${VAR[d.v].n}">×${VAR[d.v].m}</span>`:''}${d.fav?'<span class="fvs">★</span>':''}<canvas data-sp="${d.sp}" data-v="${d.v}" data-w="84" data-h="62"></canvas>
+   <div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
+   ${d.fav?'<span class="vl" hidden></span>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button>`}</div>`}).join('')+`</div>`
+  :`<div class="empty">${ico('egg',48)}<br>Tu parque está vacío.<br>¡Compra un huevo para empezar!</div>`)}
  else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length,DZ=dexZ??0,left=regLeft(DZ),rs=regSp(DZ).length,claimed=(S.regc||[]).includes(DZ);
-  const sc=spCount(),st0=spTotal(),fd=famDone();el.innerHTML=`<div class="card"><div class="head"><h2>Especies descubiertas</h2><b>${sc}/${st0}</b></div><div class="bar"><i style="width:${sc/st0*100}%"></i></div>
-  <p style="margin:8px 0 4px"><b>Bonus de colección: +${Math.round((colMul()-1)*100)}% de producción</b> <small class="muted">(+2% por especie y +10% por familia completa)</small></p>
+  const sc=spCount(),st0=spTotal(),fd=famDone();el.innerHTML=`<div class="sbar"><span class="chip big">${ico('dino',22)}<b>${sc}<small>/${st0}</small></b></span><div class="bar dxb"><i style="width:${sc/st0*100}%"></i></div><span class="chip up">${COIN}<b>+${Math.round((colMul()-1)*100)}%</b></span>${helpBtn('dex')}</div>
   <div class="fams">${Object.entries(ARCH).map(([a,n])=>{const l=famList(a),g=l.filter(i=>[0,1,2,3].some(v=>S.dex[i+'-'+v])).length;return `<span class="fch${g===l.length?' ok':''}">${g===l.length?'✓ ':''}${n} ${g}/${l.length}</span>`}).join('')}</div>
-  <small class="muted">Colores conseguidos: ${got}/${tot}. Completar una familia da además un punto de mejora.</small></div>
   <div class="field" style="margin-top:10px">${ZONES.map((z,i)=>`<button class="btn s${i===DZ?' g':''}" data-act="dexz" data-z="${i}" aria-pressed="${i===DZ}">${z.n}</button>`).join('')}</div>
-  <div class="card" style="margin:10px 0 0;${left?'':'background:#fff1b8!important'}"><div class="head"><div><b>Colección de ${ZONES[DZ].n}: ${rs-left}/${rs}</b><br><small class="muted">${left?`${left>1?`Te faltan ${left} especies`:'Te falta 1 especie'}. Premio al completarla: ${fmt(colPrize(DZ))} monedas.<br>${dexHint(DZ)}`:claimed?'¡Completada! Premio recogido.':'¡Completada!'}</small></div>${!left&&!claimed?`<button class="btn s g" data-act="colclaim" data-z="${DZ}">Recoger premio</button>`:''}</div><div class="bar"><i style="width:${(rs-left)/rs*100}%"></i></div></div>
-  <p class="hint" style="margin:8px 0 0">Cada especie tiene 4 colores: normal, albino (×3), sombra (×5) y dorado (×10). Descubrir uno da una recompensa y, con los 4, esa especie vale ×1,5. Al hacerse adultos, los dinos normales pueden mutar de color.</p>`+
+  <div class="goal${left?'':' ok'}">${ico(left?'dino':'star',30)}<div><small>Colección de ${ZONES[DZ].n}</small><b>${rs-left}/${rs} especies</b><div class="bar"><i style="width:${(rs-left)/rs*100}%"></i></div></div>${!left&&!claimed?`<button class="btn s g" data-act="colclaim" data-z="${DZ}">Recoger</button>`:claimed?'<span class="gn">✓</span>':`<span class="gn">${COIN}${fmt(colPrize(DZ))}<small> +2 ${ico('pts',14)}</small></span>`}</div>
+  ${left?dexHint(DZ):''}`+
   RAR.map((r,ri)=>`<div class="rh" style="--c:${r.c}">${r.n}</div><div class="dex">`+SP.map((sp,i)=>{if(sp.r!=ri||sp.zo!==DZ||sp.ss)return'';const has=[0,1,2,3].map(v=>!!S.dex[i+'-'+v]),fv=has.indexOf(true);
-   return `<div class="dx${fam(i)>1?' fam':''}">${fam(i)>1?'<span class="fb">×1,5</span>':''}<canvas data-sp="${i}" data-v="${Math.max(0,fv)}" data-sil="${fv<0?1:0}" data-w="84" data-h="62"></canvas><b>${fv<0?'???':sp.n}</b>
+   return `<div class="dx${fam(i)>1?' fam':''}${fv<0?' nx':''}" style="--t:${RAR[ri].c}">${fam(i)>1?'<span class="fb">×1,5</span>':''}<canvas data-sp="${i}" data-v="${Math.max(0,fv)}" data-sil="${fv<0?1:0}" data-w="84" data-h="62"></canvas><b>${fv<0?'???':sp.n}</b>
    <div class="dots">${has.map((h,v)=>`<i class="${h?'on':''}" style="background:${VAR[v].c}" title="${VAR[v].n}"></i>`).join('')}</div></div>`}).join('')+`</div>`).join('')+`</div>`}
  else if(tab=='mapa'){el.innerHTML=`<p class="hint">Tu parque puede lucir distintos paisajes, cada uno con su clima. Al llegar al nivel de cada región se desbloquean también sus huevos en la Tienda.</p>`+
   ZONES.map((z,i)=>{const own=S.zn.includes(i),here=i===S.z,sp=SP.filter(q=>q.zo===i&&!q.ss).length,got=SP.reduce((a,q,k)=>a+(q.zo===i&&!q.ss&&[0,1,2,3].some(v=>S.dex[k+'-'+v])?1:0),0);
@@ -1428,14 +1499,13 @@ function treeUI(el){const f=ptsFree();if(TSEL==null||!UPS[TSEL])TSEL=UPS.findInd
   ${u.max>1?`<span class="pips">${Array.from({length:u.max},(_,k)=>`<i class="${k<r?'on':''}"></i>`).join('')}</span>`:''}
   ${!ok?`<span class="need">${ico('lock',14)} Necesita «${UPS[u.req[0]].n}»${u.req[1]>1?' nivel '+u.req[1]:''}</span>`:mx?`<span class="done">${u.max>1?'¡Al máximo!':'¡Activada!'}</span>`:`<button class="btn${can?' g':''}" data-act="up" data-i="${TSEL}"${can?'':' disabled'}>Mejorar · ${c} ${ico('pts',16)}</button>`}</div></div>`}
 function objUI(el){const n=need(S.lv),act=objActive();
- el.innerHTML=lvTabs()+`<div class="card"><div class="head"><h2>Nivel ${S.lv}</h2><small class="muted">${fmt(S.xp)}/${fmt(n)} de experiencia</small></div><div class="bar"><i style="width:${S.xp/n*100}%"></i></div>
- <p class="muted" style="margin:8px 0 0">Ganas experiencia al abrir huevos, descubrir especies, vender, cumplir objetivos y cuidar el parque. Cada nivel da un punto de mejora y monedas y, cada 5 niveles, un huevo. Algunos niveles desbloquean huevos de nuevas regiones.</p>
- <ul class="unl">${ZONES.slice(1).map(z=>`<li><b>Nv ${z.lv}</b><span>${S.lv>=z.lv?'✓ ':''}Huevos y paisaje de ${z.n}</span></li>`).join('')}</ul></div>
- <h3 style="margin:14px 2px 8px">Objetivos</h3>`+(act.length?act.map(i=>{const[o,goal,f]=OBJ[i],v=Math.min(goal,f()),ok=v>=goal,r=objRew(i);
-  return `<div class="card ob${ok?' done':''}"><div><b>${o}</b><br><small class="muted">${fmt(v)}/${fmt(goal)} · premio ${fmt(r.c)} monedas y ${r.x} de experiencia</small></div>
-  ${ok?`<button class="btn s g" data-act="obj" data-i="${i}">Recoger</button>`:'<span></span>'}<div class="bar"><i style="width:${v/goal*100}%"></i></div></div>`}).join(''):'<div class="card"><p style="margin:0">¡Has cumplido todos los objetivos! Eres un dueño de parque legendario.</p></div>')+
- `<p class="muted" style="margin:6px 2px 0">Objetivos cumplidos: ${S.obj.length}/${OBJ.length}. Sin prisas: no caducan.</p>
- <div class="card" style="margin-top:12px"><div class="head"><h2>Diario del parque</h2><button class="btn s g" data-act="photo">Foto del parque</button></div>${(S.log||[]).length?`<ul class="log">${S.log.slice(0,12).map(l=>`<li><small>${new Date(l.d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small><span>${esc(l.t)}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Aquí se apuntan los meteoritos, fósiles, huevos misteriosos y nacimientos especiales.</p>'}</div>`}
+ el.innerHTML=`<div class="sbar">${lvTabs()}${helpBtn('lv')}</div>
+ <div class="lvh"><div class="shd"><small>Nivel</small><b>${S.lv}</b></div><div style="flex:1"><div class="bar xpb2"><i style="width:${S.xp/n*100}%"></i><span>${fmt(S.xp)}/${fmt(n)} ${ico('xp',14)}</span></div>
+  <div class="road">${ZONES.slice(1).map(z=>{const pk=PACKS.find(p=>p.z===ZONES.indexOf(z)&&p.t===0);return `<span class="rs${S.lv>=z.lv?' ok':''}">${egg(pk.e,pk.p,22)}<b>${S.lv>=z.lv?'✓':'Nv '+z.lv}</b><small>${z.n}</small></span>`}).join('')}</div></div></div>
+ <div class="ocs">`+(act.length?act.map(i=>{const[o,goal,f]=OBJ[i],v=Math.min(goal,f()),ok=v>=goal,r=objRew(i);
+  return `<div class="oc${ok?' ok':''}"><b>${o}</b><div class="bar"><i style="width:${v/goal*100}%"></i><span>${fmt(v)}/${fmt(goal)}</span></div><div class="orw"><span class="li">${COIN}<b>${fmt(r.c)}</b></span><span class="li">${ico('xp',16)}<b>${r.x}</b></span></div>
+  ${ok?`<button class="btn g" data-act="obj" data-i="${i}">Recoger</button>`:''}</div>`}).join(''):'<div class="card"><p style="margin:0">¡Has cumplido todos los objetivos! Eres un dueño de parque legendario.</p></div>')+`</div>
+ <div class="card" style="margin-top:12px"><div class="head"><h2>Diario del parque</h2><button class="btn s g" data-act="photo">Foto del parque</button></div>${(S.log||[]).length?`<ul class="log">${S.log.slice(0,8).map(l=>`<li><small>${new Date(l.d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small><span>${esc(l.t)}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Aquí se apuntan los meteoritos, fósiles y nacimientos especiales.</p>'}</div>`}
 /* ---------- acontecimientos aleatorios (nunca castigan) ---------- */
 let EV=null,evNext=window.NP_EVNOW?2:60;if(window.NP_EVNOW)Object.defineProperty(window,'__EV',{get:()=>EV&&evPos()});
 const EVK0=[['meteoro',15],['huevo',20],['huellas',25],['fosil',30],['neko',10]];
@@ -1729,6 +1799,7 @@ const EXS=['Tina cruzó un río subida al lomo de un saurópodo dormido.','Se pe
 const TINA=['...HHH...','..HNNNH..','.HHHHHHH.','...SSS...','...SES...','...SSS...','.PKKKKK..','SPKKKKKS.','SPKKKKKS.','..GGGGG..','..S...S..','..S...S..','.OO...OO.'];
 const TC={H:'#e8c878',N:'#6b3f1c',S:'#f1c27d',E:'#2b1a0e',K:'#c9a86a',P:'#8a5a2b',G:'#4f7a3a',O:'#4a2a12'},TX=.56;
 let EXR=null;
+const dfmt=x=>{const m=Math.round(x/60),h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):m+' min'};
 const exDur=q=>Math.round(q.s*(1-.1*(S.up[11]||0)));
 const exOn=()=>!VISIT&&(S.lv||1)>=3;
 const exS=()=>S.ex||(S.ex={lv:1,n:0,go:null});
@@ -1736,18 +1807,20 @@ const exAway=()=>{const g=exS().go;return !!(g&&g.done>Date.now())};
 const tierPack=t=>PACKS.findIndex(p=>!p.ss&&!p.gold&&!p.gift&&p.z===tierZ()&&p.t===t);
 function exSend(i){const ex=exS(),q=EXP[i];if(ex.go||!exOn()||!q)return;const b=(1+.15*(ex.lv-1))*(1+.25*(S.up[10]||0)),mp=S.up[16]?1:0;
  const L={c:evCoins(q.m*b),eggs:[],st:Math.random()*EXS.length|0};if(Math.random()<(mp?1:q.egg))L.eggs.push(tierPack(q.t));if(q.gold&&Math.random()<q.gold*(ex.lv>=5?2:1)*(mp?2:1))L.eggs.push(GOLD_P);
- const now=Date.now();ex.go={i,st:now,done:now+exDur(q)*1000,l:L};sfx('buy');vib(15);save();render();toast('¡Tina sale de expedición! Vuelve en '+tfmt(exDur(q)))}
+ const now=Date.now();ex.go={i,st:now,done:now+exDur(q)*1000,l:L};sfx('buy');vib(15);save();render();toast('¡Tina sale de expedición! Vuelve en '+dfmt(exDur(q)))}
 function exClaim(){const ex=exS(),g=ex.go;if(!g||g.done>Date.now())return;const q=EXP[g.i]||EXP[0],L=g.l||{c:0,eggs:[],st:0};ex.go=null;
  earnC(L.c);(L.eggs||[]).forEach(p=>giveEggs(p));addXP(25*(g.i+1));ex.n++;S.stt=S.stt||{};S.stt.exp=(S.stt.exp||0)+1;let up=0;if(ex.lv<10&&ex.n>=3*ex.lv){ex.lv++;up=1}
  EXR={q,L,up};sfx('legend');vib(30);logEv('Tina volvió de: '+q.n);save();render()}
+const EXI=['forest','canyon','volcano'];
 function exUI(el){const ex=exS(),g=ex.go,now=Date.now();
- let h=`<div class="card exh">${pix(TINA,TC,48)}<div><h3 style="margin:0">Tina, la exploradora · Nivel ${ex.lv}</h3><p class="muted" style="margin:2px 0 0">${ex.n} ${ex.n===1?'expedición':'expediciones'}.${ex.lv<10?` Sube de nivel en ${3*ex.lv-ex.n} más.`:''} Cada nivel trae un 15% más de monedas${ex.lv<5?'; al nivel 5, más suerte con los huevos dorados':''}.</p></div></div>`;
+ let h=`<div class="sbar"><span class="chip big">${pix(TINA,TC,20)}<b>Nv ${ex.lv}</b></span>${ex.lv<10?`<div class="bar dxb" title="Siguiente nivel"><i style="width:${(ex.n-3*(ex.lv-1))/3*100}%"></i></div><span class="chip">${ex.n-3*(ex.lv-1)}/3</span>`:'<span class="chip up"><b>¡Nivel máximo!</b></span>'}${helpBtn('tina')}</div>`;
  if(EXR){const{q,L,up}=EXR;EXR=null;const eg=(L.eggs||[]).filter(p=>p>=0);
-  h+=`<div class="card exr"><h3 style="margin:0 0 4px">¡Tina ha vuelto de «${q.n}»!</h3><p style="margin:0 0 8px">${EXS[L.st]||EXS[0]}</p>
-  <ul class="wbl"><li><span class="wi">${COIN}</span><span><b>${fmt(L.c)}</b> monedas</span></li>${eg.map(p=>`<li><span class="wi">${egg(PACKS[p].e,PACKS[p].p,28)}</span><span>${PACKS[p].n} (3 huevos, ya en la incubadora)</span></li>`).join('')}${up?`<li><span class="wi">★</span><span>¡Tina sube al nivel ${ex.lv}!</span></li>`:''}</ul></div>`}
- if(g&&g.done<=now)h+=`<div class="card" style="background:#fff1b8!important"><div class="head"><div><h3 style="margin:0">Tina ha vuelto de «${(EXP[g.i]||EXP[0]).n}»</h3><p class="muted" style="margin:2px 0 0">Trae la mochila llena.</p></div><button class="btn g" data-act="exclaim">Ver el botín</button></div></div>`;
- else if(g){const q=EXP[g.i]||EXP[0];h+=`<div class="card"><h3 style="margin:0">De expedición: ${q.n}</h3><p class="muted" style="margin:2px 0 8px">Vuelve en <b id="exr">${tfmt((g.done-now)/1000)}</b>. Puedes cerrar el juego: te esperará con el botín.</p><div class="bar"><i id="exbar" style="width:${Math.min(100,(now-g.st)/(g.done-g.st)*100)}%"></i></div></div>`}
- else h+=EXP.map((q,i)=>`<div class="card up"><div><h3>${q.n} · ${S.up[11]?tfmt(exDur(q)):q.s<3600?q.s/60+' min':q.s/3600+' h'}</h3><p>${q.d} Trae ${fmt(evCoins(q.m*(1+.15*(ex.lv-1))*(1+.25*(S.up[10]||0))))} monedas${q.egg>=1||S.up[16]?' y un huevo seguro':' y a veces un huevo'}${q.gold?', y quizá un huevo dorado':''}.</p></div><button class="btn s g" data-act="exgo" data-i="${i}">Enviar</button></div>`).join('');
+  h+=`<div class="loot"><div class="lt">¡Botín de ${q.n}!</div><p>${EXS[L.st]||EXS[0]}</p><div class="lr"><span class="li">${COIN}<b>${fmt(L.c)}</b></span>${eg.map(p=>`<span class="li">${egg(PACKS[p].e,PACKS[p].p,34)}<b>×3</b></span>`).join('')}${up?`<span class="li">${ico('star',30)}<b>Nv ${ex.lv}</b></span>`:''}</div></div>`}
+ if(g&&g.done<=now)h+=`<div class="xbig ready">${pix(TINA,TC,64)}<div><b class="xt">¡Tina ha vuelto!</b><small>${(EXP[g.i]||EXP[0]).n}</small></div><button class="btn g big" data-act="exclaim">Ver botín</button></div>`;
+ else if(g){const q=EXP[g.i]||EXP[0];h+=`<div class="xbig"><span class="walk">${pix(TINA,TC,56)}</span><div style="flex:1">${ico(EXI[g.i]||'forest',28)} <b class="xt">${q.n}</b><b class="tmr" id="exr">${tfmt((g.done-now)/1000)}</b><div class="bar"><i id="exbar" style="width:${Math.min(100,(now-g.st)/(g.done-g.st)*100)}%"></i></div></div></div>`}
+ else{const b=(1+.15*(ex.lv-1))*(1+.25*(S.up[10]||0));h+=`<div class="xds">`+EXP.map((q,i)=>`<div class="xc" style="--t:${['#5fbf3f','#e8590c','#c92a2a'][i]}"><div class="nm">${q.n}</div><div class="xi">${ico(EXI[i],56)}</div><span class="du">${ico('clock',14)}${dfmt(exDur(q))}</span>
+  <div class="lr"><span class="li">${COIN}<b>${fmt(evCoins(q.m*b))}</b></span><span class="li">${egg('#fff6dc','#c9a86a',20)}<b>${q.egg>=1||S.up[16]?'✓':'?'}</b></span>${q.gold?`<span class="li">${egg('#ffd43b','#e8a400',20)}<b>?</b></span>`:''}</div>
+  <button class="btn g" data-act="exgo" data-i="${i}">Enviar</button></div>`).join('')+`</div>`}
  el.innerHTML=h}
 function exTick(){const b=$('#exb');if(!b)return;const on=exOn();b.hidden=!on;if(!on)return;const g=exS().go,rd=!!(g&&g.done<=Date.now());$('#exd').hidden=!rd;
  if(tab==='expl'&&!$('#ov').hidden&&g){const r=$('#exr');if(r){if(g.done<=Date.now())render();else{r.textContent=tfmt((g.done-Date.now())/1000);const br=$('#exbar');if(br)br.style.width=Math.min(100,(Date.now()-g.st)/(g.done-g.st)*100)+'%'}}}}
