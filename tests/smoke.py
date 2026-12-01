@@ -25,10 +25,16 @@ with sync_playwright() as p:
         # Comprar y abrir un huevo, llevar los dinos al valle
         pg.click('[data-t=huevos]'); pg.wait_for_timeout(300)
         pg.click('[data-act=buy][data-i="0"]'); pg.wait_for_timeout(300)
-        pg.click('[data-act=open][data-i="0"]', force=True); pg.wait_for_timeout(600)
-        pg.click('[data-act=openall]', force=True); pg.wait_for_timeout(400)
-        if shots: pg.screenshot(path=f'{shots}/{name}-huevos.png')
-        pg.click('[data-act=keep]', force=True); pg.wait_for_timeout(400)
+        assert pg.evaluate("JSON.parse(localStorage.getItem('dinovalle-v1')).inc.length") == 3, 'los huevos no fueron a la incubadora'
+        if shots: pg.screenshot(path=f'{shots}/{name}-incubadora.png')
+        # Abrir ya pagando, huevo a huevo
+        for k in range(3):
+            pg.click('#inc [data-act=egg]', force=True); pg.wait_for_timeout(250)
+            if pg.is_visible('[data-act=skip]'): pg.click('[data-act=skip]', force=True); pg.wait_for_timeout(300)
+            pg.click('[data-act=openall]', force=True); pg.wait_for_timeout(300)
+            if k == 0 and shots: pg.screenshot(path=f'{shots}/{name}-huevos.png')
+            pg.click('[data-act=keep]', force=True); pg.wait_for_timeout(300)
+        pg.click('[data-act=open][data-i="0"]', force=True) if pg.is_visible('[data-act=open]') else None
         assert pg.evaluate("JSON.parse(localStorage.getItem('dinovalle-v1')).dn.length") == 3, 'no se guardaron los dinos'
         # Tocar el centro del valle varias veces
         box = pg.eval_on_selector('#cv', 'e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b.width,b.height]}')
