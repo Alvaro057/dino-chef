@@ -40,6 +40,12 @@ vec2 map(vec3 p){
   r=U(r,vec2(sdRB(p-vec3(0.,.32,0.),vec3(w-.1,.02,.5),.02),4.));return r;}
  if(OB==11){float rr=.78+.07*cos(p.y*1.7);vec2 d=abs(vec2(length(p.xz),p.y))-vec2(rr,.72);float b=min(max(d.x,d.y),0.)+length(max(d,0.))-.05;float in_=sdCyl(p-vec3(0.,.72,0.),.08,rr-.1);b=max(b,-in_);vec2 r=vec2(b,20.);
   r=U(r,vec2(sdCyl(p-vec3(0.,.64,0.),.03,rr-.08),6.));float bd=min(abs(p.y-.38),abs(p.y+.38))-.06;float band=max(length(p.xz)-rr-.1,bd);r=U(r,vec2(max(band,-(length(p.xz)-rr+.02)),13.));return r;}
+ if(OB==12){vec3 q=p-vec3(0.,-.25,0.);float body=sdRB(q,vec3(.95,.42,.55),.08);vec2 r=vec2(body,1.);
+  if(ST==1){float cav=sdRB(q-vec3(0.,.25,0.),vec3(.85,.3,.45),.05);r.x=max(r.x,-cav);r=U(r,vec2(sdRB(q-vec3(0.,.3,0.),vec3(.84,.02,.44),.02),24.));}
+  vec3 l=p-vec3(0.,.25,-.6);if(ST==1){l.yz=rot(1.9)*l.yz;}l+=vec3(0.,0.,.6);float lid=max(max(length(vec2(l.y*1.45,l.z))-.6,-l.y),abs(l.x)-1.)-.04;r=U(r,vec2(lid,1.));
+  float st1=min(sdRB(q-vec3(.62,0.,0.),vec3(.09,.44,.58),.03),sdRB(q-vec3(-.62,0.,0.),vec3(.09,.44,.58),.03));float st2=max(max(length(vec2(l.y*1.45,l.z))-.65,-l.y),abs(abs(l.x)-.62)-.09);r=U(r,vec2(min(st1,st2),13.));
+  if(ST==0)r=U(r,vec2(sdRB(p-vec3(0.,.22,.6),vec3(.17,.2,.06),.05),9.));return r;}
+ if(OB==13){vec3 q=p.xzy;q.yz=rot(.25)*q.yz;float c=sdCyl(q,.11,.9)-.04;vec2 r=vec2(c,9.);float rim=max(abs(length(q.xz)-.72)-.05,abs(q.y)-.17);r=U(r,vec2(rim,25.));return r;}
  return vec2(1e9,0.);}
 vec3 nor(vec3 p){vec2 e=vec2(.001,0.);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
 float sh(vec3 ro,vec3 rd){float r=1.,t=.03;for(int i=0;i<36;i++){float h=map(ro+rd*t).x;r=min(r,8.*h/t);t+=clamp(h,.02,.2);if(r<.001||t>4.)break;}return clamp(r,0.,1.);}
@@ -56,18 +62,18 @@ void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
  if(m==2.)alb=vec3(1.,.97,.9);if(m==3.)alb=mix(vec3(.18,.55,.3),vec3(.45,.85,.5),smoothstep(-.1,.3,p.y+n.y*.2));if(m==17.)alb=mix(vec3(.25,.65,.38),vec3(.55,.92,.6),smoothstep(-.1,.3,p.y+n.y*.2));
  if(m==4.)alb=vec3(.08,.05,.05);if(m==5.){alb=p.y<.2?mix(vec3(.6,.25,.85),vec3(.95,.85,1.),.25):vec3(.88,.95,1.);gloss=90.;ks=1.;}if(m==6.){alb=mix(vec3(.45,.12,.65),vec3(.8,.45,1.),smoothstep(-.6,.3,p.y));gloss=60.;ks=.7;}
  if(m==7.)alb=fract(p.y*3.)>.5?vec3(1.,.3,.42):vec3(1.);if(m==8.){alb=vec3(.25,.35,.95);gloss=70.;ks=.8;}if(m==18.){alb=vec3(.5,.2,.75);gloss=70.;ks=.8;}if(m==19.){alb=vec3(.2,.15,.6);gloss=70.;ks=.8;}
- if(m==9.){alb=ST==0?vec3(1.,.82,.4):ST==2?vec3(.35,.22,.15):vec3(1.,.72,.1);gloss=70.;ks=.8;}
+ if(m==9.&&OB>=12){alb=vec3(1.,.82,.2);gloss=60.;ks=.9;}else if(m==9.){alb=ST==0?vec3(1.,.82,.4):ST==2?vec3(.35,.22,.15):vec3(1.,.72,.1);gloss=70.;ks=.8;}
  if(m==10.){alb=OB==3&&ST==0?vec3(.92,.92,.95):OB==3&&ST==2?vec3(.55,.4,.3):vec3(1.,.98,.94);if(OB==4&&sin(p.x*9.)*sin(p.y*8.)*sin(p.z*10.)>.6)alb=vec3(.6,.85,.65);if(OB==3&&ST==1&&length(p.xz)>.7)alb=mix(alb,vec3(.85,.6,.35),.6);}
  if(m==11.)alb=vec3(.75,.42,.18);if(m==12.)alb=vec3(.82,.62,.4);if(m==13.)alb=C3;if(m==14.){alb=vec3(.25,.25,.3);if(fract(p.x*4.)<.18)alb=vec3(.55,.55,.6);gloss=50.;ks=.7;}
- if(m==15.)alb=vec3(.12,.05,.03);if(m==20.)alb=mix(vec3(.55,.33,.16),vec3(.85,.6,.38),.5+.5*sin(atan(p.z,p.x)*14.));
+ if(m==15.)alb=vec3(.12,.05,.03);if(m==24.)alb=vec3(1.,.95,.6);if(m==25.)alb=vec3(.95,.62,.05);if(m==20.)alb=mix(vec3(.55,.33,.16),vec3(.85,.6,.38),.5+.5*sin(atan(p.z,p.x)*14.));
  if(m==1.&&OB==8){alb=mix(C2,C1,smoothstep(-.1,.15,p.y));gloss=60.;ks=.6;}
  if(m==1.&&OB==9){alb=mix(C2,C1,smoothstep(-.7,.5,p.y));}
  if(m==16.){alb=mix(vec3(.72,.45,.2),vec3(.95,.72,.42),.5+.5*sin(p.y*22.)*sin((p.x+p.z)*14.));}
- if(m==1.&&OB==7)alb=vec3(.72,.38,.15);
+ if(m==1.&&OB==7)alb=vec3(.72,.38,.15);if(m==1.&&OB==12){alb=mix(C2,C1,smoothstep(-.6,.8,p.y));if(C1.r>.7&&C1.g<.7&&abs(fract(p.x*3.)-.5)<.04)alb*=.7;}if(m==13.&&OB==12){gloss=60.;ks=.8;}
  vec3 L=normalize(vec3(-.5,1.,.55));float dif=clamp(dot(n,L)*.55+.45,0.,1.);dif*=dif;float s=sh(p+n*.01,L);float occ=ao(p,n);
  float fre=pow(1.-max(dot(n,-rd),0.),3.);vec3 hv=normalize(L-rd);float spec=pow(max(dot(n,hv),0.),gloss)*ks;
  vec3 col=alb*(.4*occ+dif*mix(.45,1.,s)*.8)+vec3(spec)*mix(.3,1.,s)+fre*vec3(.7,.8,1.)*.3*occ;
- if(m==15.)col=alb;
+ if(m==15.||m==24.)col=alb;
  float a=1.;if(m==5.&&p.y>=.2)a=.4+fre*.5;
  gl_FragColor=vec4(pow(col,vec3(.92)),a);}`;
 function mk(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
