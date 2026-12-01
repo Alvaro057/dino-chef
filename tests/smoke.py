@@ -27,7 +27,8 @@ with sync_playwright() as p:
         # Tutorial de Neko: tienda, huevo instantáneo, abrir, llevar al parque, acariciar
         assert pg.is_visible('#tut'), 'no aparece el tutorial'
         if shots: pg.screenshot(path=f'{shots}/{name}-tutorial.png')
-        pg.click('[data-act=tutnext]'); pg.wait_for_timeout(200)
+        pg.fill('#pni', 'Alvaro', force=True); pg.click('#pnf button', force=True); pg.wait_for_timeout(200)
+        assert state()['pn'] == 'Alvaro', 'no se guardó el nombre'
         pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(300)
         pg.click('[data-act=buy][data-i="0"]', force=True); pg.wait_for_timeout(400)
         if shots: pg.screenshot(path=f'{shots}/{name}-tutorial-inc.png')
@@ -71,7 +72,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(700)
         assert not pg.is_visible('[data-act=open]'), 'el huevo no se rompió a toques'
         pg.click('[data-act=keep]', force=True); pg.wait_for_timeout(300)
-        assert len(state()['dn']) == 4 and len(state()['inc']) == 2, 'abrir ya no funcionó'
+        assert len(state()['dn']) == 5 and len(state()['inc']) == 2, 'abrir ya no funcionó'
         # Tocar el parque varias veces
         for i in range(5):
             pg.mouse.click(box[0] + box[2] * (.3 + i * .1), box[1] + box[3] * .7); pg.wait_for_timeout(120)
