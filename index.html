@@ -506,7 +506,7 @@ const validSave=j=>j&&typeof j==='object'&&Array.isArray(j.dn)&&typeof j.c==='nu
 for(const k of[KEY,KEY+'-bak']){try{const j=JSON.parse(localStorage.getItem(k));if(validSave(j)){S=Object.assign(fresh(),j);break}}catch(e){}}
 if(!S)S=fresh();
 if(!S.pid)S.pid=uuid();
-while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];
+while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];{const n0=Date.now();S.inc=S.inc.filter(e=>e&&SP[e.sp]);for(const e of S.inc){if(!(e.done>0)||e.done-n0>2*864e5){e.st=n0;e.done=n0+6e4}if(!(e.st>0)||e.st>e.done)e.st=Math.min(n0,e.done-1)}}
 const cap=()=>8+3*S.up[0], gmul=()=>1+.2*S.up[1], incCap=()=>6+3*S.up[4];
 const HT=[300,900,3600,10800,28800];
 const fam=i=>S.dex[i+'-0']&&S.dex[i+'-1']&&S.dex[i+'-2']&&S.dex[i+'-3']?1.5:1;
@@ -1105,7 +1105,14 @@ async function cloudSave(){if(!sb||!user||!cloudReady)return;save();
  catch(e){cloudErr='No se pudo guardar en la nube. Lo intentaré otra vez.'}
  if(tab=='cuenta'&&!$('#ov').hidden)render()}
 const summary=d=>`${fmt(d.c||0)} monedas · ${(d.dn||[]).length} dinos · ${Object.keys(d.dex||{}).length}/${SP.length*4} en el Dinodex`;
-function applyRemote(d){S=Object.assign(fresh(),d);if(!S.pid)S.pid=uuid();S.dn.forEach(prep);sel=null;info();hatchUI();save();cloudReady=true;pending=null;render();toast('Partida de la nube cargada')}
+/* deja cualquier partida (local, de la nube o importada) en el formato actual */
+function normS(){if(!S.pid)S.pid=uuid();if(!Array.isArray(S.up))S.up=[];while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];{const n0=Date.now();S.inc=S.inc.filter(e=>e&&SP[e.sp]);for(const e of S.inc){if(!(e.done>0)||e.done-n0>2*864e5){e.st=n0;e.done=n0+6e4}if(!(e.st>0)||e.st>e.done)e.st=Math.min(n0,e.done-1)}}if(!Array.isArray(S.dn))S.dn=[];if(!S.dex)S.dex={};
+ if(S.z==null)S.z=0;if(!Array.isArray(S.zn))S.zn=[0];if(!S.zd)S.zd={};if(Object.keys(S.zd).length){for(const k in S.zd)S.dn=S.dn.concat(S.zd[k]||[]);S.zd={}}
+ if(!S.inst)S.inst={};{const m={mirador:0,cafe:0,tienda:0};for(const k in S.inst)for(const q in m)m[q]=Math.max(m[q],(S.inst[k]||{})[q]||0);S.inst={0:m}}
+ if(!S.deco)S.deco={};{const all=Object.values(S.deco).flat();S.deco={0:all}}
+ if(!S.stt)S.stt={h:0,pet:0,sold:0};if(S.lv==null){S.lv=1;S.xp=0;let x=Object.keys(S.dex).length*20+(S.stt.h||0)*5;while(x>=need(S.lv)){x-=need(S.lv);S.lv++}S.xp=x}
+ if(!S.obj)S.obj=[];if(S.tut==null)S.tut=99;if(!(S.c>=0))S.c=0;S.dn=S.dn.filter(d=>d&&SP[d.sp]);S.dn.forEach(prep)}
+function applyRemote(d){S=Object.assign(fresh(),d);normS();VIS=[];resize();incUI();sel=null;info();hatchUI();save();cloudReady=true;pending=null;render();toast('Partida de la nube cargada')}
 async function afterLogin(){cloudErr='';
  try{const{data,error}=await sb.from('dv_saves').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;
   const r=data&&data.data;
@@ -1417,7 +1424,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">¡Bienvenido de nuevo, jefe!</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
  <ul class="wbl">${L.map(([i,t])=>`<li><span class="wi">${i.startsWith('<svg')?i:`<i class="em em-${i==='🦖'?'d':i==='🥚'?'e':'f'}"></i>`}</span><span>${t}</span></li>`).join('')}</ul>
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">¡A jugar!</button></div>`}
-if(window.NP_SIM)window.__np={get S(){return S},upCost,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
+if(window.NP_SIM)window.__np={get S(){return S},upCost,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
 setInterval(()=>{hud();toysUI();$('#toys').hidden=S.tut!==99||DM},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
