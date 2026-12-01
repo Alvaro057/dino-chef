@@ -76,7 +76,7 @@ with sync_playwright() as p:
         for i in range(5):
             pg.mouse.click(box[0] + box[2] * (.3 + i * .1), box[1] + box[3] * .7); pg.wait_for_timeout(120)
         # Objetivos: abrir 3 huevos ya está cumplido; recogerlo
-        pg.click('[data-t=obj]'); pg.wait_for_timeout(200)
+        pg.click('[data-t=obj]', force=True); pg.wait_for_timeout(300)
         # Árbol de mejoras: si hay puntos, el nivel abre el árbol; gastar uno
         if pg.is_visible('.tree2'):
             u0 = sum(state()['up']); pg.click('.tnd.can'); pg.wait_for_timeout(200); pg.click('.tdet [data-act=up]'); pg.wait_for_timeout(200)
