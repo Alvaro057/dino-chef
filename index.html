@@ -539,6 +539,22 @@ button.hb:active{transform:translateY(2px)}
  .fams{flex-wrap:nowrap!important;overflow-x:auto;padding:2px 2px 4px}.fch{flex:none;font-size:11px}
  .ocs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.oc{padding:7px;gap:4px}.oc>b{font-size:13px}
 }
+.nki{flex:none;width:56px;height:56px;display:grid;place-items:center;background:linear-gradient(#fff6c2,#ffd43b);box-shadow:0 0 0 3px var(--ol),0 4px 0 3px rgba(0,0,0,.2);animation:pop2 .4s cubic-bezier(.3,1.6,.5,1)}
+.tut p b{color:#c2410c}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.nki{width:40px;height:40px}.nki svg{width:28px;height:auto}}
+.info{--t:#7d8a6a;box-shadow:0 0 0 3px var(--ol),0 0 0 7px var(--t),0 0 0 9px var(--ol),0 8px 0 9px rgba(0,0,0,.25)!important;margin:4px}.info h3{font-size:18px}
+.info .ih{display:flex;align-items:center;gap:2px}.info .inm{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info .itg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:3px 0 5px}.info .isp{color:var(--mute);font-size:13px;margin-right:2px}
+.info #itm,.info #iac{display:block;color:var(--mute);font-size:13px}.info .iacts{display:flex;gap:6px;align-items:center}.info .ic3{display:inline-grid;place-items:center;padding:0 4px}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){
+ .info{width:min(300px,52%)!important;padding:5px 26px 6px 8px!important;gap:2px 6px!important;bottom:max(6px,var(--sb))!important;left:max(6px,var(--sl))!important}
+ .info .inm{font-size:14px}.info .ib{min-height:24px;font-size:15px;padding:0 3px}.info .tag{font-size:10px;padding:0 4px}.info .isp{font-size:11px}.info .itg{margin:1px 0 3px;gap:3px}
+ .info .bar{height:6px}.info #itm{font-size:11px}.info #iac{display:none}
+ .info{box-shadow:0 0 0 2px var(--ol),0 0 0 5px var(--t),0 0 0 7px var(--ol),0 5px 0 7px rgba(0,0,0,.25)!important}
+ .info .itg>.tag:first-of-type{display:none}.info .itg:empty{display:none}.info .itg{margin:0 0 2px}
+ .info .iacts{flex-direction:column;gap:4px}.info .iacts .btn{min-height:28px!important;font-size:12px!important;padding:0 6px}.info .ic2 svg{width:16px;height:auto}
+ .info .x{top:2px;right:2px;width:24px;height:24px;font-size:18px}
+}
 /* móvil: HUD compacto (debe ir al final para ganar a los estilos de arriba) */
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){
  .hud{gap:3px}.tl,.tr{top:max(6px,var(--st))}.tl{left:max(6px,var(--sl))}.tr{right:max(6px,var(--sr))}
@@ -761,6 +777,9 @@ const IC={
  forest:['....g....','...ggg...','..ggggg..','.ggglggg.','ggggggggg','...bbb...','...bbb...','.........','.........'],
  canyon:['.........','.........','.oooo....','.oBBo.ooo','.oBBoooBo','ooBBBoBBo','oBBBBBBBo','BBBBBBBBB','.........'],
  volcano:['...r.r...','....r....','...kkk...','..kbbbk..','..bbBbb..','.bbBBBbb.','bbBBBBBbb','bbbbbbbbb','.........'],
+ cup:['yyyyyyyyy','yaayyyyyy','.yayyyyy.','.yyyyyyy.','..yyyyy..','...yyy...','....y....','...yyy...','..ooooo..'],
+ snow:['....u....','.u..u..u.','..u.u.u..','...uuu...','uuuuauuuu','...uuu...','..u.u.u..','.u..u..u.','....u....'],
+ cam:['.........','..kkk....','kkkkkkkkk','kaaaaaaak','kaakkkaak','kaakukaak','kaakkkaak','kaaaaaaak','kkkkkkkkk'],
  egg:['...www...','..wwwww..','.wwwawww.','.wwaawww.','wwwwwwwww','wwwwwwwww','wwwwwwwww','.wwwwwww.','..wwwww..']};
 const ico=(k,s)=>pix(IC[k],ICP,s||28);
 const HELP={
@@ -1233,14 +1252,15 @@ let infoKey='';
 function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=true;sel=null;infoKey='';return}
  const sp=SP[d.sp],rem=(1-d.g)*gtOf(d.sp)/gmul();el.hidden=false;
  const key=d.id+'|'+d.v+'|'+(d.g>=1)+'|'+fam(d.sp)+'|'+d.nm+'|'+d.fav;
- if(key===infoKey){const q=el.querySelector('.bar i');if(q)q.style.width=d.g*100+'%';const t=el.querySelector('#itm');if(t)t.textContent=d.g>=1?'¡Adulto! Ahora se vende por ×1,5':'Adulto en '+tfmt(rem);
+ if(key===infoKey){const q=el.querySelector('.bar i');if(q)q.style.width=d.g*100+'%';const t=el.querySelector('#itm');if(t)t.textContent=d.g>=1?'Adulto · se vende ×1,5':'Adulto en '+tfmt(rem);
   const a=el.querySelector('#iac');if(a)a.textContent=`${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}`;
   const v=el.querySelector('#ivl');if(v)v.textContent=fmt(sellVal(d));return}
- infoKey=key;
- el.innerHTML=`<div><h3>${d.nm?esc(d.nm)+' <small class="muted">'+sp.n+'</small>':sp.n}<button class="ib" data-act="fav" data-id="${d.id}" aria-label="Favorito" title="Favorito">${d.fav?'★':'☆'}</button><button class="ib" data-act="rename" data-id="${d.id}" aria-label="Poner nombre" title="Poner nombre">✎</button></h3><div style="margin:3px 0 6px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
- <small id="itm" style="color:var(--mute)">${d.g>=1?'¡Adulto! Ahora se vende por ×1,5':'Adulto en '+tfmt(rem)}</small>
- <small id="iac" style="display:block;color:var(--mute)">${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}</small></div>
- <div class="field" style="justify-content:flex-end"><button class="btn s g" data-act="photodino" data-id="${d.id}" aria-label="Compartir este dino">Foto</button>${d.fav?'<b class="fav">★ Favorito</b>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span id="ivl">${fmt(sellVal(d))}</span></button>`}</div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
+ infoKey=key;el.style.setProperty('--t',RAR[sp.r].c);
+ el.innerHTML=`<div class="ib0"><div class="ih"><b class="inm">${d.nm?esc(d.nm):sp.n}</b><button class="ib" data-act="fav" data-id="${d.id}" aria-label="Favorito" title="Favorito">${d.fav?'★':'☆'}</button><button class="ib" data-act="rename" data-id="${d.id}" aria-label="Poner nombre" title="Poner nombre">✎</button><button class="ib ic3" data-act="photodino" data-id="${d.id}" aria-label="Foto para compartir" title="Foto para compartir">${ico('cam',16)}</button></div>
+ <div class="itg">${d.nm?`<small class="isp">${sp.n}</small>`:''}${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
+ <small id="itm">${d.g>=1?'Adulto · se vende ×1,5':'Adulto en '+tfmt(rem)}</small>
+ <small id="iac">${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}</small></div>
+ <div class="iacts">${d.fav?'<b class="fav">★</b>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span id="ivl">${fmt(sellVal(d))}</span></button>`}</div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
@@ -1466,7 +1486,7 @@ document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.s
 const need=L=>Math.round(50*L**1.3);
 if(!S.stt)S.stt={h:0,pet:0,sold:0};
 if(S.lv==null){S.lv=1;S.xp=0;let x=Object.keys(S.dex).length*20+(S.stt.h||0)*5;while(x>=need(S.lv)){x-=need(S.lv);S.lv++}S.xp=x}
-function addXP(n){if(!(n>0)||VISIT)return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;{const L=S.lv;UNL.filter(q=>q.lv===L).forEach(q=>setTimeout(()=>{nekoSay(q.m);render()},3000))}
+function addXP(n){if(!(n>0)||VISIT)return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;{const L=S.lv;UNL.filter(q=>q.lv===L).forEach(q=>setTimeout(()=>{nekoSay(q.m,q.i);render()},3000))}
   const c=Math.max(150*S.lv,Math.round(rateTot()*60*3));earnC(c);
   if(S.lv%5===0){const pi=Math.max(0,PACKS.findIndex(p=>p.z===tierZ()&&p.t===1));buy(pi,true)}
   {const L=S.lv,txt=`+1 punto de mejora · +${fmt(c)} monedas${L%5===0?' y un huevo':''}${ZONES.some(z=>z.lv===L)?' · ¡nuevos huevos en la Tienda!':''}`;setTimeout(()=>{levelBanner(L,txt);sfx('legend')},300)}}
@@ -1604,20 +1624,21 @@ function claimDaily(st){sfx('daily');addXP(15);const d=DAYS[(st-1)%7];S.daily={l
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
 /* ---------- sistemas que se abren poco a poco ---------- */
-const UNL=[{lv:2,k:'mejoras',m:'¡Has ganado tu primer <b>punto de mejora</b>! Toca tu nivel, arriba, para abrir el árbol de mejoras. Cada nivel te dará otro punto.'},
- {lv:2,k:'eventos',m:'A partir de ahora pasarán cosas en el parque: meteoritos, fósiles, huevos misteriosos… Cuando veas un «!», ¡tócalo!'},
- {lv:3,k:'deco',m:'¡Ya puedes decorar! Tienda › Decoración. Cada objeto hace que el parque gane un poco más.'},
- {lv:4,k:'rank',m:'Se ha abierto el ranking semanal (en el Menú). ¡A ver quién gana más monedas esta semana!'},
- {lv:5,k:'vis',m:'¡Llegan los primeros visitantes! Pasean fuera de la valla y pagan monedas. Construye quioscos en Tienda › Decoración, al final de la lista.'},
- {lv:5,k:'paisaje',m:'¡Nuevos huevos de arena en la Tienda! Y ya puedes cambiar el paisaje del parque con el botón del mapa.'},
- {lv:3,k:'expl',m:'¡Ha llegado Tina, la exploradora! Está en la entrada del parque: tócala (o el botón del sombrero) para mandarla de expedición. Vuelve con monedas y huevos.'},
- {lv:3,k:'amigos',m:'¿Tienes amigos a los que les gusten los dinos? En Menú › Amigos puedes compartir tu parque: si te visitan y te dejan un regalo, los dos ganáis huevos.'},
- {lv:12,k:'z2',m:'¡Huevos de escarcha disponibles! Y un nuevo paisaje nevado en el mapa.'},{lv:20,k:'z3',m:'¡Huevos de magma disponibles y el paisaje del volcán! Esto se pone caliente.'}];
+const UNL=[{lv:2,k:'mejoras',i:'pts',m:'¡Tu primer <b>punto de mejora</b>! Toca tu nivel ↑'},
+ {lv:2,k:'eventos',i:'radar',m:'Cuando veas un <b>!</b> en el parque, ¡tócalo!'},
+ {lv:3,k:'deco',i:'leaf',m:'¡Ya puedes <b>decorar</b>! Tienda › Decoración'},
+ {lv:4,k:'rank',i:'cup',m:'¡<b>Ranking semanal</b> abierto! Está en el Menú'},
+ {lv:5,k:'vis',i:'ticket',m:'¡Llegan <b>visitantes</b>! Pagan al pasear por el parque'},
+ {lv:5,k:'paisaje',i:'canyon',m:'¡<b>Desierto</b> desbloqueado! Huevos nuevos y paisaje en el mapa'},
+ {lv:3,k:'expl',i:'tina',m:'¡Llega <b>Tina</b>! Tócala en la entrada para mandarla de expedición'},
+ {lv:3,k:'amigos',i:'heart',m:'Comparte tu parque en <b>Menú › Amigos</b>: ¡huevos para los dos!'},
+ {lv:12,k:'z2',i:'snow',m:'¡<b>Glaciar</b> desbloqueado! Huevos de escarcha y paisaje nevado'},{lv:20,k:'z3',i:'volcano',m:'¡<b>Volcán</b> desbloqueado! Huevos de magma y lava'}];
 const unl=k=>(S.lv||1)>=(UNL.find(q=>q.k===k)||{lv:0}).lv;
 const NQ=[];
-function nekoSay(t){NQ.push(t);if(NQ.length===1&&S.tut===99)nekoShow()}
+function nekoSay(t,i){NQ.push(i?{t,i}:t);if(NQ.length===1&&S.tut===99)nekoShow()}
 function nekoShow(){const el=$('#tut');if(S.tut!==99)return;if(!NQ.length){if(TUT[S.tut]==null)el.hidden=true;return}el.hidden=false;el.className='tut b';
- el.innerHTML=`${NEKO}<div><p>${NQ[0]}</p><div class="row2"><button class="btn s g" data-act="nekook">¡Entendido!</button></div></div>`}
+ const q=NQ[0],t=q.t||q,ic=q.i?(IC[q.i]?ico(q.i,40):q.i==='tina'?pix(TINA,TC,34):q.i):'';
+ el.innerHTML=`${NEKO}${ic?`<span class="nki">${ic}</span>`:''}<div><p>${t}</p><div class="row2"><button class="btn s g" data-act="nekook">¡Vale!</button></div></div>`}
 /* ---------- tutorial: Neko, la guarda del parque ---------- */
 document.documentElement.style.setProperty('--neko',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 13" shape-rendering="crispEdges">'+['..XX........XX..','.XOOX.GGGG.XOOX.','.XOPXGGGGGGXPOX.','.XOOGGGYYGGGOOX.','.XGGGGGGGGGGGGX.','XOOOOOOOOOOOOOOX','XOOWWOOOOOOWWOOX','XOOWKOOOOOOWKOOX','XOOOOOOPPOOOOOOX','XOWOOOOXXOOOOWOX','.XOOOOOOOOOOOOX.','..XXOOOOOOOOXX..','....XXXXXXXX....'].map((r,y)=>[...r].map((ch,x)=>({X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'})[ch]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${({X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'})[ch]}"/>`:'').join('')).join('')+'</svg>')}")`);
 const NEKOMAP=['..XX........XX..','.XOOX.GGGG.XOOX.','.XOPXGGGGGGXPOX.','.XOOGGGYYGGGOOX.','.XGGGGGGGGGGGGX.','XOOOOOOOOOOOOOOX','XOOWWOOOOOOWWOOX','XOOWKOOOOOOWKOOX','XOOOOOOPPOOOOOOX','XOWOOOOXXOOOOWOX','.XOOOOOOOOOOOOX.','..XXOOOOOOOOXX..','....XXXXXXXX....'],NEKOCOL={X:'#3a2414',O:'#ff9f43',P:'#ff8fab',W:'#ffffff',K:'#1d1d1d',G:'#2f7d3a',Y:'#ffd43b'},NEKO=pix(NEKOMAP,NEKOCOL,64);
@@ -1731,20 +1752,20 @@ function giveEggs(i){if(i<0)return false;if(S.inc.length+3>incCap()){(S.gq||(S.g
  const p=PACKS[i],now=Date.now();for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:now})}sfx('buy');save();incUI();return true}
 function processGQ(){while(S.gq&&S.gq.length&&S.inc.length+3<=incCap()){giveEggs(S.gq.shift());toast('¡Ha llegado a la incubadora un huevo que te estaba esperando!')}}
 function processPend(){const P=pend();if(!P.length)return;setPend([]);
- for(const q of P){if(q.k==='amigo')addFr(q.n,q.c);else if(q.k==='visita'){giveEggs(GIFT_P);nekoSay(`Por visitar el parque de ${esc(q.n||'tu amigo')} y dejarle un regalo, tú también te llevas un huevo de amistad. ¡Ya está en la incubadora!`);logEv('Huevo de amistad por visitar a '+(q.n||'un amigo'))}}save()}
+ for(const q of P){if(q.k==='amigo')addFr(q.n,q.c);else if(q.k==='visita'){giveEggs(GIFT_P);nekoSay(`¡Regalo por visitar a <b>${esc(q.n||'tu amigo')}</b>! Huevo de amistad en la incubadora`,egg('#ff9ecf','#c2255c',36));logEv('Huevo de amistad por visitar a '+(q.n||'un amigo'))}}save()}
 async function publishPark(){if(!sb||VISIT)return false;try{const{data,error}=await sb.rpc('dv_publish_park',{p_player:S.pid,p_name:S.name||'',p_lv:S.lv||1,p_snap:snapOf(S)});if(error)throw error;if(data)S.code=data;S.pubT=Date.now();save();return true}catch(e){return false}}
 function gotGifts(G){const vis=[],inv=[];const td=today();if(!S.gd||S.gd.d!==td)S.gd={d:td,n:0};
  for(const g of G){addFr(g.name,g.code);if(g.kind==='invita'){S.fi=(S.fi||0)+1;giveEggs(GOLD_P);inv.push(g.name)}else{S.fv=(S.fv||0)+1;if(S.gd.n<5){S.gd.n++;giveEggs(GIFT_P)}else earnC(evCoins(5));vis.push(g.name)}}
  const L=a=>a.length===1?esc(a[0]):a.slice(0,-1).map(esc).join(', ')+' y '+esc(a[a.length-1]);
- if(vis.length){nekoSay(vis.length===1?`¡${L(vis)} ha visitado tu parque y te ha dejado un regalo! Tienes un huevo de amistad en la incubadora.`:`¡${vis.length} amigos han visitado tu parque: ${L(vis)}! Te han dejado huevos de amistad.`);logEv(`Visitas de amigos: ${vis.join(', ')}`)}
- if(inv.length){nekoSay(`¡${L(inv)} empezó a jugar con tu invitación y ya ha llegado al nivel 5! Te llevas un huevo dorado.`);logEv('Huevo dorado por invitar a '+inv.join(', '))}
+ if(vis.length){nekoSay(vis.length===1?`¡<b>${L(vis)}</b> visitó tu parque! Te dejó un huevo de amistad`:`¡${vis.length} amigos te visitaron: <b>${L(vis)}</b>! Huevos de amistad para ti`,egg('#ff9ecf','#c2255c',36));logEv(`Visitas de amigos: ${vis.join(', ')}`)}
+ if(inv.length){nekoSay(`¡<b>${L(inv)}</b> llegó al nivel 5 con tu invitación! Huevo dorado para ti`,egg('#ffd43b','#e8a400',36));logEv('Huevo dorado por invitar a '+inv.join(', '))}
  sfx('legend');save();if(tab==='amigos'&&!$('#ov').hidden)render()}
 let ftBusy=false;
 async function friendTick(){if(VISIT||ftBusy)return;ftBusy=true;try{processPend();processGQ();if(!S.code)S.code=await codeOf(S.pid);if(!sb)return;
  if(S.lv>=2&&(!S.pubT||Date.now()-S.pubT>9e5))await publishPark();
  if(S.pubT){const{data,error}=await sb.rpc('dv_claim_gifts',{p_player:S.pid});if(!error&&Array.isArray(data)&&data.length)gotGifts(data)}
  if(S.ref&&!S.refd&&S.lv>=5){const{data,error}=await sb.rpc('dv_ref_done',{p_player:S.pid,p_name:S.name||'',p_ref:S.ref});
-  if(!error){S.refd=1;if(data){giveEggs(GOLD_P);sfx('legend');nekoSay(`¡Nivel 5! Como viniste invitado por ${esc(S.refn||'un amigo')}, los dos recibís un huevo dorado. El tuyo ya está en la incubadora.`);logEv('Huevo dorado por aceptar una invitación')}save()}}
+  if(!error){S.refd=1;if(data){giveEggs(GOLD_P);sfx('legend');nekoSay(`¡Nivel 5! Huevo dorado por la invitación de <b>${esc(S.refn||'un amigo')}</b>`,egg('#ffd43b','#e8a400',36));logEv('Huevo dorado por aceptar una invitación')}save()}}
  }catch(e){}finally{ftBusy=false}}
 async function sharePark(copy){if(!sb){toast('Necesitas conexión a internet para compartir tu parque');return}
  if(!(await publishPark())){toast('No se pudo publicar tu parque. Revisa tu conexión');return}
@@ -1829,10 +1850,10 @@ function drawTina(c){const g=exS().go;if(g&&g.done>Date.now())return;const x0=Ma
  for(let y=0;y<TINA.length;y++){const row=TINA[y];for(let x=0;x<row.length;x++){const col=TC[row[x]];if(col){c.fillStyle=col;c.fillRect(x0+x,y0+y,1,1)}}}
  if(g)drawEmo(c,'!',x0+4,y0-2-(Math.floor(T*3)%2))}
 /* mensajes de bienvenida a las novedades para partidas que ya habían pasado el nivel 3 */
-if(!VISIT&&S.lv>=3&&!S.nov1){S.nov1=1;nekoSay(UNL.find(q=>q.k==='expl').m);nekoSay(UNL.find(q=>q.k==='amigos').m)}
-if(!VISIT&&S.ref&&!S.refIntro){S.refIntro=1;nekoSay(`¡Bienvenido! Vienes invitado por ${esc(S.refn||'un amigo')}. Cuando llegues al nivel 5, los dos recibiréis un huevo dorado.`)}
+if(!VISIT&&S.lv>=3&&!S.nov1){S.nov1=1;{const a=UNL.find(q=>q.k==='expl'),b=UNL.find(q=>q.k==='amigos');nekoSay(a.m,a.i);nekoSay(b.m,b.i)}}
+if(!VISIT&&S.ref&&!S.refIntro){S.refIntro=1;nekoSay(`¡Vienes invitado por <b>${esc(S.refn||'un amigo')}</b>! Llega al nivel 5 y los dos ganáis un huevo dorado`,egg('#ffd43b','#e8a400',36))}
 
-if(!VISIT){migTree();if(S.treeMsg){S.treeMsg=0;nekoSay(`¡Jefe, he rediseñado las mejoras! Ahora son un árbol y se pagan con <b>puntos de mejora</b>: ganas uno por nivel, uno por cada familia de dinos completa y dos por cada colección de región. Tienes ${ptsFree()} punto${ptsFree()===1?'':'s'} para repartir: toca tu nivel, arriba.`)}}
+if(!VISIT){migTree();if(S.treeMsg){S.treeMsg=0;nekoSay(`¡Mejoras nuevas! Ahora son un <b>árbol</b> con puntos. Tienes <b>${ptsFree()}</b>: toca tu nivel ↑`,'pts')}}
 /* ---------- arranque ---------- */
 const away=(Date.now()-(S.t||Date.now()))/1000;
 if(away>60&&S.dn.length){const a=Math.min(away,28800+7200*(S.up[12]||0)),c0=S.c,kids=S.dn.filter(d=>d.g<1).map(d=>d.id);grow(a);income(a);const g=S.c-c0,grown=S.dn.filter(d=>kids.includes(d.id)&&d.g>=1).length;
