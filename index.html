@@ -379,6 +379,18 @@ button.hb:active{transform:translateY(2px)}
  .info h3{font-size:17px}.info small{font-size:13px}.ie{width:58px}.ie .rl{font-size:10px}
  .stabs .btn{min-height:44px}.x2{width:48px!important;height:48px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* móvil: HUD compacto (debe ir al final para ganar a los estilos de arriba) */
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){
+ .hud{gap:3px}.tl,.tr{top:max(6px,var(--st))}.tl{left:max(6px,var(--sl))}.tr{right:max(6px,var(--sr))}
+ .hb{min-height:32px!important;font-size:15px!important;padding:0 8px!important;margin:3px!important;box-shadow:0 0 0 2px var(--ol),0 4px 0 2px #0f5f57,inset 0 2px 0 rgba(255,255,255,.45)!important}
+ .hb.ic{width:34px!important;padding:0!important}.hb.ic svg{width:19px!important;height:19px!important}
+ .tl>.hb:first-child{font-size:17px!important;padding:0 11px!important;box-shadow:0 0 0 2px var(--ol),0 4px 0 2px #a8480a,inset 0 2px 0 rgba(255,255,255,.5)!important}
+ .lvb{box-shadow:0 0 0 2px var(--ol),0 4px 0 2px #9a6a00,inset 0 2px 0 rgba(255,255,255,.6)!important}.lvb em{width:16px;height:16px;line-height:16px;font-size:11px;top:-8px;right:-8px}
+ .ssb{box-shadow:0 0 0 2px var(--ol),0 4px 0 2px #7a1010,inset 0 2px 0 rgba(255,255,255,.45)!important}
+ .money{min-width:84px;padding:0 10px 0 6px!important;box-shadow:0 0 0 2px var(--ol)!important}.money .coin{width:20px!important;height:20px!important}
+ .xpb{width:24px}.capt{font-size:13px!important}.capt.rate{font-size:12px!important;margin-top:-4px}
+ .inc{top:44px}.ie{width:46px!important;font-size:10px;padding:2px 1px 3px}.ie svg{width:18px}.ie .rl{font-size:8px!important}
+}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
