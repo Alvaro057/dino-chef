@@ -603,6 +603,24 @@ button.hb:active{transform:translateY(2px)}
 .chest.ready{animation:bob 1s steps(2) infinite;background:#e1f7cf}.chest.open{opacity:.65}
 .cat{margin-top:4px;font-size:12px!important}.prov{margin:0 3px 8px}
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){.habs{gap:4px;margin-bottom:6px}.hbc{font-size:11px;padding:2px 6px}.dc .hbt{top:24px;width:18px;height:18px}.chest{padding:6px 10px;margin-top:8px}}
+/* compra épica */
+.bfx{position:absolute;inset:0;z-index:25;pointer-events:none;overflow:hidden;--c:#7d8a6a;animation:bfin .2s ease-out}
+.bfx.out{animation:bfout .3s ease-in forwards}
+@keyframes bfin{from{opacity:0}}@keyframes bfout{to{opacity:0}}
+.bfx::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 45%,transparent),rgba(8,12,10,.82) 65%)}
+.bfr{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 55%,#fff) 0 8deg,transparent 8deg 22deg);opacity:.35;animation:spin 6s linear infinite}
+.bfx.epic .bfr{opacity:.55;animation-duration:3s}
+.bfg{position:absolute;left:50%;top:50%;width:46vmin;height:46vmin;margin:-23vmin 0 0 -23vmin;border-radius:50%;background:radial-gradient(circle,#fff 0,color-mix(in srgb,var(--c) 70%,#fff) 30%,transparent 70%);opacity:.75;animation:pulse .5s ease-in-out infinite alternate}
+.bfg.fl{animation:none;transform:scale(3);opacity:0;transition:transform .35s ease-out,opacity .45s ease-out}
+@keyframes pulse{to{transform:scale(1.12);opacity:1}}
+.bfe{position:absolute;left:50%;top:50%;width:0;height:0}.bfe>svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.bfn{position:absolute;left:0;right:0;top:12%;text-align:center;font-size:30px;font-weight:700;color:#fff;text-shadow:3px 0 var(--ol),-3px 0 var(--ol),0 3px var(--ol),0 -3px var(--ol),3px 3px var(--ol),-3px -3px var(--ol),0 6px 0 rgba(0,0,0,.4);animation:stamp2 .45s cubic-bezier(.3,1.6,.5,1) .45s both}
+.bfs{position:absolute;left:calc(50% + 70px);top:58%;font-size:36px;font-weight:700;color:#fff;background:var(--c);padding:0 10px;box-shadow:0 0 0 3px var(--ol),0 6px 0 3px rgba(0,0,0,.35);transform:rotate(-10deg);animation:stamp2 .4s cubic-bezier(.3,1.6,.5,1) .7s both;text-shadow:2px 2px 0 var(--ol)}
+@keyframes stamp2{from{transform:scale(2.6) rotate(-18deg);opacity:0}to{opacity:1}}
+.bsp{position:absolute;left:50%;top:50%;width:10px;height:10px;background:#fff;box-shadow:0 0 0 2px var(--c)}
+.bfx.epic .bsp:nth-child(3n){background:#ffd43b}.bfx.epic .bsp:nth-child(3n+1){background:var(--c)}
+.bme{position:absolute;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.bfn{font-size:22px;top:8%}.bfs{font-size:26px;left:calc(50% + 50px)}}
 /* móvil: HUD compacto (debe ir al final para ganar a los estilos de arriba) */
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){
  .hud{gap:3px}.tl,.tr{top:max(6px,var(--st))}.tl{left:max(6px,var(--sl))}.tr{right:max(6px,var(--sr))}
@@ -643,6 +661,7 @@ button.hb:active{transform:translateY(2px)}
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
  <div class="hud toys" id="toys" hidden><button class="hb ic exb" id="exb" data-act="tab" data-t="expl" aria-label="Tina, la exploradora" title="Tina, la exploradora" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4c-3 0-5 1.6-5.6 4.6C3.8 9.2 2 10.3 2 11.6 2 13.6 6.5 15 12 15s10-1.4 10-3.4c0-1.3-1.8-2.4-4.4-3C17 5.6 15 4 12 4zm-5 6.6c1.4.4 3.1.6 5 .6s3.6-.2 5-.6v.9c-1.4.4-3.1.6-5 .6s-3.6-.2-5-.6z"/></svg><em class="exd" id="exd" hidden>!</em></button><button class="hb ic exb" id="misb" data-act="tab" data-t="mis" aria-label="Misiones diarias" title="Misiones diarias" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14v2h2v16H3V5h2zm0 4v12h14V7zm2 2h4v4H7zm6 0h4v2h-4zm0 4h4v2h-4zm-6 2h4v2H7z"/></svg><em class="exd" id="misd" hidden>!</em></button><button class="hb ic exb" id="labb" data-act="tab" data-t="lab" aria-label="Laboratorio" title="Laboratorio" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h6v2h-1v5.2l5.6 9.3A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.5L10 9.2V4H9zm3 9.5-2.6 4.5h5.2z"/></svg></button><button class="hb ic" data-act="toy" data-k="food" aria-label="Dar de comer" title="Dar de comer"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 3c3 0 6 2 6 5-2 0-4-1-5-3-1 2-1 3-1 4h-2c0-2 1-4 2-6zM7 10c2-1 4 0 5 1 1-1 3-2 5-1 3 2 3 7 0 10-2 2-3 2-5 1-2 1-3 1-5-1-3-3-3-8 0-10z"/></svg><i></i></button><button class="hb ic" data-act="toy" data-k="ball" aria-label="Lanzar la pelota" title="Lanzar la pelota"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M4 10c5 2 11 2 16 0M5 16c4-1 10-1 14 0" stroke="#2fae9f" stroke-width="2" fill="none"/></svg><i></i></button></div>
+ <div class="bfx" id="bfx" hidden></div>
  <div class="vbar" id="vbar" hidden></div>
  <div class="tut b" id="tut" hidden></div>
  <div class="modal" id="dly" hidden></div>
@@ -1438,7 +1457,7 @@ function buy(i,free){const p=PACKS[i];if(!free&&S.c<pcost(p))return false;if(S.i
  if(!free)S.c-=pcost(p);const now=Date.now(),inst=free==='inst'||S.tut===2;
 const nE=!free&&S.up[15]&&S.inc.length+4<=incCap()&&Math.random()<.25?4:3;if(nE>3)setTimeout(()=>toast('¡Nidos dobles: un huevo extra!'),300);
  for(let k=0;k<nE;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.5*SP[e.sp].zo)*(1-.1*(S.up[5]||0))*rampH()*1000})}
- $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();return true}
+ $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();if(free!=='inst')buyFX(i,nE);return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(pcost(PACKS[e.p])*.4*(sec/3600)**.8)+1};
 let incKey='';
 function incUI(){const el=$('#inc'),now=Date.now();if(!S.inc.length){el.innerHTML='';el.hidden=true;incKey='';return}el.hidden=false;
@@ -1580,6 +1599,8 @@ function sfx(k){if(!AC||!SND().f)return;const t=AC.currentTime+.01;
  else if(k==='rare')[523,659,784,1047].forEach((f,i)=>tone(f,t+.1+i*.07,.14,'square',.35,FG));
  else if(k==='legend'){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,t+.1+i*.08,.2,'square',.35,FG));tone(2093,t+.6,.5,'triangle',.4,FG)}
  else if(k==='mut')[1568,1319,1760,2093].forEach((f,i)=>tone(f,t+i*.05,.12,'triangle',.4,FG));
+ else if(k==='whoosh'){tone(160,t,.45,'sawtooth',.18,FG,1200);noise(t,.4,.15)}
+ else if(k==='boom'){noise(t,.3,.9);tone(120,t,.35,'square',.55,FG,45)}
  else if(k==='daily')[392,523,659,784,1047].forEach((f,i)=>tone(f,t+i*.07,.15,'square',.35,FG))}
 document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
 /* ---------- nivel del parque y objetivos ---------- */
@@ -2040,6 +2061,26 @@ function misUI(el){dmNew();const now=new Date(),mid=new Date(now);mid.setHours(2
  <div class="chest${all&&!S.dm.all?' ready':''}${S.dm.all?' open':''}">${egg(n7===1?'#ffd43b':'#ff9ecf',n7===1?'#e8a400':'#c2255c',46)}<div><b>${S.dm.all?'¡Cofre recogido! Vuelve mañana':'Cofre diario'}</b><small>${S.dm.all?'':'Completa las 3 misiones'} · ${n7===1?'¡hoy toca huevo dorado!':`huevo dorado en ${n7} cofres`}</small></div>${all&&!S.dm.all?'<button class="btn g big" data-act="dmchest">Abrir</button>':''}</div>`}
 
 if(!VISIT)dmNew();
+/* ---------- compra de huevos épica ---------- */
+const relPos=el=>{let x=0,y=0;while(el&&!(el.classList&&el.classList.contains('app'))){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}};
+function buyFX(i,n){const el=$('#bfx');if(!el||document.hidden)return;const p=PACKS[i],mr=p.w.reduce((a,x,r)=>x?r:a,0),epic=p.gold||mr>=3,col=p.gold?'#ffd43b':RAR[mr].c,app=$('.app'),W0=app.clientWidth,H0=app.clientHeight,big=Math.min(170,H0*.38);
+ el.hidden=false;el.className='bfx'+(epic?' epic':'');el.style.setProperty('--c',col);
+ el.innerHTML=`<div class="bfr"></div><div class="bfg"></div><div class="bfe">${egg(p.e,p.p,big)}</div><div class="bfn">${p.n}</div><div class="bfs">×${n}</div>`;
+ const e=el.querySelector('.bfe');sfx('whoosh');
+ e.animate([{transform:'translateY(-120vh) rotate(-20deg)'},{transform:'translateY(6%) rotate(4deg)',offset:.75},{transform:'translateY(-4%) rotate(-2deg)',offset:.88},{transform:'translateY(0) rotate(0)'}],{duration:520,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'});
+ setTimeout(()=>{sfx('boom');vib(epic?[30,40,60]:25);$('#hab').animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:280});
+  e.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:epic?650:480,iterations:1});
+  for(let k=0;k<(epic?26:14);k++){const s=document.createElement('i');s.className='bsp';el.appendChild(s);const a=Math.random()*Math.PI*2,d=(.25+Math.random()*.35)*Math.min(W0,H0*1.6);
+   s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.2)`,opacity:0}],{duration:600+Math.random()*500,easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'})}},520);
+ const tOpen=epic?1250:1000;
+ setTimeout(()=>{sfx(epic?'legend':'rare');el.querySelector('.bfg').classList.add('fl');e.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.35)',opacity:0}],{duration:240,fill:'forwards'});
+  const ies=[...document.querySelectorAll('#inc .ie:not(.all)')].slice(-n),fx=W0/2,fy=H0/2;
+  for(let k=0;k<n;k++){const m=document.createElement('div');m.className='bme';m.innerHTML=egg(p.e,p.p,Math.round(big*.42));el.appendChild(m);
+   const tg=ies[k],inc=$('#inc');let tx=fx,ty=40;if(tg&&inc){const q=relPos(tg);tx=q.x-(inc.offsetWidth/2)+tg.offsetWidth/2;ty=q.y+tg.offsetHeight/2}
+   const sx=fx+(k-(n-1)/2)*big*.55,sy=fy-big*.1;
+   m.animate([{left:fx+'px',top:fy+'px',transform:'translate(-50%,-50%) scale(.3)'},{left:sx+'px',top:sy+'px',transform:'translate(-50%,-50%) scale(1.15) rotate(-10deg)',offset:.35},{left:sx+'px',top:sy+'px',transform:'translate(-50%,-50%) scale(1) rotate(8deg)',offset:.55},{left:tx+'px',top:ty+'px',transform:'translate(-50%,-50%) scale(.3) rotate(0)'}],{duration:900+k*90,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'})}},tOpen);
+ clearTimeout(buyFX.t);buyFX.t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.hidden=true;el.innerHTML='';el.className='bfx'},300);document.querySelectorAll('#inc .ie').forEach(b=>b.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:250}))},tOpen+1050)}
+
 /* ---------- arranque ---------- */
 const away=(Date.now()-(S.t||Date.now()))/1000;
 if(away>60&&S.dn.length){const a=Math.min(away,28800+7200*(S.up[12]||0)),c0=S.c,kids=S.dn.filter(d=>d.g<1).map(d=>d.id);grow(a);income(a);const g=S.c-c0,grown=S.dn.filter(d=>kids.includes(d.id)&&d.g>=1).length;
