@@ -47,7 +47,9 @@ with sync_playwright() as p:
         if pg.is_visible('#mom'): pg.click('[data-act=closemom]')  # tarjeta de nacimiento especial (dorado)
         pg.click('[data-act=tutnext]'); pg.wait_for_timeout(1200)
         if pg.is_visible('#mom'): pg.click('[data-act=closemom]'); pg.wait_for_timeout(900)
-        assert state()['tut'] == 99 and not pg.is_visible('#tut')
+        assert state()['tut'] == 99
+        for _ in range(4):  # mensajes de Neko con las novedades desbloqueadas
+            if pg.is_visible('[data-act=nekook]'): pg.click('[data-act=nekook]'); pg.wait_for_timeout(150)
         # Recompensa diaria (día 1)
         assert pg.is_visible('#dly [data-act=daily]'), 'no aparece la recompensa diaria'
         if shots: pg.screenshot(path=f'{shots}/{name}-diaria.png')
