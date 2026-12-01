@@ -202,6 +202,7 @@ button.hb:active{transform:translateY(2px)}
 .day .coin{width:26px;height:26px}.day b{font-size:12px;white-space:nowrap}
 .day.done{filter:grayscale(.7) brightness(.8)}.day.now{background:linear-gradient(#7ad35a,#2f9e44);box-shadow:0 -3px 0 #14521f,0 3px 0 #14521f,-3px 0 0 #14521f,3px 0 0 #14521f;animation:bob 1s steps(2) infinite}
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){.days{gap:4px;margin:8px 0}.day{font-size:11px}.day .coin{width:20px;height:20px}}
+.dx{position:relative}.dx.fam{background:#fff3c4!important}.dx .fb{position:absolute;top:2px;right:2px;background:#ffd43b;color:#3b2f1a;font-size:11px;padding:0 4px}
 /* interfaz pixel art: esquinas en escalón y sin redondeos */
 .hb,.btn,.pane,.slot,.info,.card,.tag,.gbtn,.dx,.field input,.bar,.bar i,.toast,.slot .win,.row canvas,.lv i,.odds{border-radius:0!important}
 .hb{border:0!important;margin:3px;box-shadow:0 -3px 0 #17403a,0 3px 0 #17403a,-3px 0 0 #17403a,3px 0 0 #17403a,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)!important}
@@ -289,10 +290,14 @@ if(!S.pid)S.pid=uuid();
 while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];
 const cap=()=>8+3*S.up[0], gmul=()=>1+.2*S.up[1], incCap=()=>6+3*S.up[4];
 const HT=[300,900,3600,10800,28800];
-const val=d=>Math.round(BV[SP[d.sp].r]*VAR[d.v].m*(.2+.8*d.g));
+const fam=i=>S.dex[i+'-0']&&S.dex[i+'-1']&&S.dex[i+'-2']&&S.dex[i+'-3']?1.5:1;
+const val=d=>Math.round(BV[SP[d.sp].r]*VAR[d.v].m*fam(d.sp)*(.2+.8*d.g));
+/* registra en el Dinodex; devuelve la recompensa si es nuevo */
+function regDex(i,v){const k=i+'-'+v;if(S.dex[k])return 0;S.dex[k]=1;const b=Math.round(BV[SP[i].r]*VAR[v].m*.5);earnC(b);
+ if(fam(i)>1)setTimeout(()=>toast(`¡Familia completa! Los ${SP[i].n} valen ×1,5`),1400);return b}
 const prep=d=>{d.tx=d.x;d.td=d.d;d.face=Math.random()<.5?1:-1;d.ph=0;d.idle=Math.random()*3;d.cool=0;d.hop=0;d.mv=false;return d};
 S.dn.forEach(prep);
-const ser=()=>({...S,dn:S.dn.map(d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:+d.x.toFixed(3),d:+d.d.toFixed(3)}))});
+const ser=()=>({...S,dn:S.dn.map(d=>({id:d.id,sp:d.sp,v:d.v,g:+d.g.toFixed(4),x:+d.x.toFixed(3),d:+d.d.toFixed(3),mu:d.mu||0}))});
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}}
 const wkId=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=t.getUTCFullYear();return y+'-'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
 function earnC(x){S.c+=x;S.earn+=x;const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}S.wearn+=x}
@@ -300,7 +305,11 @@ const allDinos=()=>S.dn;
 const rateOf=d=>d.g>=1?val(d)*.0006:0;
 const rateTot=()=>{let r=0;for(const d of allDinos())r+=rateOf(d);return r};
 function income(sec){if(!(sec>0))return;S.acc=(S.acc||0)+rateTot()*sec;const w=Math.floor(S.acc);if(w>0){S.acc-=w;earnC(w)}}
-function grow(sec){const m=gmul();for(const d of S.dn)if(d.g<1)d.g=Math.min(1,d.g+sec*m/GT[SP[d.sp].r])}
+function grow(sec){const m=gmul();for(const d of allDinos())if(d.g<1){d.g=Math.min(1,d.g+sec*m/GT[SP[d.sp].r]);if(d.g>=1&&!d.mu)mutate(d)}}
+/* al hacerse adulto, un dino normal puede mutar de color */
+function mutate(d){d.mu=1;if(d.v!==0||Math.random()>=.05)return;const q=Math.random(),v=q<.6?1:q<.9?2:3,sp=SP[d.sp];d.v=v;const b=regDex(d.sp,v);
+ toast(`¡Mutación! Tu ${sp.n} ahora es ${VAR[v].n.toLowerCase()}${b?` · nuevo en el Dinodex +${fmt(b)}`:''}`);vib([40,40,80]);
+ try{const p=wpos(d);for(let i=0;i<14;i++)spark(p.x+(Math.random()-.5)*60*p.s,p.y-Math.random()*70*p.s)}catch(e){}save()}
 const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('es-ES');if(n<1e6)return(n/1e3).toFixed(n<1e5?1:0).replace('.',',')+' k';return(n/1e6).toFixed(2).replace('.',',')+' M'};
 const tfmt=s=>{s=Math.ceil(s);if(s<60)return s+' s';const m=Math.floor(s/60);return m<60?m+' min '+(s%60)+' s':Math.floor(m/60)+' h '+(m%60)+' min'};
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
@@ -505,7 +514,7 @@ function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=
  el.innerHTML=`<div><h3>${sp.n}</h3><div style="margin:3px 0 6px">${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
  <small style="color:var(--mute)">${d.g>=1?'¡Adulto! Vale lo máximo.':'Adulto en '+tfmt(rem)}</small></div>
  <button class="btn s" data-act="sell" data-id="${d.id}">${COIN}${fmt(val(d))}</button><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
-const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}`;
+const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
 let tab='huevos';
@@ -524,9 +533,9 @@ function render(){const el=$('#panel');$('#pt').textContent={huevos:'Tienda',man
   :`<div class="empty">Tu parque está vacío.<br>Compra un huevo para empezar.</div>`)+`</div>`}
  else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length;
   el.innerHTML=`<div class="card"><div class="head"><h2>Descubiertos</h2><b>${got}/${tot}</b></div><div class="bar"><i style="width:${got/tot*100}%"></i></div>
-  <p class="hint" style="margin:8px 0 0">Cada especie tiene 4 colores: normal, albino (×3), sombra (×5) y dorado (×10). Descubrir uno nuevo da una recompensa.</p>`+
+  <p class="hint" style="margin:8px 0 0">Cada especie tiene 4 colores: normal, albino (×3), sombra (×5) y dorado (×10). Descubrir uno da una recompensa y, con los 4, la familia vale ×1,5. Al hacerse adultos, los dinos normales pueden mutar de color.</p>`+
   RAR.map((r,ri)=>`<div class="rh" style="--c:${r.c}">${r.n}</div><div class="dex">`+SP.map((sp,i)=>{if(sp.r!=ri)return'';const has=[0,1,2,3].map(v=>!!S.dex[i+'-'+v]),fv=has.indexOf(true);
-   return `<div class="dx"><canvas data-sp="${i}" data-v="${Math.max(0,fv)}" data-sil="${fv<0?1:0}" data-w="84" data-h="62"></canvas><b>${fv<0?'???':sp.n}</b>
+   return `<div class="dx${fam(i)>1?' fam':''}">${fam(i)>1?'<span class="fb">×1,5</span>':''}<canvas data-sp="${i}" data-v="${Math.max(0,fv)}" data-sil="${fv<0?1:0}" data-w="84" data-h="62"></canvas><b>${fv<0?'???':sp.n}</b>
    <div class="dots">${has.map((h,v)=>`<i class="${h?'on':''}" style="background:${VAR[v].c}" title="${VAR[v].n}"></i>`).join('')}</div></div>`}).join('')+`</div>`).join('')+`</div>`}
  else if(tab=='rank')rankUI(el);
  else if(tab=='cuenta')acctUI(el);
@@ -578,7 +587,7 @@ function hatchUI(){const m=$('#modal'),h=S.hatch;if(!h){m.hidden=true;return}m.h
   :`<button class="btn" style="width:100%" data-act="openall">Abrir todos</button>`}</div>`;
  fillThumbs(m)}
 function crack(i,later){const e=S.hatch.eggs[i];if(e.open)return;e.open=true;const k=e.sp+'-'+e.v;
- if(!S.dex[k]){S.dex[k]=1;e.nw=true;const b=Math.round(BV[SP[e.sp].r]*VAR[e.v].m*.5);earnC(b);e.nb=b}
+ {const b=regDex(e.sp,e.v);if(b){e.nw=true;e.nb=b}}
  if(SP[e.sp].r>=3||e.v)vib([30,40,60]);save()}
 
 
