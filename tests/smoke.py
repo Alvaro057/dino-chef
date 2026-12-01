@@ -37,7 +37,7 @@ with sync_playwright() as p:
     t = datetime.date.today().isoformat()
     save(pg, {'coins': 5000, 'day': 12, 'tut': True, 'xp': 900, 'daily': {'last': t, 'streak': 2}})
     for btn, close in [('#bDays', '#bCloseD'), ('#bShop', '#bClose'), ('#bMis', '#bCloseM'), ('#bRank', '#bCloseR'),
-                       ('#bAlbum', '#bCloseA'), ('#bLvl', '#bCloseL')]:
+                       ('#bAlbum', '#bCloseA'), ('#bLvl', '#bCloseL'), ('#bPass', '#bClosePass')]:
         if pg.query_selector(btn):
             pg.click(btn, force=True); pg.wait_for_timeout(500); pg.click(close, force=True); pg.wait_for_timeout(300)
     for extra in ['#bLocal']:
