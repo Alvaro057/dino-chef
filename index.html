@@ -379,6 +379,17 @@ button.hb:active{transform:translateY(2px)}
  .info h3{font-size:17px}.info small{font-size:13px}.ie{width:58px}.ie .rl{font-size:10px}
  .stabs .btn{min-height:44px}.x2{width:48px!important;height:48px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* modo visita y amigos */
+.visit .tl,.visit .tr,.visit #inc,.visit #toys,.visit #objb,.visit #info,.visit #tut{display:none!important}
+.vbar{position:absolute;z-index:6;top:max(8px,var(--st));left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 20px));background:#fffaee;color:var(--ink);padding:8px 12px;box-shadow:0 0 0 3px var(--ol),0 6px 0 3px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;animation:up .25s steps(3)}
+.vbar[hidden]{display:none}.vbar p{margin:0;flex-basis:100%;font-size:15px}.vbar .vmsg{font-size:14px;color:var(--mute)}
+.plink{width:100%;margin-top:10px;font-size:14px;padding:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.frl{list-style:none;margin:0;padding:0}.frl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.frl li:first-child{border-top:0}
+.exh{display:flex;gap:12px;align-items:center}.exh svg{flex:none}
+.exr{background:#e9f8de!important}
+.exb{position:relative}.exb .exd{position:absolute;top:-8px;right:-8px;font-style:normal;color:#fff;background:#ff3d7f;width:18px;height:18px;line-height:18px;font-size:13px;text-align:center;box-shadow:0 0 0 2px #fff;animation:bob 1s steps(2) infinite}.exb .exd[hidden]{display:none}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.vbar{padding:5px 8px;gap:6px}.vbar p{font-size:13px}.vbar .vmsg{font-size:12px}}
+
 /* móvil: HUD compacto (debe ir al final para ganar a los estilos de arriba) */
 @media (max-height:520px),(orientation:portrait) and (pointer:coarse){
  .hud{gap:3px}.tl,.tr{top:max(6px,var(--st))}.tl{left:max(6px,var(--sl))}.tr{right:max(6px,var(--sr))}
@@ -394,7 +405,8 @@ button.hb:active{transform:translateY(2px)}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
- <div class="hud toys" id="toys" hidden><button class="hb ic" data-act="toy" data-k="food" aria-label="Dar de comer" title="Dar de comer"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 3c3 0 6 2 6 5-2 0-4-1-5-3-1 2-1 3-1 4h-2c0-2 1-4 2-6zM7 10c2-1 4 0 5 1 1-1 3-2 5-1 3 2 3 7 0 10-2 2-3 2-5 1-2 1-3 1-5-1-3-3-3-8 0-10z"/></svg><i></i></button><button class="hb ic" data-act="toy" data-k="ball" aria-label="Lanzar la pelota" title="Lanzar la pelota"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M4 10c5 2 11 2 16 0M5 16c4-1 10-1 14 0" stroke="#2fae9f" stroke-width="2" fill="none"/></svg><i></i></button></div>
+ <div class="hud toys" id="toys" hidden><button class="hb ic exb" id="exb" data-act="tab" data-t="expl" aria-label="Tina, la exploradora" title="Tina, la exploradora" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4c-3 0-5 1.6-5.6 4.6C3.8 9.2 2 10.3 2 11.6 2 13.6 6.5 15 12 15s10-1.4 10-3.4c0-1.3-1.8-2.4-4.4-3C17 5.6 15 4 12 4zm-5 6.6c1.4.4 3.1.6 5 .6s3.6-.2 5-.6v.9c-1.4.4-3.1.6-5 .6s-3.6-.2-5-.6z"/></svg><em class="exd" id="exd" hidden>!</em></button><button class="hb ic" data-act="toy" data-k="food" aria-label="Dar de comer" title="Dar de comer"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 3c3 0 6 2 6 5-2 0-4-1-5-3-1 2-1 3-1 4h-2c0-2 1-4 2-6zM7 10c2-1 4 0 5 1 1-1 3-2 5-1 3 2 3 7 0 10-2 2-3 2-5 1-2 1-3 1-5-1-3-3-3-8 0-10z"/></svg><i></i></button><button class="hb ic" data-act="toy" data-k="ball" aria-label="Lanzar la pelota" title="Lanzar la pelota"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M4 10c5 2 11 2 16 0M5 16c4-1 10-1 14 0" stroke="#2fae9f" stroke-width="2" fill="none"/></svg><i></i></button></div>
+ <div class="vbar" id="vbar" hidden></div>
  <div class="tut b" id="tut" hidden></div>
  <div class="modal" id="dly" hidden></div>
  <div class="modal" id="mom" hidden></div>
@@ -425,6 +437,7 @@ button.hb:active{transform:translateY(2px)}
 {
 const $=s=>document.querySelector(s);
 const KEY='dinovalle-v1';
+const QS=new URLSearchParams(location.search),VISIT=((QS.get('parque')||'').toLowerCase().match(/^[0-9a-f]{10}$/)||[null])[0];
 const RAR=[{n:'Común',c:'#7d8a6a'},{n:'Poco común',c:'#2f9e44'},{n:'Raro',c:'#1c7ed6'},{n:'Épico',c:'#ae3ec9'},{n:'Legendario',c:'#f08c00'}];
 const GT=[90,180,420,900,1800],BV=[25,120,700,5000,32000];
 const VAR=[{n:'Normal',m:1,c:'#69a84f'},{n:'Albino',m:3,c:'#f4f1e6'},{n:'Sombra',m:5,c:'#3d3152'},{n:'Dorado',m:10,c:'#f2b705'}];
@@ -487,6 +500,7 @@ PACKS.forEach((p,i)=>{p.z=0;p.t=i});
  [3,[['Huevo de ceniza','Gris y todavía templado.','#8a7a78','#3a2e2e'],['Huevo de magma','Brilla por dentro.','#ff7a3a','#8a2a08'],['Huevo de obsidiana','Negro, duro y muy raro.','#3a2e3e','#a07ab8']]]
 ].forEach(([z,l])=>l.forEach(([n,d,e,p],t)=>PACKS.push({n,d,e,p,z,t,cost:[50,400,3000][t]*ZONES[z].mul,w:[[70,25,5,0,0],[30,40,25,5,0],[0,25,45,25,5]][t]})));
 PACKS.push({n:'Huevo dorado',d:'El huevo más deseado: épicos, legendarios y mucho oro.',e:'#ffd43b',p:'#e8a400',z:-2,t:8,gold:1,cost:5e6,w:[0,0,15,55,30]});
+PACKS.push({n:'Huevo de amistad',d:'Un regalo de otro parque.',e:'#ff9ecf',p:'#c2255c',z:-3,t:10,gift:1,cost:0,w:[40,34,18,7,1]});
 PACKS.push({n:'Huevo de regalo',d:'Lo deja un dino rojo con barba blanca…',e:'#e03131',p:'#2f9e44',z:-1,t:9,ss:'navidad',cost:400,w:[45,30,18,0,7]});
 const tierZ=()=>ZONES.reduce((a,z,i)=>(S.lv||1)>=(z.lv||0)?i:a,0),tierMul=()=>ZONES[tierZ()].mul;
 const pcost=p=>p.ss||p.gold?p.cost*tierMul():p.cost,seasonPack=()=>{const q=seasonNow();return q?PACKS.findIndex(p=>p.ss===q.id):-1};
@@ -515,8 +529,11 @@ let S;
 const uuid=()=>{try{return crypto.randomUUID()}catch(e){return'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}};
 const fresh=()=>({c:120,dn:[],dex:{},up:[0,0,0,0],t:Date.now(),id:1,earn:0,hatch:null,inc:[],z:0,zn:[0],zd:{},pid:uuid(),name:'',wk:'',wearn:0});
 const validSave=j=>j&&typeof j==='object'&&Array.isArray(j.dn)&&typeof j.c==='number';
-for(const k of[KEY,KEY+'-bak']){try{const j=JSON.parse(localStorage.getItem(k));if(validSave(j)){S=Object.assign(fresh(),j);break}}catch(e){}}
+const HADSAVE=(()=>{try{return !!localStorage.getItem(KEY)}catch(e){return false}})();let OWN=null;
+if(VISIT){window.__noSave=true;try{const j=JSON.parse(localStorage.getItem(KEY));if(validSave(j))OWN=j}catch(e){}S=fresh();S.tut=99;S.c=0;document.body.classList.add('visit');if(!OWN){try{localStorage.setItem('np-ref',VISIT)}catch(e){}}}
+else for(const k of[KEY,KEY+'-bak']){try{const j=JSON.parse(localStorage.getItem(k));if(validSave(j)){S=Object.assign(fresh(),j);break}}catch(e){}}
 if(!S)S=fresh();
+if(!VISIT&&!HADSAVE){try{const r=localStorage.getItem('np-ref');if(r&&/^[0-9a-f]{10}$/.test(r)){S.ref=r;S.refn=(localStorage.getItem('np-refn')||'').slice(0,16)}localStorage.removeItem('np-ref');localStorage.removeItem('np-refn')}catch(e){}}
 if(!S.pid)S.pid=uuid();
 while(S.up.length<UPS.length)S.up.push(0);if(!Array.isArray(S.inc))S.inc=[];{const n0=Date.now();S.inc=S.inc.filter(e=>e&&SP[e.sp]);for(const e of S.inc){if(!(e.done>0)||e.done-n0>2*864e5){e.st=n0;e.done=n0+6e4}if(!(e.st>0)||e.st>e.done)e.st=Math.min(n0,e.done-1)}}
 const cap=()=>8+3*S.up[0], gmul=()=>1+.2*S.up[1], incCap=()=>6+3*S.up[4];
@@ -931,7 +948,7 @@ function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.0
   if(d.em&&d.emT>0&&!document.hidden)drawEmo(c,d.em,px+Math.round(d.face*22*p.s*k),py-hp-Math.round((HA[SP[d.sp].a]||70)*p.s*ky)-2-(d.em==='z'?Math.round((T*2)%3):0));
   if(d.g>=1){d.cp=(d.cp??Math.random()*8)-dt;if(d.cp<=0){d.cp=8;const n=Math.round(rateOf(d)*8);if(n>=1&&!document.hidden)pop(p.x,p.y-(fly?55:75)*p.s,'+'+fmt(n),'c')}}
   if(d.v==3&&Math.random()<.04)spark(p.x+(Math.random()-.5)*40*p.s,p.y-(20+Math.random()*50)*p.s)}
- syncVis();drawVis(c,dt);
+ syncVis();drawVis(c,dt);if(!VISIT&&exOn())drawTina(c);
  {const ph=PHASES[PH];if(ph.tint){c.fillStyle=ph.tint;c.fillRect(0,0,LW,LH)}
   if(ph.night){if(VOLC){const vx=VOLC.x,vt=VOLC.top,tw=VOLC.tw;
    c.fillStyle=T%1<.5?'#ff8a3d':'#ffb347';c.fillRect(vx-tw+1,vt,2*tw-1,1);c.fillStyle='#ff6b2c';c.fillRect(vx-1,vt+1,2,Math.round(LH*.035))}
@@ -962,6 +979,7 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
  if(DM){let hit=null,bs=-1;for(const o of S.deco[0]||[]){const q=decoPos(o);if(Math.abs(x-q.x)<Math.max(28,45*q.s)&&y<q.y+12&&y>q.y-Math.max(40,90*q.s)&&o.d>bs){bs=o.d;hit=o}}
   dSel=hit;dDrag=hit?{o:hit,rt}:null;decoUI();return}
  if(EV){const q=evPos();if(Math.hypot(x-q.x,y-(q.y-12))<44){evTap();return}}
+ if(!VISIT&&exOn()&&!exAway()){const tx=TX*W,ty=H*.958;if(Math.abs(x-tx)<26&&y>ty-70&&y<ty+14){tab='expl';render();$('#ov').hidden=false;return}}
  if(y>H*.9){const p=VIS.find(q=>Math.abs(q.x*W-x)<22);if(p){const d=S.dn[Math.random()*S.dn.length|0];toast('Visitante: «'+VCOM[Math.random()*VCOM.length|0].replace('{d}',d?SP[d.sp].n:'dinosaurio')+'»');p.st=2;return}}
  for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(36,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
  if(!best){sel=null;info();return}
@@ -991,9 +1009,9 @@ const instHTML=()=>{if(!unl('vis'))return '';const z=0,I=instOf(z),v=visitors(z)
   <p class="muted" style="margin:6px 0 0">Atraes más visitantes con especies distintas, dinos raros o de colores, decoración y el mirador.</p></div>`+
   INST.map(q=>{const lv=I[q.id],mx=lv>=5,c=Math.round(q.b*ZONES[z].mul*3**lv);return `<div class="card up"><div><h3>${q.n}</h3><p>${q.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="inst" data-id="${q.id}" data-cost="${c}">${COIN}${fmt(c)}</button>`}<div class="lv" style="grid-column:1/-1">${[0,1,2,3,4].map(k=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')};
 let tab='huevos',dexZ=null,shopT='egg';const shopOK=()=>({up:'mejoras',deco:'deco'})[shopT];
-const MIC={mejoras: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>`, rank: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg>`, cuenta: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z"/></svg>`, fs: `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
+const MIC={amigos:`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm8.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.6 0-6.5 2-6.5 4.4V20h13v-2.6C14.5 15 11.6 13 8 13zm8.5 0c-.7 0-1.4.1-2 .3 1.3 1 2 2.4 2 4.1V20h6v-2.4c0-2.5-2.7-4.6-6-4.6z"/></svg>`,mejoras: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>`, rank: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg>`, cuenta: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z"/></svg>`, fs: `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
 const stabs=()=>`<div class="stabs">${[['egg','Huevos'],['up','Mejoras','mejoras'],['deco','Decoración','deco']].filter(q=>!q[2]||unl(q[2])).map(([k,n])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${n}</button>`).join('')}</div>`;
-function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mapa:'Paisajes',obj:'Nivel y objetivos',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
+function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tu manada',dex:'Dinodex',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Paisajes',obj:'Nivel y objetivos',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
  if(tab=='huevos'&&shopT==='up'){el.innerHTML=stabs()+'<p class="hint">Mejoras para todo el parque.</p>'+UPS.map((u,i)=>{const lv=S.up[i],mx=lv>=u.max,cost=upCost(i);
   return `<div class="card up"><div><h3>${u.n}</h3><p>${u.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="up" data-i="${i}" data-cost="${cost}">${COIN}${fmt(cost)}</button>`}
   <div class="lv" style="grid-column:1/-1">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')}
@@ -1004,7 +1022,7 @@ function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$
   <div class="decos">${DECOS.filter(q=>!q.prize&&(!q.ss||q.ss===(seasonNow()||{}).id)).map(q=>{const pr=q.c*tierMul();return `<div class="card"><canvas data-deco="${q.id}" data-w="96" data-h="80"></canvas><b>${q.n}</b>${q.ss?'<small style="color:#c92a2a">De temporada</small>':''}<button class="btn s" data-act="buydeco" data-id="${q.id}" data-cost="${pr}">${COIN}${fmt(pr)}</button></div>`}).join('')}</div>`;
   el.insertAdjacentHTML('beforeend',instHTML());
   el.querySelectorAll('canvas[data-deco]').forEach(cn=>{const w=96,h=80,lw=48,lh=40;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,.42);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-3-o.oy))})}
- else if(tab=='huevos'){el.innerHTML=`${stabs()}<p class="hint">Los huevos van a la incubadora y tardan según su rareza (ahora: común ${tfmt(HT[0]*rampH()*(1-.1*(S.up[5]||0)))}, raro ${tfmt(HT[2]*rampH()*(1-.1*(S.up[5]||0)))}, legendario ${tfmt(HT[4]*rampH()*(1-.1*(S.up[5]||0)))}). Al principio van rápido y poco a poco tardan más. Como mucho cada 10 huevos sale un raro o mejor. Incubadora: ${S.inc.length}/${incCap()}.</p>${(()=>{const nx=PACKS.filter(p=>!p.ss&&(p.gold?S.lv>=8:S.lv>=(ZONES[p.z].lv||0))&&pcost(p)>S.c).sort((a,b)=>pcost(a)-pcost(b))[0];return nx?`<div class="card nextp"><b>Tu siguiente meta: ${nx.n}</b><small class="muted"> · ${fmt(S.c)}/${fmt(pcost(nx))} monedas</small><div class="bar"><i style="width:${Math.min(100,S.c/pcost(nx)*100)}%"></i></div></div>`:''})()}<div class="packs">`+PACKS.map((p,i)=>{if(p.gold){return S.lv<8?'':`<div class="card pack gold"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}</h3><p>${p.d} Trae 3 huevos; 3 de cada 10 salen dorados.</p><div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x}%;background:${RAR[r].c}"></i>`:'').join('')}</div></div><button class="btn" data-act="buy" data-i="${i}" data-cost="${pcost(p)}">${COIN}${fmt(pcost(p))}</button></div>`}if(p.ss?p.ss!==(seasonNow()||{}).id:S.lv<ZONES[p.z].lv){const nz=ZONES.findIndex(z=>S.lv<z.lv);return !p.ss&&p.z===nz&&p.t===0?`<div class="card pack lock"><div class="egg" style="filter:grayscale(1) brightness(.6)">${egg(p.e,p.p,58)}</div><h3>Huevos de ${ZONES[p.z].n}</h3><p>Nuevas especies de ${ZONES[p.z].n.toLowerCase()}. Se desbloquean en el nivel ${ZONES[p.z].lv}.</p></div>`:''}const t=p.w.reduce((a,b)=>a+b);
+ else if(tab=='huevos'){el.innerHTML=`${stabs()}<p class="hint">Los huevos van a la incubadora y tardan según su rareza (ahora: común ${tfmt(HT[0]*rampH()*(1-.1*(S.up[5]||0)))}, raro ${tfmt(HT[2]*rampH()*(1-.1*(S.up[5]||0)))}, legendario ${tfmt(HT[4]*rampH()*(1-.1*(S.up[5]||0)))}). Al principio van rápido y poco a poco tardan más. Como mucho cada 10 huevos sale un raro o mejor. Incubadora: ${S.inc.length}/${incCap()}.</p>${(()=>{const nx=PACKS.filter(p=>!p.ss&&!p.gift&&(p.gold?S.lv>=8:S.lv>=(ZONES[p.z].lv||0))&&pcost(p)>S.c).sort((a,b)=>pcost(a)-pcost(b))[0];return nx?`<div class="card nextp"><b>Tu siguiente meta: ${nx.n}</b><small class="muted"> · ${fmt(S.c)}/${fmt(pcost(nx))} monedas</small><div class="bar"><i style="width:${Math.min(100,S.c/pcost(nx)*100)}%"></i></div></div>`:''})()}<div class="packs">`+PACKS.map((p,i)=>{if(p.gift)return '';if(p.gold){return S.lv<8?'':`<div class="card pack gold"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}</h3><p>${p.d} Trae 3 huevos; 3 de cada 10 salen dorados.</p><div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x}%;background:${RAR[r].c}"></i>`:'').join('')}</div></div><button class="btn" data-act="buy" data-i="${i}" data-cost="${pcost(p)}">${COIN}${fmt(pcost(p))}</button></div>`}if(p.ss?p.ss!==(seasonNow()||{}).id:S.lv<ZONES[p.z].lv){const nz=ZONES.findIndex(z=>S.lv<z.lv);return !p.ss&&p.z===nz&&p.t===0?`<div class="card pack lock"><div class="egg" style="filter:grayscale(1) brightness(.6)">${egg(p.e,p.p,58)}</div><h3>Huevos de ${ZONES[p.z].n}</h3><p>Nuevas especies de ${ZONES[p.z].n.toLowerCase()}. Se desbloquean en el nivel ${ZONES[p.z].lv}.</p></div>`:''}const t=p.w.reduce((a,b)=>a+b);
   return `<div class="card pack"><div class="egg">${egg(p.e,p.p,58)}</div><h3>${p.n}${p.z>0?` <small class="rg">${ZONES[p.z].n}</small>`:''}</h3><p>${p.d} Trae 3 huevos.</p>
   <div><div class="odds">${p.w.map((x,r)=>x?`<i style="width:${x/t*100}%;background:${RAR[r].c}"></i>`:'').join('')}</div>
   <div class="leg">${p.w.map((x,r)=>x?`<span style="--c:${RAR[r].c}">${RAR[r].n} ${Math.round(x/t*100)}%</span>`:'').join('')}</div></div>
@@ -1031,11 +1049,13 @@ function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$
    ${here?'<b style="color:var(--leaf);white-space:nowrap">Puesto</b>':own?`<button class="btn s g" data-act="zone" data-z="${i}">Poner</button>`:(S.lv<z.lv?`<b class="muted" style="white-space:nowrap">Nivel ${z.lv}</b>`:`<button class="btn s" data-act="unlock" data-z="${i}" data-cost="${z.cost}">${COIN}${fmt(z.cost)}</button>`)}</div>`}).join('')}
  else if(tab=='obj')objUI(el);
  else if(tab=='temp')seasonUI(el);
- else if(tab=='menu'){el.innerHTML=`<div class="mgrid">${[...(unl('rank')?[['rank','Ranking semanal',MIC.rank]]:[]),['cuenta',user?'Tu cuenta (conectada)':'Tu cuenta y nube',MIC.cuenta]].map(([t,n,ic])=>`<button class="mbtn" data-act="tab" data-t="${t}">${ic}<span>${n}</span></button>`).join('')}${document.fullscreenEnabled?`<button class="mbtn" data-act="fs">${MIC.fs}<span>Pantalla completa</span></button>`:''}</div>${`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`}${`<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
+ else if(tab=='menu'){el.innerHTML=`<div class="mgrid">${[['amigos','Amigos',MIC.amigos],...(unl('rank')?[['rank','Ranking semanal',MIC.rank]]:[]),['cuenta',user?'Tu cuenta (conectada)':'Tu cuenta y nube',MIC.cuenta]].map(([t,n,ic])=>`<button class="mbtn" data-act="tab" data-t="${t}">${ic}<span>${n}</span></button>`).join('')}${document.fullscreenEnabled?`<button class="mbtn" data-act="fs">${MIC.fs}<span>Pantalla completa</span></button>`:''}</div>${`<div class="card"><div class="head"><h2>Sonido</h2><div class="field"><button class="btn s${SND().m?' g':''}" data-act="snd" data-k="m" aria-pressed="${!!SND().m}">Música: ${SND().m?'sí':'no'}</button><button class="btn s${SND().f?' g':''}" data-act="snd" data-k="f" aria-pressed="${!!SND().f}">Efectos: ${SND().f?'sí':'no'}</button></div></div></div>`}${`<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Estadísticas</h3><p class="hint" style="margin:2px 0 0">Ganado en total: ${fmt(S.earn)} monedas.</p></div>
   <button class="btn s" style="background:#8a8f7a;box-shadow:0 3px 0 #5e6352" data-act="reset" id="rs">Reiniciar partida</button></div></div>`}<div class="card"><div class="head"><div><h3 style="margin:0;font-size:17px">Copia de seguridad</h3><p class="hint" style="margin:2px 0 0">Guarda tu partida en un archivo o recupérala en otro dispositivo.</p></div>
   <div class="field"><button class="btn s g" data-act="export">Descargar copia</button><label class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">Cargar copia<input type="file" id="impf" accept=".json,application/json" hidden></label></div></div></div>`}
  else if(tab=='rank')rankUI(el);
  else if(tab=='cuenta')acctUI(el);
+ else if(tab=='amigos')friendsUI(el);
+ else if(tab=='expl')exUI(el);
  else{tab='menu';render();return}
  fillThumbs(el);hud()}
 function hud(){if(cDisp===null)cDisp=S.c;{const q=S.lv>=2&&seasonNow();$('#ssb').hidden=!q;$('#mapb').hidden=!unl('paisaje');if(q)$('#ssdot').hidden=!SMIS.some((m,i)=>!ssn().got.includes(i)&&m[2]()>=m[1])}$('#lvn').textContent=S.lv;$('#xpb').style.width=Math.min(100,S.xp/need(S.lv)*100)+'%';$('#objdot').hidden=!objActive().some(objDone);{const n=species(),t=n+'/'+SP.filter(q=>!q.ss).length;if($('#dxc').textContent!==t)$('#dxc').textContent=t}{const ob=$('#objb'),a=objActive()[0];if(a==null||S.tut!==99)ob.hidden=true;else{ob.hidden=false;const[o,goal,f]=OBJ[a],v=Math.min(goal,f()),ok=v>=goal;ob.classList.toggle('done',ok);const t=ok?'¡Recoge tu premio!':`${o} · ${fmt(v)}/${fmt(goal)}`;if($('#objt').textContent!==t)$('#objt').textContent=t;$('#objp').style.width=v/goal*100+'%'}}incUI();{const t=$('#eggt');if(t&&!S.hatch){const e=S.inc.find(z=>z.id===+($('[data-act=skip]')||{dataset:{}}).dataset.id);if(e){if(e.done<=Date.now())openEggs([e]);else{t.textContent=tfmt((e.done-Date.now())/1000);const sb=$('[data-act=skip]'),c=skipCost(e);sb.dataset.cost=c;sb.innerHTML='Abrir ya · '+COIN+fmt(c)}}}}$('#cp').textContent='Parque: '+S.dn.length+'/'+cap()+' dinos';{const r=rateTot()*60,v=visitors(0);$('#rt').textContent=(r>0?'+'+fmt(Math.max(1,r))+' por minuto':'')+(v?` · ${v} visitantes`:'')}
@@ -1048,7 +1068,7 @@ function hud(){if(cDisp===null)cDisp=S.c;{const q=S.lv>=2&&seasonNow();$('#ssb')
 function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((a,b)=>a+b);let r=Math.random()*tot,ri=0;
  for(;ri<4;ri++){if(r<w[ri])break;r-=w[ri]}
  if(!p.ss){S.pity=(S.pity||0)+1;if(ri>=2)S.pity=0;else if(S.pity>=10){ri=2;S.pity=0}}
- let pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri&&(p.ss?SP[i].ss===p.ss:p.gold?SP[i].zo<=tierZ()&&!SP[i].ss:SP[i].zo==(p.z||0)&&!SP[i].ss));if(!pool.length)pool=SP.map((s,i)=>i).filter(i=>p.ss?SP[i].ss===p.ss:SP[i].zo==(p.z||0)&&!SP[i].ss);const q=Math.random();
+ let pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri&&(p.ss?SP[i].ss===p.ss:p.gold||p.gift?SP[i].zo<=tierZ()&&!SP[i].ss:SP[i].zo==(p.z||0)&&!SP[i].ss));if(!pool.length)pool=SP.map((s,i)=>i).filter(i=>p.ss?SP[i].ss===p.ss:SP[i].zo==(p.z||0)&&!SP[i].ss);const q=Math.random();
  return{sp:pool[Math.random()*pool.length|0],v:p.gold?(q<.3?3:q<.4?2:q<.5?1:0):q<.01?3:q<.03?2:q<.07?1:0,open:false,sold:false,nw:false}}
 function buy(i,free){const p=PACKS[i];if(!free&&S.c<pcost(p))return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
  if(!free)S.c-=pcost(p);const now=Date.now(),inst=free==='inst'||S.tut===2;
@@ -1110,9 +1130,9 @@ let sb=null,user=null,cloudReady=false,pending=null,lastCloud=0,cloudErr='',last
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pname=()=>S.name||('Dino '+parseInt(S.pid.slice(0,4),16)%10000);
 async function rpc(fn,body){const r=await fetch(`${SB_CFG.SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_CFG.SB_KEY,Authorization:'Bearer '+SB_CFG.SB_KEY},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function submitScore(force){const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}const sc=Math.floor(S.wearn||0);if(!force&&(sc===lastSub||sc<=0))return;
+async function submitScore(force){if(VISIT)return;const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}const sc=Math.floor(S.wearn||0);if(!force&&(sc===lastSub||sc<=0))return;
  try{await rpc('dv_submit_score',{p_player:S.pid,p_name:pname(),p_score:sc});lastSub=sc}catch(e){}}
-async function cloudSave(){if(!sb||!user||!cloudReady)return;save();
+async function cloudSave(){if(VISIT)return;if(!sb||!user||!cloudReady)return;save();
  try{const{error}=await sb.from('dv_saves').upsert({user_id:user.id,data:ser(),updated_at:new Date().toISOString()});if(error)throw error;lastCloud=Date.now();cloudErr=''}
  catch(e){cloudErr='No se pudo guardar en la nube. Lo intentaré otra vez.'}
  if(tab=='cuenta'&&!$('#ov').hidden)render()}
@@ -1135,7 +1155,9 @@ async function afterLogin(){cloudErr='';
    else{pending=r;tab='cuenta';render();$('#ov').hidden=false}}}
  catch(e){cloudErr='No se pudo leer tu partida de la nube.'}
  render()}
-function initCloud(){if(!window.supabase||!window.supabase.createClient)return;
+function initCloud(){if(!window.supabase||!window.supabase.createClient){if(VISIT)vbarUI('err');return}
+ if(VISIT){try{sb=window.supabase.createClient(SB_CFG.SB_URL,SB_CFG.SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})}catch(e){sb=null}loadVisit();return}
+ setTimeout(friendTick,3000);setInterval(friendTick,60000);
  try{sb=window.supabase.createClient(SB_CFG.SB_URL,SB_CFG.SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}})}catch(e){sb=null;return}
  sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||null;
   if(u&&(!user||user.id!==u.id)){user=u;setTimeout(afterLogin,0)}else if(!u){user=null;cloudReady=false;pending=null}
@@ -1199,7 +1221,7 @@ document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.s
 const need=L=>Math.round(50*L**1.3);
 if(!S.stt)S.stt={h:0,pet:0,sold:0};
 if(S.lv==null){S.lv=1;S.xp=0;let x=Object.keys(S.dex).length*20+(S.stt.h||0)*5;while(x>=need(S.lv)){x-=need(S.lv);S.lv++}S.xp=x}
-function addXP(n){if(!(n>0))return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;{const L=S.lv;UNL.filter(q=>q.lv===L).forEach(q=>setTimeout(()=>{nekoSay(q.m);render()},3000))}
+function addXP(n){if(!(n>0)||VISIT)return;S.xp+=n;let up=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=1;{const L=S.lv;UNL.filter(q=>q.lv===L).forEach(q=>setTimeout(()=>{nekoSay(q.m);render()},3000))}
   const c=Math.max(150*S.lv,Math.round(rateTot()*60*3));earnC(c);
   if(S.lv%5===0){const pi=Math.max(0,PACKS.findIndex(p=>p.z===tierZ()&&p.t===1));buy(pi,true)}
   {const L=S.lv,txt=`+${fmt(c)} monedas${L%5===0?' y un huevo':''}${ZONES.some(z=>z.lv===L)?' · ¡nuevos huevos en la Tienda!':''}`;setTimeout(()=>{levelBanner(L,txt);sfx('legend')},300)}}
@@ -1234,7 +1256,7 @@ let EV=null,evNext=window.NP_EVNOW?2:60;if(window.NP_EVNOW)Object.defineProperty
 const EVK0=[['meteoro',15],['huevo',20],['huellas',25],['fosil',30],['neko',10]];
 const evCoins=m=>Math.max(200,Math.round(rateTot()*60*m));
 function logEv(t){(S.log||(S.log=[])).unshift({t,d:Date.now()});S.log.length=Math.min(S.log.length,30)}
-function spawnEv(){const EVK=seasonNow()?EVK0.concat([['regalo',25]]):EVK0;let r=Math.random()*EVK.reduce((a,q)=>a+q[1],0),k='fosil';for(const[n,w]of EVK){if((r-=w)<0){k=n;break}}if(window.NP_EVK)k=window.NP_EVK;
+function spawnEv(){if(VISIT)return;const EVK=seasonNow()?EVK0.concat([['regalo',25]]):EVK0;let r=Math.random()*EVK.reduce((a,q)=>a+q[1],0),k='fosil';for(const[n,w]of EVK){if((r-=w)<0){k=n;break}}if(window.NP_EVK)k=window.NP_EVK;
  const x=.12+Math.random()*.76,d=.15+Math.random()*.75;EV={k,x,d,t:90,f:k==='meteoro'?1.2:0,dig:0,nx:-.05};
  if(k==='huellas'){EV.sx=x<.5?.95:.05}
  if(k==='neko'){EV.x=-.05;EV.d=.55}
@@ -1291,7 +1313,7 @@ async function moment(title,sub,dino){try{await document.fonts.load('700 60px "P
  <button class="btn g" data-act="share">Compartir</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" download="nekopark.png" href="${url}">Descargar</a><button class="btn" style="background:#8a8f7a;box-shadow:none" data-act="closemom">Cerrar</button></div></div>`}
 function pixCanvas(m,col){const c=document.createElement('canvas');c.width=m[0].length;c.height=m.length;const x=c.getContext('2d');m.forEach((r,j)=>[...r].forEach((ch,i)=>{if(col[ch]){x.fillStyle=col[ch];x.fillRect(i,j,1,1)}}));return c}
 async function shareMom(){if(!momBlob)return;const f=new File([momBlob],'nekopark.png',{type:'image/png'});
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'NekoPark',text:'Mira mi parque jurásico en NekoPark'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'NekoPark',text:'Mira mi parque jurásico en NekoPark'+(S.code?' '+parkLink():'')});return}}catch(e){if(e&&e.name==='AbortError')return}
  toast('Tu navegador no permite compartir directamente: usa Descargar')}
 /* ---------- temporada ---------- */
 const ssnId=()=>{const q=seasonNow();if(!q)return '';const d=nowDate();return q.id+'-'+(d.getMonth()===0?d.getFullYear()-1:d.getFullYear())};
@@ -1316,7 +1338,7 @@ function seasonUI(el){const q=seasonNow();if(!q){el.innerHTML='<div class="card"
 const DAYS=[{c:100},{c:200},{egg:0},{c:500},{egg:1},{c:1000},{egg:2}];
 const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayCoins=b=>Math.max(b,Math.round(rateTot()*60*b/20));
-function checkDaily(){if(S.tut!==99||S.hatch||!$('#wb').hidden||!$('#mom').hidden||!$('#modal').hidden||!$('#dly').hidden)return;const dl=S.daily||{last:'',streak:0};if(dl.last===today())return;
+function checkDaily(){if(VISIT)return;if(S.tut!==99||S.hatch||!$('#wb').hidden||!$('#mom').hidden||!$('#modal').hidden||!$('#dly').hidden)return;const dl=S.daily||{last:'',streak:0};if(dl.last===today())return;
  const st=(dl.streak||0)+1;dailyUI(st)}
 function dailyUI(st){const m=$("#dly"),cur=(st-1)%7;m.hidden=false;sel=null;info();
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="Recompensa diaria"><h2>Recompensa diaria</h2><p class="hint" style="margin:0">${st>1?`¡${st} días cuidando el parque! Tu racha nunca se pierde: si faltas, te espera aquí.`:'Cada día que entres recoges el siguiente premio. Si faltas, no pierdes nada.'}</p>
@@ -1333,6 +1355,8 @@ const UNL=[{lv:2,k:'mejoras',m:'¡Jefe, ya puedes comprar Mejoras! Están en la 
  {lv:4,k:'rank',m:'Se ha abierto el ranking semanal (en el Menú). ¡A ver quién gana más monedas esta semana!'},
  {lv:5,k:'vis',m:'¡Llegan los primeros visitantes! Pasean fuera de la valla y pagan monedas. Construye quioscos en Tienda › Decoración, al final de la lista.'},
  {lv:5,k:'paisaje',m:'¡Nuevos huevos de arena en la Tienda! Y ya puedes cambiar el paisaje del parque con el botón del mapa.'},
+ {lv:3,k:'expl',m:'¡Ha llegado Tina, la exploradora! Está en la entrada del parque: tócala (o el botón del sombrero) para mandarla de expedición. Vuelve con monedas y huevos.'},
+ {lv:3,k:'amigos',m:'¿Tienes amigos a los que les gusten los dinos? En Menú › Amigos puedes compartir tu parque: si te visitan y te dejan un regalo, los dos ganáis huevos.'},
  {lv:12,k:'z2',m:'¡Huevos de escarcha disponibles! Y un nuevo paisaje nevado en el mapa.'},{lv:20,k:'z3',m:'¡Huevos de magma disponibles y el paisaje del volcán! Esto se pone caliente.'}];
 const unl=k=>(S.lv||1)>=(UNL.find(q=>q.k===k)||{lv:0}).lv;
 const NQ=[];
@@ -1366,6 +1390,15 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  if(a=='tab'){if(DM){DM=false;dSel=null;decoUI();save()}tab=b.dataset.t;render();$('#ov').hidden=false;$('#panel').scrollTop=0;if(S.tut===1&&tab=='huevos')tutGo(2);tutUI()}
  else if(a=='closeov'){$('#ov').hidden=true;tutUI()}
  else if(a=='fs')fullscreen();
+ else if(a=='sharepark')sharePark(false);
+ else if(a=='copypark')sharePark(true);
+ else if(a=='gopark')location.href=location.pathname+'?parque='+b.dataset.c;
+ else if(a=='vgift')visitGift();
+ else if(a=='vhome')location.href=location.pathname;
+ else if(a=='vstart'){try{localStorage.setItem('np-ref',VISIT);if(VP)localStorage.setItem('np-refn',VP.name||'')}catch(e){}location.href=location.pathname}
+ else if(a=='vretry')loadVisit();
+ else if(a=='exgo')exSend(i);
+ else if(a=='exclaim')exClaim();
  else if(a=='login'){if(sb)sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(r=>{if(r.error)toast('No se pudo iniciar sesión')})}
  else if(a=='logout'){cloudSave().finally(()=>sb.auth.signOut().then(()=>{user=null;cloudReady=false;render();toast('Sesión cerrada. Tu partida sigue en este dispositivo')}))}
  else if(a=='savenow'){cloudSave().then(()=>toast(cloudErr||'Guardado en la nube'))}
@@ -1425,6 +1458,118 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
 async function fullscreen(){try{if(document.fullscreenElement){await document.exitFullscreen();return}
  await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch(x){}}catch(x){toast('Tu navegador no deja usar pantalla completa aquí')}}
 
+/* ---------- amigos: visitas, regalos e invitaciones ---------- */
+const GIFT_P=PACKS.findIndex(p=>p.gift),GOLD_P=PACKS.findIndex(p=>p.gold);
+let VP=null;
+const parkLink=()=>location.origin+location.pathname+'?parque='+S.code;
+async function codeOf(pid){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pid));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,10)}catch(e){return null}}
+const snapOf=st=>({dn:(st.dn||[]).slice(0,40).map(d=>({id:d.id,sp:d.sp,v:d.v,g:+(+d.g||0).toFixed(2),x:+(+d.x||.5).toFixed(3),d:+(+d.d||.5).toFixed(3),pe:d.pe??d.id%6,nm:String(d.nm||'').slice(0,16)})),
+ deco:{0:((st.deco||{})[0]||[]).slice(0,40).map(o=>({id:o.id,t:o.t,x:o.x,d:o.d}))},inst:{0:(st.inst||{})[0]||{}},z:st.z||0,dex:Object.keys(st.dex||{}).length});
+const pend=()=>{try{const j=JSON.parse(localStorage.getItem('np-pend'));return Array.isArray(j)?j:[]}catch(e){return[]}};
+const setPend=P=>{try{localStorage.setItem('np-pend',JSON.stringify(P.slice(-20)))}catch(e){}};
+function addFr(n,c){if(!c||!/^[0-9a-f]{10}$/.test(c)||c===S.code)return;S.fr=(S.fr||[]).filter(q=>q.c!==c);S.fr.unshift({n:String(n||'Paleontólogo').slice(0,16),c,t:Date.now()});S.fr.length=Math.min(S.fr.length,12)}
+/* huevos regalados: entran ya listos; si no caben, esperan en cola */
+function giveEggs(i){if(i<0)return false;if(S.inc.length+3>incCap()){(S.gq||(S.gq=[])).push(i);toast('La incubadora está llena: el regalo te espera hasta que hagas sitio');save();return false}
+ const p=PACKS[i],now=Date.now();for(let k=0;k<3;k++){const e=roll(p);S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,st:now,done:now})}sfx('buy');save();incUI();return true}
+function processGQ(){while(S.gq&&S.gq.length&&S.inc.length+3<=incCap()){giveEggs(S.gq.shift());toast('¡Ha llegado a la incubadora un huevo que te estaba esperando!')}}
+function processPend(){const P=pend();if(!P.length)return;setPend([]);
+ for(const q of P){if(q.k==='amigo')addFr(q.n,q.c);else if(q.k==='visita'){giveEggs(GIFT_P);nekoSay(`Por visitar el parque de ${esc(q.n||'tu amigo')} y dejarle un regalo, tú también te llevas un huevo de amistad. ¡Ya está en la incubadora!`);logEv('Huevo de amistad por visitar a '+(q.n||'un amigo'))}}save()}
+async function publishPark(){if(!sb||VISIT)return false;try{const{data,error}=await sb.rpc('dv_publish_park',{p_player:S.pid,p_name:S.name||'',p_lv:S.lv||1,p_snap:snapOf(S)});if(error)throw error;if(data)S.code=data;S.pubT=Date.now();save();return true}catch(e){return false}}
+function gotGifts(G){const vis=[],inv=[];const td=today();if(!S.gd||S.gd.d!==td)S.gd={d:td,n:0};
+ for(const g of G){addFr(g.name,g.code);if(g.kind==='invita'){S.fi=(S.fi||0)+1;giveEggs(GOLD_P);inv.push(g.name)}else{S.fv=(S.fv||0)+1;if(S.gd.n<5){S.gd.n++;giveEggs(GIFT_P)}else earnC(evCoins(5));vis.push(g.name)}}
+ const L=a=>a.length===1?esc(a[0]):a.slice(0,-1).map(esc).join(', ')+' y '+esc(a[a.length-1]);
+ if(vis.length){nekoSay(vis.length===1?`¡${L(vis)} ha visitado tu parque y te ha dejado un regalo! Tienes un huevo de amistad en la incubadora.`:`¡${vis.length} amigos han visitado tu parque: ${L(vis)}! Te han dejado huevos de amistad.`);logEv(`Visitas de amigos: ${vis.join(', ')}`)}
+ if(inv.length){nekoSay(`¡${L(inv)} empezó a jugar con tu invitación y ya ha llegado al nivel 5! Te llevas un huevo dorado.`);logEv('Huevo dorado por invitar a '+inv.join(', '))}
+ sfx('legend');save();if(tab==='amigos'&&!$('#ov').hidden)render()}
+let ftBusy=false;
+async function friendTick(){if(VISIT||ftBusy)return;ftBusy=true;try{processPend();processGQ();if(!S.code)S.code=await codeOf(S.pid);if(!sb)return;
+ if(S.lv>=2&&(!S.pubT||Date.now()-S.pubT>9e5))await publishPark();
+ if(S.pubT){const{data,error}=await sb.rpc('dv_claim_gifts',{p_player:S.pid});if(!error&&Array.isArray(data)&&data.length)gotGifts(data)}
+ if(S.ref&&!S.refd&&S.lv>=5){const{data,error}=await sb.rpc('dv_ref_done',{p_player:S.pid,p_name:S.name||'',p_ref:S.ref});
+  if(!error){S.refd=1;if(data){giveEggs(GOLD_P);sfx('legend');nekoSay(`¡Nivel 5! Como viniste invitado por ${esc(S.refn||'un amigo')}, los dos recibís un huevo dorado. El tuyo ya está en la incubadora.`);logEv('Huevo dorado por aceptar una invitación')}save()}}
+ }catch(e){}finally{ftBusy=false}}
+async function sharePark(copy){if(!sb){toast('Necesitas conexión a internet para compartir tu parque');return}
+ if(!(await publishPark())){toast('No se pudo publicar tu parque. Revisa tu conexión');return}
+ const url=parkLink(),txt='¡Visita mi parque jurásico en NekoPark! Si me dejas un regalo, tú también te llevas un huevo.';
+ if(tab==='amigos')render();
+ if(!copy&&navigator.share){try{await navigator.share({title:'NekoPark',text:txt,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(txt+' '+url);toast('Enlace copiado: pégalo donde quieras')}catch(e){const i=$('#plink');if(i){i.focus();i.select()}toast('Copia el enlace de la caja')}}
+function friendsUI(el){const fr=S.fr||[];
+ el.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">Invita a tus amigos</h3>
+ <p class="muted" style="margin:0 0 6px">Comparte el enlace de tu parque. Cuando un amigo lo visita y te deja un regalo, <b>los dos recibís un huevo de amistad</b> (uno al día por amigo).</p>
+ <p class="muted" style="margin:0 0 10px">Si alguien empieza a jugar con tu enlace y llega al nivel 5, <b>los dos ganáis un huevo dorado</b>.</p>
+ <div class="field"><button class="btn g" data-act="sharepark">Compartir mi parque</button><button class="btn s" data-act="copypark">Copiar enlace</button></div>
+ ${S.code&&S.pubT?`<input id="plink" class="plink" readonly value="${esc(parkLink())}" aria-label="Enlace de tu parque" onclick="this.select()">`:''}
+ <p class="hint" style="margin:8px 0 0">Visitas recibidas: <b>${S.fv||0}</b> · Amigos que empezaron con tu enlace: <b>${S.fi||0}</b></p></div>
+ ${S.ref&&!S.refd?`<div class="card" style="background:#fff1b8!important"><b>Vienes invitado por ${esc(S.refn||'un amigo')}</b><p class="muted" style="margin:4px 0 0">Cuando llegues al nivel 5 los dos recibiréis un huevo dorado. ${S.lv<5?`Te faltan ${5-S.lv} nivel${5-S.lv>1?'es':''}.`:''}</p></div>`:''}
+ <div class="card"><form class="field" id="nf2" style="margin:0"><label for="nm2" style="font-weight:700">Tu nombre</label><input id="nm2" maxlength="16" autocomplete="nickname" placeholder="Tu nombre" value="${esc(S.name)}"><button class="btn s">Guardar</button></form><p class="hint" style="margin:6px 0 0">Es el que ven tus amigos al visitarte.</p></div>
+ <div class="card"><h3 style="margin:0 0 6px">Parques de amigos</h3>${fr.length?`<ul class="frl">${fr.map(q=>`<li><span><b>${esc(q.n)}</b></span><button class="btn s" data-act="gopark" data-c="${q.c}">Visitar</button></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Aquí aparecerán los amigos que te visiten y los parques que visites. ¡Comparte tu enlace para empezar!</p>'}</div>`;
+ $('#nf2').addEventListener('submit',e=>{e.preventDefault();const v=$('#nm2').value.trim().slice(0,16);if(v.length<2){toast('El nombre necesita al menos 2 letras');return}S.name=v;S.pubT=0;save();friendTick();toast('Nombre guardado')})}
+/* modo visita: el parque de otro jugador, solo para mirar */
+function vbarUI(st,msg){const el=$('#vbar');if(!el)return;el.hidden=false;
+ const home=OWN?'<button class="btn s" data-act="vhome">Volver a mi parque</button>':'<button class="btn s g" data-act="vstart">Crear mi parque gratis</button>';
+ if(st==='load'){el.innerHTML='<p>Cargando el parque…</p>';return}
+ if(st==='err'){el.innerHTML=`<p>No se pudo cargar el parque. Revisa tu conexión.</p><button class="btn s" data-act="vretry">Reintentar</button>${home}`;return}
+ if(st==='none'){el.innerHTML=`<p>Este parque no existe o todavía no está abierto a visitas.</p>${home}`;return}
+ const n=esc(VP.name||'Paleontólogo');
+ el.innerHTML=`<p><b>Parque de ${n}</b> · Nivel ${VP.lv} · ${S.dn.length} dinos</p>${msg?`<p class="vmsg">${msg}</p>`:''}
+ ${VP.self?'<p class="vmsg">¡Este es tu parque! Así lo ven tus amigos.</p>':OWN?(msg?'':`<button class="btn g" id="vgb" data-act="vgift">Dejar un regalo</button>`):`<p class="vmsg">${n} te invita a NekoPark. Crea tu parque y, cuando llegues al nivel 5, los dos ganaréis un huevo dorado.</p>`}${home}`}
+async function loadVisit(){vbarUI('load');if(!sb){vbarUI('err');return}
+ try{const{data,error}=await sb.rpc('dv_get_park',{p_code:VISIT});if(error)throw error;if(!data){vbarUI('none');return}
+  VP=data;const sn=data.snap||{},cl=(v,a)=>Math.max(a,Math.min(1-a,+v||.5));
+  S.dn=(sn.dn||[]).filter(d=>d&&SP[d.sp]&&VAR[d.v]).map((d,k)=>prep({id:+d.id||k+1,sp:d.sp,v:d.v,g:Math.max(0,Math.min(1,+d.g||0)),x:cl(d.x,.04),d:cl(d.d,0),pe:(+d.pe||0)%6,nm:String(d.nm||'').slice(0,16),mu:0,fr:0,zm:0}));
+  S.deco={0:((sn.deco||{})[0]||[]).filter(o=>o&&DECOS.some(q=>q.id===o.t)).map((o,k)=>({id:+o.id||1e4+k,t:o.t,x:cl(o.x,.02),d:cl(o.d,0),pr:0}))};
+  {const si=(sn.inst&&typeof sn.inst[0]==='object'&&sn.inst[0])||{};S.inst={0:Object.fromEntries(INST.map(q=>[q.id,Math.max(0,Math.min(5,+si[q.id]||0))]))}}S.z=ZONES[sn.z]?sn.z:0;S.zn=[S.z];S.lv=data.lv||1;
+  if(OWN&&OWN.pid)VP.self=(await codeOf(OWN.pid))===VISIT;
+  if(!OWN){try{localStorage.setItem('np-refn',String(VP.name||'').slice(0,16))}catch(e){}}
+  VIS=[];resize();vbarUI('ok')}catch(e){vbarUI('err')}}
+async function visitGift(){if(!OWN||!sb||!VP)return;const b=$('#vgb');if(b)b.disabled=true;
+ try{const{data,error}=await sb.rpc('dv_visit',{p_player:OWN.pid,p_name:OWN.name||'',p_host:VISIT});if(error)throw error;
+  const P=pend();P.push({k:'amigo',n:VP.name,c:VISIT});if(data)P.push({k:'visita',n:VP.name});setPend(P);
+  sb.rpc('dv_publish_park',{p_player:OWN.pid,p_name:OWN.name||'',p_lv:OWN.lv||1,p_snap:snapOf(OWN)}).then(()=>{},()=>{});
+  if(data){sfx('legend');vib(30);vbarUI('ok',`¡Le has dejado un regalo a ${esc(VP.name)}! Tú también recibes un huevo de amistad: lo encontrarás al volver a tu parque.`)}
+  else vbarUI('ok','Hoy ya le has dejado un regalo. ¡Vuelve mañana!')}catch(e){if(b)b.disabled=false;toast('No se pudo dejar el regalo. Revisa tu conexión')}}
+
+/* ---------- Tina, la exploradora: expediciones ---------- */
+const EXP=[{n:'Paseo por el bosque',d:'Un paseo corto entre helechos gigantes.',s:1800,m:20,egg:.3,t:0},
+ {n:'Expedición al cañón',d:'Barrancos, cuevas y nidos escondidos.',s:7200,m:60,egg:1,t:0},
+ {n:'Gran travesía',d:'Una noche entera más allá del volcán.',s:28800,m:180,egg:1,t:1,gold:.06}];
+const EXS=['Tina cruzó un río subida al lomo de un saurópodo dormido.','Se perdió en una cueva y salió siguiendo el eco de un parasaurio.','Encontró un nido escondido entre helechos gigantes.',
+ 'Un pterosaurio le robó el sombrero… y se lo devolvió con un regalo.','Siguió unas huellas enormes hasta un claro lleno de fósiles.','Acampó junto a un géiser y despertó rodeada de dinos curiosos.',
+ 'Cambió su bocadillo por un mapa a un explorador muy raro.','Escaló un acantilado y vio el parque entero desde arriba.','Neko la acompañó a escondidas y no paró de quejarse del barro.',
+ 'Descubrió una cascada de agua templada perfecta para dinos.','Desenterró una mandíbula fósil más grande que ella.','Se hizo amiga de una manada de gallimimus muy cotillas.'];
+const TINA=['...HHH...','..HNNNH..','.HHHHHHH.','...SSS...','...SES...','...SSS...','.PKKKKK..','SPKKKKKS.','SPKKKKKS.','..GGGGG..','..S...S..','..S...S..','.OO...OO.'];
+const TC={H:'#e8c878',N:'#6b3f1c',S:'#f1c27d',E:'#2b1a0e',K:'#c9a86a',P:'#8a5a2b',G:'#4f7a3a',O:'#4a2a12'},TX=.56;
+let EXR=null;
+const exOn=()=>!VISIT&&(S.lv||1)>=3;
+const exS=()=>S.ex||(S.ex={lv:1,n:0,go:null});
+const exAway=()=>{const g=exS().go;return !!(g&&g.done>Date.now())};
+const tierPack=t=>PACKS.findIndex(p=>!p.ss&&!p.gold&&!p.gift&&p.z===tierZ()&&p.t===t);
+function exSend(i){const ex=exS(),q=EXP[i];if(ex.go||!exOn()||!q)return;const b=1+.15*(ex.lv-1);
+ const L={c:evCoins(q.m*b),eggs:[],st:Math.random()*EXS.length|0};if(Math.random()<q.egg)L.eggs.push(tierPack(q.t));if(q.gold&&Math.random()<q.gold*(ex.lv>=5?2:1))L.eggs.push(GOLD_P);
+ const now=Date.now();ex.go={i,st:now,done:now+q.s*1000,l:L};sfx('buy');vib(15);save();render();toast('¡Tina sale de expedición! Vuelve en '+(q.s<3600?q.s/60+' min':q.s/3600+' h'))}
+function exClaim(){const ex=exS(),g=ex.go;if(!g||g.done>Date.now())return;const q=EXP[g.i]||EXP[0],L=g.l||{c:0,eggs:[],st:0};ex.go=null;
+ earnC(L.c);(L.eggs||[]).forEach(p=>giveEggs(p));addXP(25*(g.i+1));ex.n++;S.stt=S.stt||{};S.stt.exp=(S.stt.exp||0)+1;let up=0;if(ex.lv<10&&ex.n>=3*ex.lv){ex.lv++;up=1}
+ EXR={q,L,up};sfx('legend');vib(30);logEv('Tina volvió de: '+q.n);save();render()}
+function exUI(el){const ex=exS(),g=ex.go,now=Date.now();
+ let h=`<div class="card exh">${pix(TINA,TC,48)}<div><h3 style="margin:0">Tina, la exploradora · Nivel ${ex.lv}</h3><p class="muted" style="margin:2px 0 0">${ex.n} ${ex.n===1?'expedición':'expediciones'}.${ex.lv<10?` Sube de nivel en ${3*ex.lv-ex.n} más.`:''} Cada nivel trae un 15% más de monedas${ex.lv<5?'; al nivel 5, más suerte con los huevos dorados':''}.</p></div></div>`;
+ if(EXR){const{q,L,up}=EXR;EXR=null;const eg=(L.eggs||[]).filter(p=>p>=0);
+  h+=`<div class="card exr"><h3 style="margin:0 0 4px">¡Tina ha vuelto de «${q.n}»!</h3><p style="margin:0 0 8px">${EXS[L.st]||EXS[0]}</p>
+  <ul class="wbl"><li><span class="wi">${COIN}</span><span><b>${fmt(L.c)}</b> monedas</span></li>${eg.map(p=>`<li><span class="wi">${egg(PACKS[p].e,PACKS[p].p,28)}</span><span>${PACKS[p].n} (3 huevos, ya en la incubadora)</span></li>`).join('')}${up?`<li><span class="wi">★</span><span>¡Tina sube al nivel ${ex.lv}!</span></li>`:''}</ul></div>`}
+ if(g&&g.done<=now)h+=`<div class="card" style="background:#fff1b8!important"><div class="head"><div><h3 style="margin:0">Tina ha vuelto de «${(EXP[g.i]||EXP[0]).n}»</h3><p class="muted" style="margin:2px 0 0">Trae la mochila llena.</p></div><button class="btn g" data-act="exclaim">Ver el botín</button></div></div>`;
+ else if(g){const q=EXP[g.i]||EXP[0];h+=`<div class="card"><h3 style="margin:0">De expedición: ${q.n}</h3><p class="muted" style="margin:2px 0 8px">Vuelve en <b id="exr">${tfmt((g.done-now)/1000)}</b>. Puedes cerrar el juego: te esperará con el botín.</p><div class="bar"><i id="exbar" style="width:${Math.min(100,(now-g.st)/(g.done-g.st)*100)}%"></i></div></div>`}
+ else h+=EXP.map((q,i)=>`<div class="card up"><div><h3>${q.n} · ${q.s<3600?q.s/60+' min':q.s/3600+' h'}</h3><p>${q.d} Trae ${fmt(evCoins(q.m*(1+.15*(ex.lv-1))))} monedas${q.egg>=1?' y un huevo seguro':' y a veces un huevo'}${q.gold?', y quizá un huevo dorado':''}.</p></div><button class="btn s g" data-act="exgo" data-i="${i}">Enviar</button></div>`).join('');
+ el.innerHTML=h}
+function exTick(){const b=$('#exb');if(!b)return;const on=exOn();b.hidden=!on;if(!on)return;const g=exS().go,rd=!!(g&&g.done<=Date.now());$('#exd').hidden=!rd;
+ if(tab==='expl'&&!$('#ov').hidden&&g){const r=$('#exr');if(r){if(g.done<=Date.now())render();else{r.textContent=tfmt((g.done-Date.now())/1000);const br=$('#exbar');if(br)br.style.width=Math.min(100,(Date.now()-g.st)/(g.done-g.st)*100)+'%'}}}}
+function drawTina(c){const g=exS().go;if(g&&g.done>Date.now())return;const x0=Math.round(TX*LW)-4,y0=Math.round(LH*.958)-13;
+ c.fillStyle='rgba(30,40,20,.25)';c.fillRect(x0+1,y0+13,8,1);
+ for(let y=0;y<TINA.length;y++){const row=TINA[y];for(let x=0;x<row.length;x++){const col=TC[row[x]];if(col){c.fillStyle=col;c.fillRect(x0+x,y0+y,1,1)}}}
+ if(g)drawEmo(c,'!',x0+4,y0-2-(Math.floor(T*3)%2))}
+/* mensajes de bienvenida a las novedades para partidas que ya habían pasado el nivel 3 */
+if(!VISIT&&S.lv>=3&&!S.nov1){S.nov1=1;nekoSay(UNL.find(q=>q.k==='expl').m);nekoSay(UNL.find(q=>q.k==='amigos').m)}
+if(!VISIT&&S.ref&&!S.refIntro){S.refIntro=1;nekoSay(`¡Bienvenido! Vienes invitado por ${esc(S.refn||'un amigo')}. Cuando llegues al nivel 5, los dos recibiréis un huevo dorado.`)}
+
 /* ---------- arranque ---------- */
 const away=(Date.now()-(S.t||Date.now()))/1000;
 if(away>60&&S.dn.length){const a=Math.min(away,28800),c0=S.c,kids=S.dn.filter(d=>d.g<1).map(d=>d.id);grow(a);income(a);const g=S.c-c0,grown=S.dn.filter(d=>kids.includes(d.id)&&d.g>=1).length;
@@ -1438,7 +1583,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">¡A jugar!</button></div>`}
 if(window.NP_SIM)window.__np={get S(){return S},upCost,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
-setInterval(()=>{hud();toysUI();$('#toys').hidden=S.tut!==99||DM},400);setInterval(save,5000);
+setInterval(()=>{hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick()},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
 window.addEventListener('load',()=>{initCloud();setTimeout(()=>submitScore(false),4000);
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})});
