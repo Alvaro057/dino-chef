@@ -1361,7 +1361,7 @@ function drawEmo(c,k,x,y){const[m,col]=EMO[k],w=m[0].length,h=m.length,bw=w+4,bh
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(m[j][i]==='X')c.fillRect(bx+2+i,by+2+j,1,1)}
 let last=performance.now();
 function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.05);last=now;T+=dt;grow(rdt);income(rdt);{if(cDisp===null)cDisp=S.c;const d0=S.c-cDisp;cDisp=Math.abs(d0)<1?S.c:cDisp+d0*Math.min(1,dt*7);const t0=fmt(cDisp);const el=$('#cn');if(el.textContent!==t0)el.textContent=t0}
- const c=cx,k=LW/W,ky=LH/H;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;if(!BG)resize();bg(T);
+ const c=cx,k=LW/W,ky=LH/H;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;if(!BG)resize();bg(T);drawBuildings(c);
  const list=S.dn.concat(S.deco[0]||[]).sort((a,b)=>((a.t?0:SP[a.sp].a=='flyer')-(b.t?0:SP[b.sp].a=='flyer'))||a.d-b.d);
  for(const d of list){if(d.t){const q=decoPos(d),o=decoSpr(d.t,q.s*k),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);
    if(DM&&dSel===d){c.fillStyle='#ffffff';const rx=Math.round(30*q.s*k)+3,ry=Math.max(2,Math.round(6*q.s*ky));for(let i=0;i<40;i+=2){const a=i/40*PI*2+T;c.fillRect(qx+Math.round(Math.cos(a)*rx),qy+Math.round(Math.sin(a)*ry),1,1)}}
@@ -1406,6 +1406,7 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rt=ROT.
  if(DM){let hit=null,bs=-1;for(const o of S.deco[0]||[]){const q=decoPos(o);if(Math.abs(x-q.x)<Math.max(28,45*q.s)&&y<q.y+12&&y>q.y-Math.max(40,90*q.s)&&o.d>bs){bs=o.d;hit=o}}
   dSel=hit;dDrag=hit?{o:hit,rt}:null;decoUI();return}
  if(EV){const q=evPos();if(Math.hypot(x-q.x,y-(q.y-12))<44){evTap();return}}
+ if(!VISIT&&!DM&&bldHit(x,y))return;
  if(!VISIT&&exOn()&&!exAway()){const tx=TX*W,ty=H*.958;if(Math.abs(x-tx)<26&&y>ty-70&&y<ty+14){tab='expl';render();$('#ov').hidden=false;return}}
  if(y>H*.9){const p=VIS.find(q=>Math.abs(q.x*W-x)<22);if(p){const d=S.dn[Math.random()*S.dn.length|0];toast('Visitante: «'+VCOM[Math.random()*VCOM.length|0].replace('{d}',d?SP[d.sp].n:'dinosaurio')+'»');p.st=2;return}}
  for(const d of S.dn){const p=wpos(d),cy=p.y-(p.fly?45:38)*p.s,rr=Math.max(36,48*p.s);if(Math.hypot(x-p.x,y-cy)<rr){const sc=(p.fly?2:0)+d.d;if(sc>bs){bs=sc;best=d;bp=p}}}
@@ -2185,6 +2186,44 @@ function chapTick(){if(VISIT||!S.chq||!S.chq.length||S.tut!==99||S.hatch||!$('#o
   <div class="nrw" style="animation-delay:${.3+c.l.length*.45}s"><span class="li">${COIN}<b>${fmt(r)}</b></span>${c.gold?`<span class="li">${egg('#ffd43b','#e8a400',22)}<b>×3</b></span>`:''}<button class="btn g" data-act="chapok">¡Seguir investigando!</button></div></div></div>`;sfx('daily')}
 function chapOk(){const k=(S.chq||[]).shift();$('#chap').hidden=true;if(!k)return;const c=CHAP[k];earnC(evCoins(c.m));if(c.gold)giveEggs(GOLD_P);logEv(c.t);sfx('coin');save();
  if(k==='fin')setTimeout(()=>moment(`¡${S.pn||'He'} completó el Libro de las Especies!`,'Diploma de investigación · NekoPark',S.dn.find(d=>d.pipo)||null),500)}
+
+/* ---------- edificios del valle que evolucionan ---------- */
+const labStage=()=>!unl('lab')?0:(S.up[8]||0)>=5||SP.filter((q,i)=>q.ss==='hib'&&hasSp(i)).length>=7?3:((S.stt&&S.stt.lab)||0)>=10||(S.up[8]||0)>=3?2:1;
+const campStage=()=>{const l=exS().lv;return l>=10?3:l>=6?2:l>=3?1:0};
+const gateStage=()=>S.lv>=20?3:S.lv>=12?2:S.lv>=5?1:0;
+const BPOS={lab:[.09,.5],camp:[.85,.47],gate:[.34,1]};
+function drawBuildings(c){if(VISIT&&!S.dn.length)return;const R=(bx,by)=>(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(bx+x,by+y,w,h)},tri=(r,col,x,y,w,h)=>{for(let i=0;i<h;i++){const ww=Math.max(1,Math.round(w*(i+1)/h));r(col,x-(ww>>1),y+i,ww,1)}};
+ // cabaña / laboratorio de Ámbar
+ {const st=labStage(),bx=Math.round(BPOS.lab[0]*LW),by=Math.round(BPOS.lab[1]*LH),r=R(bx,by);
+  r('rgba(30,60,20,.25)',-15,0,30,2);
+  if(st===0){r('#5a3a20',-11,-7,22,7);r('#7a5230',-11,-7,4,7);r('#7a5230',3,-9,8,9);r('#3a2414',-6,-5,4,5);r('#8a3a1a',-12,-10,9,2);r('#8a3a1a',4,-12,9,2);r('#4f8a32',-13,-2,5,2);r('#4f8a32',9,-3,4,3)}
+  else if(st===1){r('#3a2414',-12,-13,24,13);r('#a0703a',-11,-12,22,12);for(let i=0;i<12;i+=3)r('#8a5a2b',-11,-12+i,22,1);tri(r,'#8a3a1a',0,-20,28,8);r('#3a2414',-2,-7,5,7);r('#8fdbe8',5,-10,4,3);r('#6a5a50',6,-22,3,7);r('#69db7c',-8,-10,3,3);r('#ffffff',-7,-11,1,1);
+   for(let k=0;k<3;k++){const ph=(T*.5+k/3)%1;c.fillStyle=`rgba(230,230,230,${.8-ph*.8})`;c.fillRect(bx+7+Math.round(Math.sin(T+k)*2+ph*3),by-24-Math.round(ph*14),2+Math.round(ph*2),2+Math.round(ph*2))}}
+  else{r('#3a2414',-14,-15,28,15);r('#9c9a88',-13,-14,26,14);for(let i=0;i<14;i+=4){r('#77766a',-13,-14+i,26,1);r('#77766a',-13+((i/4)%2?4:9),-13+i,1,3)}
+   for(let i=0;i<7;i++){const w=16-2*i;r('#3a2414',-(w>>1)-1,-15-i-1,w+2,1);r(i<5?'#a5d8ff':'#d0ebff',-(w>>1),-15-i,w,1)}
+   const g=.5+.5*Math.sin(T*3);c.fillStyle=`rgba(105,219,124,${.35+g*.5})`;c.fillRect(bx-4,by-19,8,4);r('#3a2414',-2,-7,5,7);r('#ffd43b',6,-10,3,3);r('#ffd43b',-10,-10,3,3);
+   if(st===3){r('#3a2414',13,-27,8,27);r('#77766a',14,-26,6,26);r('#5c5f66',16,-33,2,7);const p=.5+.5*Math.sin(T*4);c.fillStyle=`rgba(177,151,252,${.6+p*.4})`;c.fillRect(bx+14,by-37,6,5);c.fillStyle=`rgba(229,219,255,${p*.6})`;c.fillRect(bx+13,by-38,8,7)}}}
+ // campamento de Tina
+ {const st=campStage(),away=exAway(),bx=Math.round(BPOS.camp[0]*LW),by=Math.round(BPOS.camp[1]*LH),r=R(bx,by);if(!exOn())return drawGate(c,R);
+  r('rgba(30,60,20,.25)',-14,0,28,2);
+  const fire=x=>{r('#5a3a20',x-3,-1,6,1);const f=Math.sin(T*12)>0;r(f?'#ffd43b':'#ff8a3d',x-1,-4,2,3);r(f?'#ff6b2c':'#ffd43b',x-2,-2,4,1)};
+  if(st===0){tri(r,'#3a2414',0,-12,20,12);tri(r,'#e8590c',0,-11,17,11);tri(r,'#3a2414',0,-6,5,6)}
+  else if(st===1){tri(r,'#3a2414',-2,-15,24,15);tri(r,'#2f9e44',-2,-14,21,14);tri(r,'#1b6b2c',-2,-7,6,7);if(!away)fire(12)}
+  else{r('#3a2414',-12,-12,22,12);r('#a0703a',-11,-11,20,11);tri(r,'#5a3a20',-1,-18,26,7);r('#3a2414',-4,-7,5,7);r('#8fdbe8',3,-9,3,3);r('#7a5230',12,-22,1,22);
+   const fw=Math.round(Math.sin(T*5)*1);r('#e03131',13,-22+fw,6,3);r('#ffffff',13,-21+fw,2,1);if(!away)fire(18);
+   if(st===3){r('#3a2414',-22,-30,10,1);r('#7a5230',-21,-30,1,30);r('#7a5230',-14,-30,1,30);r('#a0703a',-22,-31,10,3);for(let i=0;i<26;i+=6)r('#7a5230',-21,-28+i,8,1);tri(r,'#c92a2a',-17,-37,12,6)}}}
+ drawGate(c,R)}
+function drawGate(c,R){const st=gateStage(),bx=Math.round(BPOS.gate[0]*LW),by=LH-1,r=R(bx,by),h=Math.round(LH*.1);
+ if(st===0){r('#5a3a20',-1,-h+2,2,h-2);r('#3a2414',-9,-h-3,18,7);r('#c89060',-8,-h-2,16,5);r('#5a3a20',-5,-h,10,1)}
+ else{const pc=st===1?'#7a5230':st===2?'#9c9a88':'#e8a400',tc=st===1?'#a0703a':st===2?'#c9c6b4':'#ffd43b',w=16;
+  r('#3a2414',-w-1,-h-1,4,h+1);r('#3a2414',w-3,-h-1,4,h+1);r(pc,-w,-h,2,h);r(pc,w-2,-h,2,h);
+  r('#3a2414',-w-3,-h-6,2*w+6,7);r(tc,-w-2,-h-5,2*w+4,5);r('#3a2414',-8,-h-4,16,1);r('#3a2414',-6,-h-2,12,1);
+  if(st>=2){r(pc,-w-1,-h-8,3,3);r(pc,w-2,-h-8,3,3)}
+  if(st===3){const fw=Math.round(Math.sin(T*4));r('#e03131',-w,-h+1+fw,2,5);r('#1c7ed6',w-2,-h+1-fw,2,5)}
+  for(let k=0;k<Math.min(5,S.reb||0);k++){r('#3a2414',-5+k*3-1,-h-10,3,3);r('#ffd43b',-5+k*3,-h-9,1,1)}}}
+function bldHit(x,y){const lx=BPOS.lab[0]*W,ly=BPOS.lab[1]*H,cx2=BPOS.camp[0]*W,cy2=BPOS.camp[1]*H,sx=W/LW;
+ if(Math.abs(x-lx)<20*sx&&y<ly+4*sx&&y>ly-26*sx){if(unl('lab')){tab='lab';render();$('#ov').hidden=false}else toast('La cabaña de Ámbar está en ruinas. Se arregla en el nivel 6');return true}
+ if(exOn()&&Math.abs(x-cx2)<18*sx&&y<cy2+4*sx&&y>cy2-24*sx){tab='expl';render();$('#ov').hidden=false;return true}return false}
 
 /* ---------- Pipo, tu cría compañera ---------- */
 let TAP=null;
