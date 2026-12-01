@@ -23,7 +23,14 @@ with sync_playwright() as p:
     sc = r[2] / 450; ex = max(0, min(1000, r[3] / sc) - 800) * .5
     tap = lambda x, y: pg.mouse.click(r[0] + x * sc, r[1] + (y + ex) * sc)
     # Tutorial del día 1
-    pg.click('#bPlay', force=True); pg.wait_for_timeout(1500)
+    pg.click('#bPlay', force=True); pg.wait_for_timeout(800)
+    # Introducción en viñetas (primera vez)
+    for i in range(6):
+        if not pg.is_visible('#story'): break
+        pg.wait_for_timeout(700)
+        if len(sys.argv) > 3: pg.screenshot(path=f'{sys.argv[3]}/story{i}.png')
+        pg.click('#stNext', force=True)
+    pg.wait_for_timeout(1500)
     tap(62, 722); pg.wait_for_timeout(3400); tap(62, 575); pg.wait_for_timeout(500); tap(135, 440); pg.wait_for_timeout(3000)
     tap(172, 722); pg.wait_for_timeout(500); tap(135, 440); pg.wait_for_timeout(1500)
     # Pantallas con progreso avanzado
