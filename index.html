@@ -934,6 +934,8 @@ body:has(#ov.side:not([hidden])) .bnm{opacity:0}
 .ov.lite.ch #panel h2,.ov.lite.ch #panel h3{color:#fff!important}
 .ov.lite.ch #panel .lbg :is(h2,h3),.ov.lite.ch #panel h2.lbg,.ov.lite.ch #panel h3.lbg{color:#2b1a0e!important}
 .ov.lite.ch #panel .lbg .dbg :is(h2,h3){color:#fff!important}
+.ov.lite.ch .dbg .lbg,.ov.lite.ch .lbg.lbg,.ov.lite.ch .dbg .lbg :is(b,small,span,p,div){color:#2b1a0e!important;text-shadow:none!important}
+.ov.lite.ch .x3{color:#2b1a0e!important;text-shadow:none!important}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -1422,7 +1424,7 @@ function thumb(cv,i,v,sil){const w=+cv.dataset.w||64,h=+cv.dataset.h||54,lw=Math
  cv.width=lw;cv.height=lh;cv.style.width=w+'px';cv.style.height=h+'px';
  const c=cv.getContext('2d'),sp=SP[i],fly=sp.a=='flyer',tall=sp.a=='sauropod'?106:fly?60:88,k=Math.min(lw/136,lh/tall)*.95,o=sprite(i,v,k,1,false,0,sil?'#2c3a2b':false);
  c.imageSmoothingEnabled=false;c.drawImage(o.c,Math.round(lw*.5+(fly?-8:14)*k-o.ox),Math.round((fly?lh/2+45*k:lh*.95)-o.oy))}
-const fillThumbs=root=>{root.querySelectorAll('canvas[data-sp]').forEach(c=>thumb(c,+c.dataset.sp,+c.dataset.v,c.dataset.sil=='1'));root.querySelectorAll('.xpz canvas[data-deco],.stc canvas[data-deco]').forEach(cn=>{const w=+cn.dataset.w,h=+cn.dataset.h,lw=w>>1,lh=h>>1;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,cn.closest('.stc')?.95:.32,!!cn.closest('.stc'));x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-2-o.oy))})};
+const fillThumbs=root=>{root.querySelectorAll('canvas[data-sp]').forEach(c=>thumb(c,+c.dataset.sp,+c.dataset.v,c.dataset.sil=='1'));root.querySelectorAll('.xpz canvas[data-deco],.stc canvas[data-deco]').forEach(cn=>{const w=+cn.dataset.w,h=+cn.dataset.h,lw=w>>1,lh=h>>1;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),st2=!!cn.closest('.stc'),o=st2&&HERO[cn.dataset.deco]?(()=>{const t0=heroSpr(cn.dataset.deco,1),f=Math.min((lw-4)/t0.c.width,(lh-4)/t0.c.height);return heroSpr(cn.dataset.deco,Math.max(.3,f))})():decoSpr(cn.dataset.deco,st2?.95:.32,st2);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-2-o.oy))})};
 
 /* ---------- valle (pixel art a baja resolución) ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let W=300,H=300,LW=150,LH=150,PX=2,front=[],clouds=[],BG=null,T=0,sel=null;
@@ -1662,6 +1664,56 @@ function drawDeco(ctx,t){X=ctx;
  else if(t==='trofeo'){P('#9c9a88',-14,0,14,0,12,-8,-12,-8);P('#e8a400',-3,-8,3,-8,3,-18,-3,-18);P('#ffd43b',-13,-34,13,-34,8,-20,-8,-20);E(0,-34,13,3,0,'#ffd43b');
   Ln(-13,-30,-18,-26,2.5,'#e8a400');Ln(13,-30,18,-26,2.5,'#e8a400');E(0,-27,3,3,0,'#ffffff')}}
 const DSPR=new Map();
+/* ---------- estructuras con sombreado a mano (estilo pixel art detallado) ---------- */
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
+const hh=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967296};
+const LV=(()=>{const v=[-.5,-.72,.48],l=Math.hypot(...v);return v.map(a=>a/l)})();
+const HERO={};
+/* primitivas en unidades: x -60..60, y 0 (suelo) .. -95 (arriba) */
+const pth=(pts,r0,r1,n=14)=>{const out=[];for(let i=0;i<=n;i++){const t=i/n,seg=Math.min(pts.length-2,Math.floor(t*(pts.length-1))),lt=t*(pts.length-1)-seg,a=pts[seg],b=pts[seg+1];out.push([a[0]+(b[0]-a[0])*lt,a[1]+(b[1]-a[1])*lt,r0+(r1-r0)*t])}return out};
+const clus=(cx,cy,R,n,seed)=>{const o=[[cx,cy,R*.62]];for(let i=0;i<n;i++){const a=i/n*6.283+hh(seed,i)*.8,d=R*(.45+.3*hh(i,seed));o.push([cx+Math.cos(a)*d,cy+Math.sin(a)*d*.75,R*(.34+.18*hh(seed+i,7))])}return o};
+const PAL={leaf:['#173d33','#25624d','#3f8a68','#6fb88a','#a6dcae'],bark:['#3d1f1d','#6a3530','#93503f','#b8735a','#d4977a'],rock:['#2c2c36','#4a4a58','#6c6c7c','#9292a2','#bcbcc8'],sand:['#5a3a24','#8a5a34','#b97f4a','#d9a86a','#f0cf96'],moss:['#1f4a24','#2f7a36','#4fa04a','#86cc6a','#b8e890'],cap:['#4a1010','#8a1c1c','#c43030','#e86050','#ff9a80'],stem:['#6a5a48','#a8977c','#d6c8a8','#f0e6cc','#ffffff'],cry:['#3a2a6a','#6a4ab0','#9a7ae0','#c8b0ff','#f2eaff'],water:['#1c5a8a','#2f86b8','#57b0dc','#9be0f4','#e6fbff'],dirt:['#3a2a1a','#5a4028','#7a5a38','#9a7a50','#c0a070']};
+HERO.arbolgrande=()=>{const tr=[...pth([[-2,0],[-10,-22],[4,-44],[-6,-62]],13,6,18),...pth([[2,-40],[22,-52],[34,-58]],6,3,8),...pth([[-6,-50],[-26,-58]],5,3,6),...pth([[-4,-4],[-22,-2],[-36,1]],7,3,8),...pth([[4,-4],[20,-1],[32,1]],7,3,8)];
+ return [{k:'b',b:tr,p:PAL.bark,tx:'bark'},{k:'b',b:clus(-30,-66,22,9,3),p:PAL.leaf,tx:'leaf'},{k:'b',b:clus(36,-62,17,7,5),p:PAL.leaf,tx:'leaf'},{k:'b',b:clus(0,-84,27,11,9),p:PAL.leaf,tx:'leaf'}]};
+HERO.cascada=()=>[{k:'b',b:[[-26,-14,18],[26,-16,18],[-20,-40,19],[22,-44,18],[-10,-66,17],[14,-70,16],[0,-86,13],[-34,-30,11],[36,-32,11],[-30,-6,10],[34,-6,10]],p:PAL.rock,tx:'rock'},
+ {k:'b',b:[[-14,-92,5],[-6,-95,4],[2,-97,5],[10,-94,4],[16,-90,4],[-22,-82,4],[24,-84,4],[-28,-76,3]],p:PAL.moss,tx:'leaf'},
+ {k:'w',x0:-8,x1:8,y0:-90,y1:-8},{k:'e',x:0,y:-4,rx:38,ry:8,p:PAL.water},{k:'b',b:[[-40,-3,6],[40,-3,6],[-30,2,5],[30,2,5]],p:PAL.rock,tx:'rock'}];
+HERO.arcoroca=()=>{const arc=[];for(let i=0;i<=12;i++){const a=Math.PI*(1-i/12);arc.push([Math.cos(a)*34,-56-Math.sin(a)*22,11-2*Math.sin(a)])}
+ return [{k:'b',b:[...pth([[-36,0],[-38,-30],[-34,-56]],14,11,10),...pth([[36,0],[38,-30],[34,-56]],14,11,10),...arc],p:PAL.sand,tx:'rock'},{k:'b',b:[[-20,-80,6],[-4,-84,6],[12,-82,5],[28,-74,5],[-36,-68,4]],p:PAL.moss,tx:'leaf'}]};
+HERO.cueva=()=>[{k:'b',b:[[-32,-16,22],[30,-18,22],[-10,-38,26],[16,-42,24],[0,-60,20],[-40,-4,12],[42,-4,12]],p:PAL.rock,tx:'rock'},{k:'b',b:[[-16,-76,4],[-8,-79,5],[0,-80,4],[8,-79,5],[16,-76,4],[26,-62,4],[-30,-52,4],[-34,-46,3]],p:PAL.moss,tx:'leaf'},
+ {k:'m',x:2,y:0,rx:16,ry:30}];
+HERO.setas=()=>[{k:'b',b:pth([[-18,0],[-16,-40]],7,6,8),p:PAL.stem,tx:''},{k:'h',x:-16,y:-44,rx:28,ry:20,p:PAL.cap,dots:1},{k:'b',b:pth([[20,0],[22,-26]],5,4,6),p:PAL.stem,tx:''},{k:'h',x:22,y:-28,rx:19,ry:14,p:PAL.cap,dots:1},{k:'b',b:pth([[2,0],[2,-14]],3,3,4),p:PAL.stem,tx:''},{k:'h',x:2,y:-15,rx:10,ry:8,p:PAL.cap,dots:1}];
+HERO.cristales=()=>{const C=(x,h,w,lean)=>({k:'c',x,h,w,lean,p:PAL.cry});return [{k:'b',b:[[-20,-2,10],[0,-2,12],[20,-2,10]],p:PAL.rock,tx:'rock'},C(-2,86,13,.05),C(-20,58,10,-.25),C(18,64,11,.28),C(-34,34,8,-.4),C(32,38,8,.45),C(6,40,8,.1)]};
+HERO.geiser=()=>[{k:'b',b:[[-24,-6,14],[22,-6,14],[-12,-16,15],[12,-18,14],[0,-24,12]],p:PAL.rock,tx:'rock'},{k:'m',x:0,y:-30,rx:7,ry:3},{k:'b',b:[[-34,0,6],[34,0,6]],p:PAL.dirt,tx:'rock'}];
+HERO.estanque=()=>[{k:'e',x:0,y:-8,rx:48,ry:13,p:PAL.water},{k:'b',b:[[-48,-8,7],[-40,-1,7],[-26,2,7],[-10,4,7],[8,4,7],[24,2,7],[40,-1,7],[48,-8,7],[-42,-15,6],[42,-15,6]],p:PAL.rock,tx:'rock'},
+ {k:'b',b:[[-30,-26,12],[-20,-40,10],[-28,-52,8]],p:PAL.rock,tx:'rock'},{k:'w',x0:-21,x1:-15,y0:-50,y1:-14},{k:'b',b:[[14,-10,4],[22,-12,3]],p:PAL.moss,tx:'leaf'}];
+HERO.totem=()=>[{k:'b',b:pth([[0,0],[0,-80]],13,11,12),p:PAL.rock,tx:'rock'},{k:'f',y:[-20,-44,-68]},{k:'b',b:[[-10,-86,5],[8,-88,5]],p:PAL.moss,tx:'leaf'}];
+HERO.menhir=()=>[{k:'b',b:pth([[-24,0],[-26,-50]],11,8,8),p:PAL.rock,tx:'rock'},{k:'b',b:pth([[4,0],[6,-70]],12,9,10),p:PAL.rock,tx:'rock'},{k:'b',b:pth([[30,0],[30,-38]],9,7,6),p:PAL.rock,tx:'rock'},{k:'b',b:[[6,-76,5],[-26,-56,4]],p:PAL.moss,tx:'leaf'}];
+function heroRaster(t,sc){const L=HERO[t]();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const ext=(x,y,r)=>{x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)};
+ for(const q of L){if(q.k==='b')q.b.forEach(b=>ext(b[0],b[1],b[2]));else if(q.k==='e'||q.k==='h'||q.k==='m')ext(q.x,q.y,Math.max(q.rx,q.ry));else if(q.k==='w')ext(q.x0,q.y0,0),ext(q.x1,q.y1,0);else if(q.k==='c')ext(q.x+q.lean*q.h,-q.h,q.w)}
+ const pad=3,w=Math.ceil((x1-x0)*sc)+pad*2,h=Math.ceil((y1-y0)*sc)+pad*2,ox=Math.round(-x0*sc)+pad,oy=Math.round(-y0*sc)+pad,c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d',{willReadFrequently:true}),im=x.createImageData(w,h),A=im.data,RGB={},rg=s=>RGB[s]||(RGB[s]=rgb(s));
+ const put=(i,j,col)=>{const p=(j*w+i)*4,v=rg(col);A[p]=v[0];A[p+1]=v[1];A[p+2]=v[2];A[p+3]=255};
+ const tone=(v,i,j,p)=>{let t=Math.max(0,Math.min(3.999,v*4));let n=Math.floor(t),f=t-n;if(f>.62||(f>.38&&BAY[(j&3)*4+(i&3)]<(f-.38)/.24))n++;return p[Math.min(4,n)]};
+ for(const q of L){
+  if(q.k==='b'){const bb=q.b;let bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;bb.forEach(b=>{bx0=Math.min(bx0,b[0]-b[2]);bx1=Math.max(bx1,b[0]+b[2]);by0=Math.min(by0,b[1]-b[2]);by1=Math.max(by1,b[1]+b[2])});
+   for(let j=Math.floor(by0*sc+oy);j<=Math.ceil(by1*sc+oy);j++)for(let i=Math.floor(bx0*sc+ox);i<=Math.ceil(bx1*sc+ox);i++){if(i<0||j<0||i>=w||j>=h)continue;const u=(i-ox)/sc,v=(j-oy)/sc;let best=-1,bn=null;
+    for(const b of bb){const dx=u-b[0],dy=v-b[1],d=Math.hypot(dx,dy),m=b[2]-d;if(m>best){best=m;bn=[dx/b[2],dy/b[2]]}}if(best<0)continue;if(q.tx==='rock'){bn[0]*=.7;bn[1]*=.7}
+    const nz=Math.sqrt(Math.max(0,1-bn[0]**2-bn[1]**2));let lv=Math.max(0,-(bn[0]*LV[0]+bn[1]*LV[1])*0+bn[0]*LV[0]*-1*-1+bn[1]*LV[1]+nz*LV[2]);lv=.15+.85*Math.max(0,bn[0]*LV[0]+bn[1]*LV[1]+nz*LV[2]);
+    if(best<1.1/sc)lv*=.55;const hr=hh(i*3+7,j*5+11);if(q.tx==='leaf'&&hr<.12)lv+=.22;else if(q.tx==='rock'&&hr<.07)lv-=.2;else if(q.tx==='bark'&&((i*7+Math.floor(j/2)*3)%9===0))lv-=.18;put(i,j,tone(lv,i,j,q.p))}}
+  else if(q.k==='e'||q.k==='h'){for(let j=Math.floor((q.y-q.ry)*sc+oy);j<=Math.ceil((q.y+(q.k==='h'?q.ry*.25:q.ry))*sc+oy);j++)for(let i=Math.floor((q.x-q.rx)*sc+ox);i<=Math.ceil((q.x+q.rx)*sc+ox);i++){if(i<0||j<0||i>=w||j>=h)continue;const u=((i-ox)/sc-q.x)/q.rx,v=((j-oy)/sc-q.y)/q.ry;const d=u*u+v*v;if(d>1)continue;
+    if(q.k==='e'){const edge=d>.78;let lv=edge?.95:.45+.25*(-v)+.15*Math.sin((i+j*3)*.35+(u*9));put(i,j,tone(lv,i,j,q.p))}
+    else{if(v>.25)continue;const nz=Math.sqrt(Math.max(0,1-d));let lv=.2+.8*Math.max(0,u*LV[0]+v*LV[1]+nz*LV[2]);if(d>.85&&v>0)lv*=.55;let col=tone(lv,i,j,q.p);if(q.dots){const su=u*4.2,sv=v*3.4,fu=su-Math.round(su),fv=sv-Math.round(sv);if((Math.round(su)+Math.round(sv))%2===0&&fu*fu+fv*fv<.09&&v<0)col=lv>.6?'#ffffff':'#e8ddd0'}put(i,j,col)}}}
+  else if(q.k==='m'){for(let j=Math.floor((q.y-q.ry)*sc+oy);j<=Math.ceil(q.y*sc+oy);j++)for(let i=Math.floor((q.x-q.rx)*sc+ox);i<=Math.ceil((q.x+q.rx)*sc+ox);i++){if(i<0||j<0||i>=w||j>=h)continue;const u=((i-ox)/sc-q.x)/q.rx,v=((j-oy)/sc-q.y)/q.ry;if(u*u+v*v>1||v>0)continue;put(i,j,u*u+v*v>.7?'#2a2028':'#120c10')}}
+  else if(q.k==='w'){for(let j=Math.floor(q.y0*sc+oy);j<=Math.ceil(q.y1*sc+oy);j++)for(let i=Math.floor(q.x0*sc+ox);i<=Math.ceil(q.x1*sc+ox);i++){if(i<0||j<0||i>=w||j>=h)continue;const u=((i-ox)/sc-q.x0)/(q.x1-q.x0);let lv=.55+.35*Math.sin(u*9+j*.15)+(hh(i,j)<.1?.3:0);if(u<.08||u>.92)lv=.3;put(i,j,tone(lv,i,j,PAL.water))}}
+  else if(q.k==='c'){const bx=q.x,hgt=q.h,wd=q.w,tipx=bx+q.lean*hgt;for(let j=Math.floor(-hgt*sc+oy)-2;j<=oy;j++)for(let i=Math.floor((Math.min(bx,tipx)-wd)*sc+ox);i<=Math.ceil((Math.max(bx,tipx)+wd)*sc+ox);i++){if(i<0||j<0||i>=w||j>=h)continue;const u=(i-ox)/sc,v=-(j-oy)/sc;if(v<0||v>hgt)continue;const t=v/hgt,cx=bx+(tipx-bx)*t,hw=t<.78?wd:wd*(1-(t-.78)/.22);if(Math.abs(u-cx)>hw)continue;
+    const s=(u-cx)/Math.max(.1,hw);let lv=s<-.3?.85:s<.3?.6:.32;if(t>.78)lv+=.15;if(Math.abs(s+.3)<.06||Math.abs(s-.3)<.06)lv+=.2;put(i,j,tone(lv,i,j,q.p))}}
+  else if(q.k==='f'){for(const fy of q.y){for(const[ex,ey,col]of[[-5,fy-6,'#ffd43b'],[5,fy-6,'#ffd43b']]){const i=Math.round(ex*sc+ox),j=Math.round(ey*sc+oy);for(let a=0;a<Math.max(1,sc*1.6);a++)for(let b2=0;b2<Math.max(1,sc*1.6);b2++)if(i+a<w&&j+b2<h)put(i+a,j+b2,col)}const j0=Math.round((fy+3)*sc+oy);for(let i=Math.round(-6*sc+ox);i<=Math.round(6*sc+ox);i++)if(j0>=0&&j0<h)put(i,j0,'#2c2c36')}}}
+ const src=A.slice(),op=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&src[(j*w+i)*4+3]>0;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4;if(src[p+3])continue;const nb=[[i,j+1],[i+1,j],[i-1,j],[i,j-1]].find(([u,v])=>op(u,v));if(nb){const k=(nb[1]*w+nb[0])*4;A[p]=src[k]*.4|0;A[p+1]=src[k+1]*.4|0;A[p+2]=src[k+2]*.4|0;A[p+3]=255}}
+ x.putImageData(im,0,0);return{c,ox,oy}}
+const HSPR=new Map(),HSC=.6;
+function heroSpr(t,sc){sc=Math.max(.3,Math.round(sc*8)/8);const k=t+'|'+sc;let o=HSPR.get(k);if(!o){if(HSPR.size>60)HSPR.clear();o=heroRaster(t,sc);HSPR.set(k,o)}return o}
 function decoSpr(t,sc,soft){sc=Math.max(.05,Math.round(sc*28)/28);const key=t+'|'+sc+(soft?'s':'');let o=DSPR.get(key);if(o)return o;if(DSPR.size>200)DSPR.clear();
  const w=Math.ceil(120*sc)+8,h=Math.ceil(95*sc)+8,ox=Math.round(w/2),oy=h-4,c=document.createElement('canvas');c.width=w;c.height=h;
  const x=c.getContext('2d',{willReadFrequently:true});x.setTransform(sc,0,0,sc,ox,oy);drawDeco(x,t);x.setTransform(1,0,0,1,0,0);crisp(x,w,h,DPAL);
@@ -1762,7 +1814,7 @@ function drawEmo(c,k,x,y){const[m,col]=EMO[k],w=m[0].length,h=m.length,bw=w+4,bh
 let last=performance.now();
 let coinT=0;
 function strCoins(){if(VISIT||document.hidden)return;for(const o of strObjs()){if(SUSE[o.t]!=='coin')continue;const c=Math.max(5,Math.round(rateTot()*12*(1+.2*(S.z||0))));earnC(c);const p=decoPos(o);pop(p.x,p.y-60*p.s,'+'+fmt(c));for(let i=0;i<8;i++)spark(p.x+(Math.random()-.5)*40,p.y-Math.random()*70*p.s)}}
-function drawStr(c,k,ky){for(const d of strObjs().sort((a,b)=>a.d-b.d)){const q=decoPos(d),o=decoSpr(d.t,q.s*k,1),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);
+function drawStr(c,k,ky){for(const d of strObjs().sort((a,b)=>a.d-b.d)){const q=decoPos(d),o=HERO[d.t]?heroSpr(d.t,q.s*k*HSC):decoSpr(d.t,q.s*k,1),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);
  const sw=Math.round(o.c.width*.3),sh=Math.max(1,Math.round(sw*.12));c.fillStyle='rgba(30,50,20,.16)';for(let y=-sh;y<=sh;y++){const ww=Math.round(sw*Math.sqrt(1-(y/(sh+.5))**2));c.fillRect(qx-ww,qy+y,2*ww+1,1)}
  const pc=(ZONES[S.z||0].th.pc||['#2f7d3a']);for(let g=0;g<9;g++){const gx=qx-sw+Math.round((g+.5)*2*sw/9)+((g*13-d.id)%5)-2,gh=1+((g*7)%3);c.fillStyle=pc[g%pc.length];c.fillRect(gx,qy-gh+1,1,gh)}
  c.drawImage(o.c,qx-o.ox,qy-o.oy+(d.t==='globo'?Math.round(Math.sin(T*1.5+d.id)*2):0));animDeco(c,d,qx,qy,q.s*k)}}
