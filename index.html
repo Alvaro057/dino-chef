@@ -1068,6 +1068,28 @@ SP.forEach(q=>q.zo=BIO[q.a]??0);
  SCL=[[1,1],[1.14,.92],[.9,1.1],[1.07,1.07],[.94,.94],[1.2,.88]],cnt={};
  SP.forEach(q=>{if(q.ss&&q.ss!=='')return;const k=cnt[q.a]=(cnt[q.a]||0)+1,i=k-1,A=ACC[q.a]||[''];if(!i)return;
   q.gx=i%4;const ac=A[Math.floor(i/4+i)%A.length],ac2=i>=A.length?A[(i*3+1)%A.length]:'',L=[ac,ac2].filter((z,j,arr)=>z&&arr.indexOf(z)===j&&!(q.f&&{cresta:'crest',vela:'sail',cuernos:'horns'}[z]===q.f));if(L.length)q.hx=L;const sc=SCL[(i*5+Math.floor(i/3))%SCL.length];q.sx=sc[0];q.sy=sc[1]})}
+/* rasgos reales de cada especie: solo lleva adornos lo que de verdad los tenía (f: cambia el rasgo base; s: proporciones) */
+{const R={
+ 'Dilofosaurio':['dobles',{f:''}],'Carnotauro':[],'Espinosaurio':[],'Criolofosaurio':['peineta',{f:''}],'Majungasaurio':['nasal',{f:''}],'Ceratosaurio':['nasal','cuernos',{f:''}],'Alosaurio':['cuernos'],
+ 'Tiranosaurio rex':[{s:[1.05,1.08]}],'Tarbosaurio':[{s:[1.08,1]}],'Giganotosaurio':[{s:[1.15,1.02]}],'Nanuqsaurio':[{s:[.9,.92]}],'Herrerasaurio':[{s:[1.1,.9]}],
+ 'Compsognathus':['plumaje'],'Gallimimus':['plumaje',{s:[.95,1.15]}],'Oviraptor':['casco','plumaje'],'Velociraptor':['plumaje'],'Mononykus':['plumaje',{s:[.9,1.05]}],'Shuvuuia':['plumaje'],
+ 'Citipati':['casco','plumaje'],'Gigantoraptor':['plumaje',{s:[1,1.15]}],'Halszkaraptor':['plumaje',{s:[.9,1.1]}],'Troodon':['plumaje'],'Deinonico':['plumaje',{s:[1.08,1]}],'Utahraptor':['plumaje',{s:[1.12,1.05]}],
+ 'Eoraptor':[{s:[.95,.95]}],'Celofisis':[{s:[1.15,.9]}],'Masiakasaurio':[{s:[1.05,.95]}],
+ 'Braquiosaurio':[{s:[.9,1.15]}],'Diplodocus':['puas',{s:[1.2,.88]}],'Argentinosaurio':[{s:[1.12,1.08]}],'Nemegtosaurio':[{s:[1,.95]}],'Glacialisaurio':[{s:[.92,.95]}],'Plateosaurio':[{s:[.85,.9]}],
+ 'Rapetosaurio':[{s:[1.05,1]}],'Apatosaurio':[{s:[1.15,.92]}],'Dreadnoughtus':[{s:[1.1,1.1]}],
+ 'Parasaurolophus':[],'Iguanodon':[{s:[1.05,1.05]}],'Saurolophus':['cresta'],'Ugrunaaluk':[],'Edmontosaurio':[{f:'',s:[1.1,1]}],'Muttaburrasaurio':['nasal'],'Coritosaurio':['casco',{f:''}],
+ 'Uranosaurio':['vela'],'Velafrons':['casco',{f:''}],'Hipacrosaurio':['casco',{f:''}],'Maiasaura':[],'Lambeosaurio':['casco','nasal',{f:''}],
+ 'Terizinosaurio':['plumaje'],'Deinoqueiro':['vela','plumaje',{s:[1.05,1.1]}],'Alxasaurio':['plumaje',{s:[.9,.95]}],'Erlikosaurio':['plumaje'],'Segnosaurio':['plumaje',{s:[1.05,.95]}],
+ 'Anquilosaurio':[],'Pinacosaurio':[],'Antarctopelta':[],'Euoplocéfalo':['cuernos'],'Polacanthus':['puas'],'Scelidosaurio':[{s:[1.1,.92]}],'Zuul':['cuernos'],'Tarchia':[],
+ 'Estegosaurio':[],'Kentrosaurio':['puas'],'Huayangosaurio':['puas',{s:[.9,.92]}],'Tuojiangosaurio':[],'Miragaia':[{s:[1.12,1.08]}],'Dacentrurus':['puas'],'Gigantspinosaurio':['cuernos','puas'],'Wuerhosaurio':[{s:[1.1,.9]}],
+ 'Hipsilofodonte':[],'Paquicefalosaurio':[],'Leaellynasaura':[{s:[1.2,.9]}],'Alaskacephale':[],'Dracorex':['cuernos'],'Stygimoloch':['cuernos'],'Homalocéfale':[{f:'nodome'}],
+ 'Protoceratops':[],'Triceratops':[],'Psitacosaurio':[],'Bagaceratops':['nasal'],'Paquirinosaurio':['corona'],'Centrosaurio':['nasal','corona'],'Leptoceratops':[],'Estiracosaurio':['nasal','corona',{f:''}],
+ 'Einiosaurio':['nasal','corona'],'Chasmosaurio':['gola'],'Kosmoceratops':['corona'],'Titanoceratops':['gola'],'Aquilops':[],'Zuniceratops':['cuernos'],'Pentaceratops':['cuernos','gola'],
+ 'Diabloceratops':['corona'],'Achelousaurio':['corona'],'Torosaurio':['gola'],'Nasutoceratops':[],'Regaliceratops':['nasal','corona'],
+ 'Pteranodon':['cresta'],'Quetzalcoatlus':['picolargo'],'Microraptor':['plumaje'],'Criodrakon':['picolargo'],'Hatzegopteryx':[{s:[1.15,1.1]}],'Dimorfodonte':[],'Ranforrinco':['colarom'],
+ 'Tapejara':['cresta'],'Nictosaurio':['cresta'],'Anhanguera':[],'Arambourgiania':['picolargo'],'Pterodáctilo':[],'Germanodáctilo':['cresta'],'Pterodaustro':['picolargo'],
+ 'Dsungaripterus':['cresta','picolargo'],'Istiodáctilo':[],'Talasodromeo':['cresta'],'Tupandáctilo':['cresta'],'Caupedáctilo':['cresta'],'Tropeognathus':[]};
+ SP.forEach(q=>{if(q.ss||!(q.n in R))return;const L=R[q.n],o=L.find(z=>typeof z==='object')||{},hx=L.filter(z=>typeof z==='string');q.hx=hx.length?hx:undefined;if('f' in o)q.f=o.f;if(o.s){q.sx=o.s[0];q.sy=o.s[1]}})}
 /* ---------- temporadas (configurables: solo hay que añadir entradas) ---------- */
 const SEASONS=[{id:'navidad',n:'Navidad prehistórica',tag:'Diciembre',on:d=>d.getMonth()===11,fin:'31 de diciembre',ic:'snow',c:'#c92a2a',c2:'#2f9e44',bg:['#ffc9c9','#ff8787','#fff5f5'],wx:'snow',lc:['#e03131','#ffd43b','#2f9e44','#1c7ed6'],
  egg:'Huevo de regalo',eggs:'Huevos de regalo',sp:'navideñas',ev:'un regalo',hd:'Papá Noelsaurio anda suelto',sub:'Un dino rojo de barba blanca deja huevos de regalo.',
@@ -1422,9 +1444,15 @@ function drawDino(ctx,sp,v,t,ph,mv,sil,hop){X=ctx;const c=pal(sp,v,sil),a=sp.a,f
    else if(k==='conejo'){for(const[dx,r]of[[-4,-.25],[4,.25]]){E(hx+dx,hy-11,3.4,11,r,c.b);E(hx+dx,hy-11,1.6,8,r,K2('#ffc9c9'))}}
    else if(k==='plumas'){for(let i=0;i<4;i++){const ang=-2.2+i*.38;Qd(hx-4,hy+2,hx-4+Math.cos(ang)*9,hy+2+Math.sin(ang)*9,hx-4+Math.cos(ang)*15,hy+2+Math.sin(ang)*14,2.6,c.a)}}
    else if(k==='nasal'){P(c.hn,hx+6,hy+4,hx+11,hy-8,hx+13,hy+5)}
+   else if(k==='casco'){E(hx-3,hy-4,9,7,-.4,c.a);E(hx-4,hy-6,4.5,3,-.4,c.lt)}
+   else if(k==='peineta'){for(let j=0;j<4;j++){const x2=hx-5+j*3.4;P(c.a,x2-1.8,hy+1,x2,hy-8-(j==1||j==2?3:0),x2+1.8,hy+1)}}
+   else if(k==='dobles'){Qd(hx+10,hy+3,hx,hy-15,hx-13,hy-1,3.4,c.a);Qd(hx+8,hy+3,hx-3,hy-10,hx-13,hy+1,2.2,c.d)}
+   else if(k==='plumaje'){const PL={theropod:[20,-40,26,-34,-64,-42],raptor:[14,-32,22,-26,-68,-42],therizino:[10,-50,22,-44,-40,-32],flyer:[0,0,0,0,-20,-43]}[a];if(PL){const[a1,b1,a2,b2,tx,ty]=PL;
+     if(a1||a2)for(let j=0;j<3;j++){const t=j/2,px2=a1+(a2-a1)*t,py2=b1+(b2-b1)*t;Ln(px2,py2,px2-6,py2+9,3,c.a)}
+     for(let j=0;j<5;j++){const an=2.3+j*.26;Ln(tx+4,ty,tx+4+Math.cos(an)*14,ty+Math.sin(an)*12-3,3,c.a)}}}
    else if(k==='colarom'){Ln(-12,-44,-36,-41,1.6,c.d);P(c.a,-36,-41,-42,-47,-46,-41,-42,-35)}
    else if(k==='picolargo'){P(c.hn,18,-52,54,-49,18,-46);Ln(18,-49,50,-49,.8,c.d)}
-   else if(k==='corona'&&a==='ceratops'){for(let j=0;j<6;j++){const an=-2.6+j*.42,cx2=21+Math.cos(an)*13,cy2=-40+Math.sin(an)*18,ox2=Math.cos(an),oy2=Math.sin(an);P(c.hn,cx2-oy2*3,cy2+ox2*3,cx2+ox2*7,cy2+oy2*7,cx2+oy2*3,cy2-ox2*3)}}
+   else if(k==='corona'&&a==='ceratops'){for(let j=0;j<6;j++){const an=-2.6+j*.42,cx2=21+Math.cos(an)*13,cy2=-40+Math.sin(an)*18,ox2=Math.cos(an),oy2=Math.sin(an);P(c.hn,cx2-oy2*3.4,cy2+ox2*3.4,cx2+ox2*11,cy2+oy2*11,cx2+oy2*3.4,cy2-ox2*3.4)}}
    else if(k==='pintas'){const C=['#74c0fc','#ffd43b','#ff8fab','#9775fa'];for(let i=0;i<5;i++)E(bx-16+i*8,by+11+(i%2?3:0),3,3,0,K2(C[i%4]))}}}
  if(f==='hat'||f==='noel'||f==='reno'){const A={theropod:[30,-72,46,-62],raptor:[25,-56,38,-49],ceratops:[30,-37,49,-25],ankylo:[29,-27,39,-19]}[a];
   if(A){const[hx,hy,nx,ny]=A,K=q=>sil?c.b:q;
