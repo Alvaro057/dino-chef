@@ -3,7 +3,7 @@ import json,datetime,random
 random.seed(5)
 t=datetime.date.today().isoformat()
 dn=[{'id':i+1,'sp':random.randrange(51),'v':0,'g':1,'mu':1,'x':random.random(),'d':random.random(),'pe':0,'nm':'','fav':0} for i in range(8)]
-base={'c':5e4,'dn':dn,'dex':{f'{i}-0':1 for i in range(0,20)},'up':[2,2,2,1,1,0,0,0,0,0],'t':0,'id':999,'hatch':None,'inc':[],'tut':99,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':5,'xp':0,'stt':{'h':40,'pet':4,'sold':3},'zn':[0],'obj':[0,1,2],'earn':1e5,'name':'Alvaro'}
+base={'c':5e4,'dn':dn,'dex':{f'{i}-0':1 for i in range(0,20)},'up':[2,2,2,1,1,0,0,0,0,0],'t':0,'id':999,'hatch':None,'inc':[],'tut':99,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':5,'xp':0,'stt':{'h':40,'pet':4,'sold':3},'zn':[0],'obj':[0,1,2],'earn':1e5,'name':'Alvaro','chs':['cn','c2','c3']}
 STUB='''window.__rpc=[];let claims=0;const snap={dn:[{id:1,sp:3,v:3,g:1,x:.3,d:.5},{id:2,sp:7,v:0,g:.4,x:.6,d:.2,nm:"Pepe"},{id:3,sp:999,v:0,g:1,x:.5,d:.5}],deco:{0:[{id:1,t:"palmera",x:.3,d:.4},{id:2,t:"nope",x:.1,d:.1}]},inst:{0:{}},z:1};
 Object.defineProperty(window,"supabase",{value:{createClient:()=>({auth:{onAuthStateChange(){},getSession:async()=>({data:{session:null}})},from:()=>({select:()=>({}),upsert:async()=>({})}),
 rpc:async(fn,a)=>{window.__rpc.push(fn);if(fn==="dv_publish_park")return{data:"abcdef0123",error:null};
