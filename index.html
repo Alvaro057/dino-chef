@@ -917,6 +917,19 @@ body:has(#ov.side:not([hidden])) .bnm{opacity:0}
 .dxn{font:800 14px Nunito,sans-serif;color:#fff;white-space:nowrap}
 .dxp{display:flex;align-items:center;gap:10px;white-space:nowrap;margin-top:8px;font:700 13px Nunito,sans-serif;color:#a9cfc6}.dxp .bar{flex:1;height:6px;display:block;background:rgba(0,0,0,.35);border-radius:3px;overflow:hidden}.dxp .bar b{display:block;height:100%;background:#40c057}
 .stc .stu{color:#cde8e0!important;font-weight:700!important;font-size:11.5px;line-height:1.2}
+.ov.lite.ch .card h2,.ov.lite.ch .card h3{color:#fff!important}
+.ov.lite.ch .xmc{background:rgba(255,255,255,.05)!important}
+.ov.lite.ch .lbg,.ov.lite.ch .lbg :is(b,small,span,p,h2,h3,div,em,label,i){color:#2b1a0e!important;text-shadow:none!important}
+.ov.lite.ch .lbg :is(.muted,.hint,small){color:#5a4a3a!important}
+.ov.lite.ch .dbg,.ov.lite.ch .dbg :is(b,small,span,p,h2,h3,div,em,label){color:#fff!important}
+.ov.lite.ch .lbg .dbg,.ov.lite.ch .lbg .dbg :is(b,small,span,p,div){color:#fff!important}
+.hb.lvb{background:linear-gradient(#ffffff 0 45%,#e6eef0 45% 100%)!important;color:#1d6f8a!important}.hb.lvb svg{color:#1d6f8a}
+.tut{left:max(10px,var(--sl))!important;right:auto!important;transform:none!important;width:auto!important;max-width:min(330px,40%)!important;padding:7px 9px!important;gap:7px!important;opacity:.97;border-radius:4px}
+.tut p{font-size:13px!important;line-height:1.25!important;margin:0 0 3px!important}
+.tut.b{bottom:max(64px,calc(var(--sb) + 60px))!important;top:auto!important}.tut.t{top:max(62px,calc(var(--st) + 56px))!important;bottom:auto!important}
+.tut svg,.tut canvas,.tut .nk{width:30px!important;height:30px!important;flex:none}
+.tut .skip{font-size:11px!important}.tut input{max-width:130px!important;font-size:14px!important;padding:4px 6px!important}.tut .btn{min-height:0!important;padding:5px 10px!important;font-size:13px!important}
+@media (orientation:portrait){.tut{max-width:calc(100% - 20px)!important}}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -1645,11 +1658,11 @@ function drawDeco(ctx,t){X=ctx;
  else if(t==='trofeo'){P('#9c9a88',-14,0,14,0,12,-8,-12,-8);P('#e8a400',-3,-8,3,-8,3,-18,-3,-18);P('#ffd43b',-13,-34,13,-34,8,-20,-8,-20);E(0,-34,13,3,0,'#ffd43b');
   Ln(-13,-30,-18,-26,2.5,'#e8a400');Ln(13,-30,18,-26,2.5,'#e8a400');E(0,-27,3,3,0,'#ffffff')}}
 const DSPR=new Map();
-function decoSpr(t,sc){sc=Math.max(.05,Math.round(sc*28)/28);const key=t+'|'+sc;let o=DSPR.get(key);if(o)return o;if(DSPR.size>200)DSPR.clear();
+function decoSpr(t,sc,soft){sc=Math.max(.05,Math.round(sc*28)/28);const key=t+'|'+sc+(soft?'s':'');let o=DSPR.get(key);if(o)return o;if(DSPR.size>200)DSPR.clear();
  const w=Math.ceil(120*sc)+8,h=Math.ceil(95*sc)+8,ox=Math.round(w/2),oy=h-4,c=document.createElement('canvas');c.width=w;c.height=h;
  const x=c.getContext('2d',{willReadFrequently:true});x.setTransform(sc,0,0,sc,ox,oy);drawDeco(x,t);x.setTransform(1,0,0,1,0,0);crisp(x,w,h,DPAL);
  try{const im=x.getImageData(0,0,w,h),a=im.data,src=a.slice(),q=rgb(OUT),op=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&src[(j*w+i)*4+3]>0;
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4;if(src[p+3])continue;if(op(i+1,j)||op(i-1,j)||op(i,j+1)||op(i,j-1)){a[p]=q[0];a[p+1]=q[1];a[p+2]=q[2];a[p+3]=255}}x.putImageData(im,0,0)}catch(e){}
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4;if(src[p+3])continue;const nb=[[i,j+1],[i,j-1],[i+1,j],[i-1,j]].find(([u,v])=>op(u,v));if(nb){if(soft){const k=(nb[1]*w+nb[0])*4;a[p]=src[k]*.55|0;a[p+1]=src[k+1]*.55|0;a[p+2]=src[k+2]*.55|0;a[p+3]=nb[1]<j?235:150}else{a[p]=q[0];a[p+1]=q[1];a[p+2]=q[2];a[p+3]=255}}}x.putImageData(im,0,0)}catch(e){}
  o={c,ox,oy};DSPR.set(key,o);return o}
 function decoPos(o){const D=DECOS.find(q=>q.id===o.t)||DECOS[0],s=Math.min(W,H*1.45,640)/430*(.78+.32*o.d)*(H<430?.76:.88)*D.z*(o.big||1);return{x:o.x*W,y:H*(.58+.3*o.d),s}}
 let DM=false,dSel=null,dDrag=null;
@@ -1748,7 +1761,7 @@ function strCoins(){if(VISIT||document.hidden)return;for(const o of strObjs()){i
 function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.05);last=now;T+=dt;grow(rdt);income(rdt);{const tg=S.c+(S.acc||0);if(cDisp===null)cDisp=tg;const d0=tg-cDisp;cDisp=Math.abs(d0)<.05?tg:cDisp+d0*Math.min(1,Math.abs(d0)>Math.max(50,rateTot()*3)?dt*7:dt*20);const t0=fmtC(cDisp);const el=$('#cn');if(el.textContent!==t0)el.textContent=t0}
  const c=cx,k=LW/W,ky=LH/H;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;if(!BG)resize();bg(T);drawBuildings(c);
  const list=S.dn.filter(inView).concat(strObjs()).sort((a,b)=>((a.t?0:SP[a.sp].a=='flyer'?1:SP[a.sp].a=='marine'?-1:0)-(b.t?0:SP[b.sp].a=='flyer'?1:SP[b.sp].a=='marine'?-1:0))||a.d-b.d);
- for(const d of list){if(d.t){const q=decoPos(d),o=decoSpr(d.t,q.s*k),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);
+ for(const d of list){if(d.t){const q=decoPos(d),o=decoSpr(d.t,q.s*k,d.str),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);if(d.str){const sw=Math.round(o.c.width*.3),sh=Math.max(1,Math.round(sw*.13));c.fillStyle='rgba(30,50,20,.16)';for(let y=-sh;y<=sh;y++){const ww=Math.round(sw*Math.sqrt(1-(y/(sh+.5))**2));c.fillRect(qx-ww,qy+y,2*ww+1,1)}const pc=(ZONES[S.z||0].th.pc||['#2f7d3a']);for(let g=0;g<7;g++){const gx=qx-sw+Math.round((g+.5)*2*sw/7)+((g*13+d.id)%5)-2,gh=1+((g*7)%3);c.fillStyle=pc[g%pc.length];c.fillRect(gx,qy-gh+1,1,gh)}}
    if(DM&&dSel===d){c.fillStyle='#ffffff';const rx=Math.round(30*q.s*k)+3,ry=Math.max(2,Math.round(6*q.s*ky));for(let i=0;i<40;i+=2){const a=i/40*PI*2+T;c.fillRect(qx+Math.round(Math.cos(a)*rx),qy+Math.round(Math.sin(a)*ry),1,1)}}
    c.drawImage(o.c,qx-o.ox+(d.wb>T?Math.round(Math.sin(T*35)):0),qy-o.oy+(d.t==='globo'?Math.round(Math.sin(T*1.5+d.id)*2):0));animDeco(c,d,qx,qy,q.s*k);continue}
   think(d,dt);const p=wpos(d),fly=p.fly,px=Math.round(p.x*k),py=Math.round(p.y*ky);
@@ -1826,6 +1839,8 @@ const instHTML=()=>{return '';const z=0,I=instOf(z),v=visitors(z),st=stars(z);re
   <p class="muted" style="margin:4px 0 0">Atractivo ${fmt(attr(z))} · ${v} visitantes · cada uno gasta ${fmt(spend(z))} por minuto · +${fmt(v*spend(z))} por minuto en total.</p>
   <p class="muted" style="margin:6px 0 0">Atraes más visitantes con especies distintas, dinos raros o de colores, decoración y el mirador.</p></div>`+
   INST.map(q=>{const lv=I[q.id],mx=lv>=5,c=Math.round(q.b*ZONES[z].mul*3**lv);return `<div class="card up"><div><h3>${q.n}</h3><p>${q.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="inst" data-id="${q.id}" data-cost="${c}">${COIN}${fmt(c)}</button>`}<div class="lv" style="grid-column:1/-1">${[0,1,2,3,4].map(k=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')};
+/* contraste automático: texto oscuro sobre fondos claros, claro sobre oscuros */
+function fixContrast(root){if(!root)return;for(const el of root.querySelectorAll('*')){el.classList.remove('lbg','dbg');if(el.tagName==='CANVAS'||el.tagName==='svg'||el.closest('svg'))continue;const cs=getComputedStyle(el);let m=cs.backgroundColor.match(/[\d.]+/g);if(m&&(m[3]??1)<.5)m=null;if(!m&&cs.backgroundImage.includes('gradient')){const g2=cs.backgroundImage.match(/rgba?\(([^)]*)\)/);m=g2?g2[1].split(',').map(x=>x.trim()):null}if(!m)continue;const[r,g,b,a=1]=m.map(Number);if(a<.5)continue;const L=(.299*r+.587*g+.114*b)/255;if(L>.62)el.classList.add('lbg');else if(L<.42)el.classList.add('dbg')}}
 let dexV=0;
 const dexGrid=z=>{const L=SP.map((q,i)=>i).filter(i=>SP[i].zo===z&&!SP[i].ss).sort((a,b)=>SP[a].r-SP[b].r),own=owns(z);
  const tile=(i,v,mode)=>{const sp=SP[i],has=[0,1,2,3].map(k=>!!S.dex[i+'-'+k]),any=has.some(x=>x);let inner;
@@ -1894,7 +1909,7 @@ function render(){const el=$('#panel');$('#ov').classList.remove('side');$('#ov'
  else if(tab=='mis')misUI(el);
  else if(tab=='pase')paseUI(el);
  else{tab='menu';render();return}
- fillThumbs(el);hud()}
+ fillThumbs(el);fixContrast(el);hud()}
 /* ---------- estructuras del paisaje: se compran y aparecen en su sitio ---------- */
 const STR=[
  [['estanque','Estanque con cascada',.12,.1,1.7],['huesos','Esqueleto de T-rex',.36,.02,1.6],['arbolgrande','Árbol milenario',.6,.04,1.9],['arcoroca','Arco de roca',.9,.2,1.6],['geiser','Géiser',.24,.5,1.9]],
