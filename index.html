@@ -3097,7 +3097,7 @@ function bldHit(x,y){const lx=BPOS.lab[0]*W,ly=BPOS.lab[1]*H,cx2=BPOS.camp[0]*W,
  if(exOn()&&Math.abs(x-cx2)<18*sx&&y<cy2+4*sx&&y>cy2-24*sx){tab='expl';render();$('#ov').hidden=false;return true}return false}
 
 /* ---------- Neko: la chica misteriosa que vive con los dinos ---------- */
-const NKM=['.O.....O...','.OO...OO...','.OOOOOOO...','OOSSSSSOO..','OSSESESSO..','OSSSSSSSO..','.OSSPSSO...','..BBBBB....','.BBBBBBB...','SBBBBBBBS..','S.BBBBB.S..','..BBBBB....','..S...S....','..S...S....','.SS...SS...'],NKC={O:'#ff9f43',S:'#e0ac69',E:'#2b1a0e',P:'#c92a2a',B:'#a0703a'};
+const NKM=["...X.......X....", "..XIX.....XIX...", "..XHIX...XIHX...", "..XHHHXXXHHHX...", ".XHHHHHHHHHHHX..", ".XHHRRRRRRRHHX..", "XHHRRRRRRRRRHHX.", "XHRRSSSSSSRRRHX.", "XHRSSSSSSSSRRHX.", "XHRSWESSSWESRHX.", "XHRSEESSSEESRHX.", "XHRSPSSSSSPSRHX.", "XHRSSSSMSSSSRHX.", ".XHRSSSSSSSSRHX.", "..XHXSSSSSSXHX..", "..XBBXXSSXXBBX..", ".XBBBBBBBBBBBBX.", "XSXBBBBhhBBBBXSX", "XSXBBBhhhhBBBXSX", ".X.XBBhhhhBBX.X.", "...XJJJJJJJJX...", "...XJJJjjJJJX...", "....XSSX.XSSX...", "....XSSX.XSSX...", "...XKKKX.XKKKX..", "...XXXXX.XXXXX.."],NKM2=["...X.......X....", "..XIX.....XIX...", "..XHIX...XIHX...", "..XHHHXXXHHHX...", ".XHHHHHHHHHHHX..", ".XHHRRRRRRRHHX..", "XHHRRRRRRRRRHHX.", "XHRRSSSSSSRRRHX.", "XHRSSSSSSSSRRHX.", "XHRSWESSSWESRHX.", "XHRSEESSSEESRHX.", "XHRSPSSSSSPSRHX.", "XHRSSSSMSSSSRHX.", ".XHRSSSSSSSSRHX.", "..XHXSSSSSSXHX..", "..XBBXXSSXXBBX..", ".XBBBBBBBBBBBBX.", "XSXBBBBhhBBBBXSX", "XSXBBBhhhhBBBXSX", ".X.XBBhhhhBBX.X.", "...XJJJJJJJJX...", "...XJJJjjJJJX...", "....XSSXXSSX....", "....XSSXXSSX....", "...XKKKXKKKX....", "...XXXXXXXXX...."],NKC={X:'#2b1a0e',H:'#ff9f43',h:'#d9741a',I:'#ffb3c1',R:'#5a3418',S:'#f2c9a0',E:'#1d1a24',W:'#ffffff',P:'#f28b9a',M:'#a33a3a',B:'#ff9f43',J:'#3b5b92',j:'#2b4270',K:'#6a4024'};
 const NKL=['No sueles ver a mucha gente por aquí.','Ámbar me enseñó a leer las huellas.','Pipo te sigue. Eso es buena señal.','Crecí entre ellos. Son mi familia.','Por la noche, el volcán respira.','Algunos huevos brillan de noche. Fíjate.','Tú también buscas a Ámbar, ¿verdad?','Si corres junto a un raptor, aprendes a no caerte.','El meteorito suena. Hay que escuchar.'];
 let NK={on:false,t:20,x:.3,d:.6,tx:.3,td:.6,face:1,mode:'walk',rid:0,ph:0,say:0,sayT:0};
 const nkOn=()=>!VISIT&&spCount()>=5;
@@ -3111,12 +3111,12 @@ function nkTick(dt){if(!nkOn()){NK.on=false;return}NK.t-=dt;NK.ph+=dt;if(NK.sayT
 function drawNeko(c){if(!NK.on)return;const k=LW/W,ky=LH/H;let px,py;
  if(NK.mode==='ride'){const dd=S.dn.find(q=>q.id===NK.rid);if(dd){const p=wpos(dd);px=Math.round(p.x*k);py=Math.round((p.y-(HA[SP[dd.sp].a]||60)*p.s*.55)*ky)}}
  if(px==null){px=Math.round(NK.x*LW);py=Math.round(LH*(.58+.3*NK.d))}
- const hop=NK.mv&&Math.floor(NK.ph*8)%2?1:0,x0=px-5,y0=py-15-hop;
- if(NK.mode!=='ride'){c.fillStyle='rgba(30,60,20,.25)';c.fillRect(px-4,py,9,1)}
- for(let y=0;y<NKM.length;y++){const row=NKM[y];for(let x=0;x<row.length;x++){const col=NKC[row[x]];if(col){c.fillStyle=col;c.fillRect(NK.face>0?x0+x:x0+10-x,y0+y,1,1)}}}
+ const fr=NK.mv&&Math.floor(NK.ph*8)%2,hop=fr?1:0,M=fr?NKM2:NKM,x0=px-8,y0=py-25-hop;
+ if(NK.mode!=='ride'){c.fillStyle='rgba(30,60,20,.25)';c.fillRect(px-6,py,13,1)}
+ for(let y=0;y<M.length;y++){const row=M[y];for(let x=0;x<row.length;x++){const col=NKC[row[x]];if(col){c.fillStyle=col;c.fillRect(NK.face>0?x0+x:x0+15-x,y0+y,1,1)}}}
  if(Date.now()-(S.nkg||0)>72e5&&Math.floor(T*2)%2)drawEmo(c,'!',px,y0-2)}
 function nkHit(x,y){if(!NK.on)return false;let px=NK.x*W,py=H*(.58+.3*NK.d);if(NK.mode==='ride'){const dd=S.dn.find(q=>q.id===NK.rid);if(dd){const p=wpos(dd);px=p.x;py=p.y-(HA[SP[dd.sp].a]||60)*p.s*.55}}
- if(Math.abs(x-px)<26&&y<py+8&&y>py-15*(W/LW)-20){nkTap();return true}return false}
+ if(Math.abs(x-px)<30&&y<py+8&&y>py-26*(W/LW)-20){nkTap();return true}return false}
 function nkTap(){S.nkm=(S.nkm||0)+1;NK.t=Math.max(NK.t,20);vib(10);sfx('pet');
  if(Date.now()-(S.nkg||0)>72e5){S.nkg=Date.now();const egg_=Math.random()<.2;if(egg_)giveEggs(GIFT_P);else earnC(evCoins(15));toast(egg_?'Neko: «Para ti.» ¡Te ha dado un huevo!':`Neko: «Para ti.» +${fmt(evCoins(15))} monedas`);logEv('Neko te dejó un regalo');sfx('coin');save();return}
  toast('Neko: «'+NKL[Math.random()*NKL.length|0]+'»')}
@@ -3183,7 +3183,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">Bienvenido de nuevo${S.pn?', '+esc(S.pn):''}</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
  ${r.br&&r.br.length>1?`<div class="wbb">${r.br.map(([z,c])=>`<span>${ico(ZONES[z].ic,20)}<b>${ZONES[z].n}</b><small>+${fmt(c)}</small></span>`).join('')}</div>`:''}<ul class="wbl">${L.map(([i,t])=>`<li><span class="wi">${i.startsWith('<svg')?i:`<i class="em em-${i==='🦖'?'d':i==='🥚'?'e':'f'}"></i>`}</span><span>${t}</span></li>`).join('')}</ul>
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">Continuar</button></div>`}
-if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend,packOK,sprite,heroSpr,HERO,setSty:v=>{DSTY=v;SPR.clear()}};
+if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend,packOK,get NK(){return NK},sprite,heroSpr,HERO,setSty:v=>{DSTY=v;SPR.clear()}};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
 setInterval(()=>{if((coinT=(coinT+1)%25)===0)strCoins();{const sq=seasonNow();if(sq&&!VISIT&&S.tut===99&&spCount()>=8&&(window.NP_HOUR===undefined||window.NP_DATE))chapQ('ss_'+sq.id)}hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick();chapTick();$('#tut').classList.toggle('behind',S.tut===99&&(!$('#ov').hidden||!$('#chap').hidden||!$('#modal').hidden||!$('#mom').hidden||!$('#dly').hidden));{const lb=$('#labb');if(lb)lb.hidden=VISIT||!unl('lab');const mb=$('#misb');if(mb){mb.hidden=true;if(!VISIT){dmNew();$('#misd').hidden=!(dmReady()||psReady())}}}},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
