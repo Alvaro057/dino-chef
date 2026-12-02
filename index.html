@@ -779,6 +779,64 @@ p,small,.hint,.muted,.tut p,.helpb li,.lres small,.rcol span,.hbc small,.ihb,#it
 .tdot{position:absolute;top:-8px;right:-8px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:#e03131;color:#fff;font-style:normal;font-weight:900;font-size:13px;box-shadow:0 0 0 2px var(--ol);animation:bob 1s steps(2) infinite}
 #nmm{background:rgba(20,16,10,.72)}#nmm>.hatch{background:#fff8e7;color:#2b1a0e;padding:16px 18px;box-shadow:0 0 0 3px #2b1a0e,0 8px 0 #2b1a0e;max-width:600px;text-shadow:none}#nmm>.hatch h2{color:#2b1a0e;text-shadow:none}#nmm .muted{color:#6a5a4a}
 .hbtns{display:flex;gap:8px}.hbtns .btn{flex:1}.btn.hlv{background:linear-gradient(#8aa0b4 0 50%,#6c7f92 50%)!important;color:#fff}
+
+/* ===== estilo Chillquarium: panel lateral claro ===== */
+.ov.side{justify-content:flex-end!important;align-items:stretch!important;padding:8px max(8px,var(--sr)) max(8px,var(--sb)) 8px!important;background:linear-gradient(90deg,rgba(5,10,8,0) 25%,rgba(5,10,8,.38))!important;backdrop-filter:none!important}
+.ov.side .pane{width:min(480px,62%)!important;height:100%;max-height:none!important;margin:0!important;border-radius:16px;background:#f6f2e9!important;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 3px #2b1a0e!important;animation:slin .22s ease-out}
+@keyframes slin{from{transform:translateX(50px);opacity:0}}
+.ov.side .pane header{margin:0!important;padding:10px 56px 8px 16px!important;background:#fff!important;border:0!important;box-shadow:0 2px 0 #e6dccb!important;border-radius:16px 16px 0 0;justify-content:flex-start}
+.ov.side .pane header h2{color:#2b1a0e!important;text-shadow:none!important;font-size:22px!important}
+.ov.side .x2{top:6px!important;right:8px!important;width:38px!important;height:38px!important;font-size:24px!important;border-radius:10px;box-shadow:0 0 0 2px var(--ol),0 3px 0 2px #7a1010!important}
+.ov.side #panel{padding:10px 12px 14px!important}
+.ov.side .sbar{flex-wrap:wrap;gap:6px}
+.itabs{display:flex;gap:4px;background:#e9e1d1;padding:4px;border-radius:12px;width:100%}
+.itabs .btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0!important;padding:5px 2px!important;background:transparent!important;color:#6a5a4a!important;box-shadow:none!important;border-radius:9px;font-size:11px!important;text-shadow:none!important}
+.itabs .btn.g{background:#fff!important;color:#2b1a0e!important;box-shadow:0 2px 0 #d6cab4!important}
+.itabs .btn span{font-family:'Nunito',sans-serif;font-weight:800}
+.ov.side .chip{border-radius:10px}
+.ov.side .goal{border-radius:14px;box-shadow:0 0 0 2px #e6dccb,0 3px 0 2px #e6dccb!important;background:#fff!important}
+.ov.side .bchips .bc{border-radius:999px;box-shadow:0 0 0 2px #e0d5c0;font-size:13px}.ov.side .bchips .bc.on{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.ov.side .bhead{border-radius:14px;box-shadow:none;background:linear-gradient(100deg,var(--bt) 0 55%,#f6f2e9)}
+.ov.side .shh{font-size:17px;margin:14px 2px 6px;color:#2b1a0e;text-shadow:none}
+.ov.side .eggs{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:10px!important;padding:2px!important}
+.ov.side .ec{width:auto!important;margin:0!important;border-radius:16px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb!important;padding:0 8px 8px!important;overflow:hidden;position:relative}
+.ov.side .ec::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--t)}
+.ov.side .ec .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;font-size:14px!important;margin:8px 0 0!important;box-shadow:none!important;padding:0!important}
+.ov.side .ec .eg{background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 35%,#fff) 0 38%,transparent 62%)!important;box-shadow:none!important;margin:4px 0!important;border-radius:12px}
+.ov.side .ec .eg svg,.ov.side .ec .eg canvas{animation:eflt 2.6s ease-in-out infinite}
+@keyframes eflt{50%{transform:translateY(-4px) rotate(-3deg)}}
+.ov.side .ec .rb{height:6px!important;border-radius:3px;overflow:hidden;box-shadow:none!important;margin:2px 4px 8px!important}
+.ov.side .ec .btn{width:100%;border-radius:10px}
+.ov.side .wkc,.ov.side .card{border-radius:14px}
+/* cartas de dinos */
+.ov.side .herd{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:10px!important}
+.ov.side .hc{border-radius:16px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb!important;padding:6px 6px 8px!important;position:relative;cursor:pointer;transition:transform .12s}
+.ov.side .hc:hover{transform:translateY(-2px)}
+.ov.side .hc .hpic{position:relative;height:74px;border-radius:12px;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--bg) 70%,#fff) 0 45%,color-mix(in srgb,var(--bg) 25%,#fff) 75%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--t) 60%,transparent)}
+.ov.side .hc canvas{width:84px;height:62px}
+.ov.side .hc .rk{position:absolute;left:5px;bottom:4px;padding:1px 6px;border-radius:6px;color:#fff;font:800 10px Nunito,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.ov.side .hc .vg{position:absolute;right:5px;bottom:4px;border-radius:6px}
+.ov.side .hc .fvs{position:absolute;left:5px;top:3px}.ov.side .hc .shb{position:absolute;right:6px;top:2px;color:#f2b705;font-size:16px;text-shadow:0 1px 0 #7a4a00}
+.ov.side .hc .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;font-size:13.5px!important;margin:6px 0 0!important;padding:0!important;box-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov.side .hc .bar{height:6px!important;border-radius:3px;overflow:hidden;margin:5px 2px 6px!important}
+.ov.side .hc .btn{width:100%;border-radius:10px}
+.ov.side .hc.sh{box-shadow:0 0 0 2px #ffd43b,0 0 16px 3px rgba(255,212,59,.7)!important}
+.ov.side .hfil .bc{border-radius:999px}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.ov.side .pane{width:min(460px,64%)!important}.ov.side .eggs{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))!important}.ov.side .herd{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important}.ov.side .pane header h2{font-size:19px!important}}
+@media (orientation:portrait){.ov.side .pane{width:100%!important}}
+.ov.side .pane header::before,.ov.side .pane header::after{display:none!important}
+body:has(#ov.side:not([hidden])) .bnm{opacity:0}
+.ov.side .hc{min-height:0!important;height:auto!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
+.ov.side .hc .hpic{width:100%!important;flex:none}
+.ov.side .hc canvas{width:84px!important;height:62px!important}
+.ov.side .hc .qs{display:flex;justify-content:center;margin:1px 0 0!important}
+.ov.side .hc .bar{width:auto!important;box-shadow:none!important;background:#eee6d6}
+.ov.side .hc .btn{width:100%!important;margin-top:auto}
+.ov.side .hc .vg{top:auto!important;left:auto!important}.ov.side .hc .fvs{top:3px!important;right:auto!important;font-size:17px}
+.ov.side .bhead{display:none}
+.ov.side .pane header{width:100%!important;max-width:none!important;box-sizing:border-box}.hfv{display:block;margin-top:auto;padding:6px;border-radius:10px;background:#fff3bf;color:#7a5a00;font-weight:800;font-size:12px;text-align:center}.hc:not(.ov.side .hc) .hfv{display:none}
+.ov.side .goal div>b,.ov.side .goal div>small,.ov.side .goal div>span{white-space:nowrap}
+.ov.side .goal>div{flex:1;min-width:0}.ov.side .goal>div>b{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}.ov.side .goal>div>b svg{flex:none}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -1682,8 +1740,8 @@ const instHTML=()=>{if(!unl('vis'))return '';const z=0,I=instOf(z),v=visitors(z)
 let tab='huevos',dexZ=null,shopT='egg',shopZ=null,herdZ=null,herdS='g';
 const dupList=()=>{const best={},out=[];for(const d of S.dn){if(d.g<1||d.fav||d.pipo)continue;const k=d.sp+'-'+d.v+(d.sh?'s':'');(best[k]=best[k]||[]).push(d)}for(const k in best){const L=best[k].sort((a,b)=>(b.q||1)-(a.q||1)||sellVal(b)-sellVal(a));out.push(...L.slice(1))}return out};const shopOK=()=>({deco:'deco'})[shopT];
 const MIC={amigos:`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm8.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.6 0-6.5 2-6.5 4.4V20h13v-2.6C14.5 15 11.6 13 8 13zm8.5 0c-.7 0-1.4.1-2 .3 1.3 1 2 2.4 2 4.1V20h6v-2.4c0-2.5-2.7-4.6-6-4.6z"/></svg>`,mejoras: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>`, rank: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg>`, cuenta: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z"/></svg>`, fs: `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
-const stabs=()=>`<div class="stabs">${[['egg','Huevos'],['bio','Recintos'],['park','Parque'],['up','Mejoras'],['deco','Decoración','deco']].filter(q=>!q[2]||unl(q[2])).map(([k,n])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${n}</button>`).join('')}</div>`;
-function render(){const el=$('#panel');if(tab=='mapa'){tab='huevos';shopT='bio'}if(tab=='arbol'){tab='huevos';shopT='up'}if(tab=='huevos'&&!['egg','bio','park','up','deco'].includes(shopT))shopT='egg';if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tus dinos',dex:'Libro de las Especies',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mis:'Misiones diarias',pase:'Pase de temporada',arbol:'Mejoras',reab:'Reabrir el parque',lab:'Laboratorio',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Recintos',obj:'Tareas',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
+const stabs=()=>`<div class="stabs itabs">${[['egg','Huevos','egg'],['bio','Recintos','forest'],['park','Parque','boot'],['up','Mejoras','pts'],['deco','Decoración','leaf','deco']].filter(q=>!q[3]||unl(q[3])).map(([k,n,ic])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${ico(ic,18)}<span>${n}</span></button>`).join('')}</div>`;
+function render(){const el=$('#panel');$('#ov').classList.toggle('side',tab==='huevos'||tab==='manada');if(tab=='mapa'){tab='huevos';shopT='bio'}if(tab=='arbol'){tab='huevos';shopT='up'}if(tab=='huevos'&&!['egg','bio','park','up','deco'].includes(shopT))shopT='egg';if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tus dinos',dex:'Libro de las Especies',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mis:'Misiones diarias',pase:'Pase de temporada',arbol:'Mejoras',reab:'Reabrir el parque',lab:'Laboratorio',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Recintos',obj:'Tareas',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
 
  if(false){}
  else if(tab=='huevos'&&shopT==='up')treeUI(el);
@@ -1707,10 +1765,11 @@ function render(){const el=$('#panel');if(tab=='mapa'){tab='huevos';shopT='bio'}
   el.innerHTML=`<div class="sbar"><span class="chip">${ico('dino',20)}<b>${S.dn.filter(d=>!d.pipo).length}/${cap()}</b></span>${unl('lab')?`<span class="chip">${ico('dna',18)}<b>${fmt(S.adn||0)}</b></span>`:''}<button class="btn s" data-act="selldup" ${dup.length?'':'disabled'}>Vender repetidos (${dup.length}) · ${COIN}${fmt(dup.reduce((a,d)=>a+sellVal(d),0))}</button><button class="btn s g" data-act="sellall" id="sa" ${g.length?'':'disabled'}>Vender ${g.length} adultos · ${COIN}${fmt(g.reduce((a,d)=>a+sellVal(d),0))}</button>${helpBtn('herd')}</div>
   <div class="hfil"><div class="bchips">${[null,...S.zn.slice().sort((a,b)=>a-b)].map(z=>`<button class="bc${herdZ===z?' on':''}" data-act="herdz" data-z="${z??''}">${z==null?'Todos':ico(ZONES[z].ic,16)+'<span>'+ZONES[z].n+' '+inB(z)+'/'+capB(z)+'</span>'}</button>`).join('')}</div>
   <div class="hso">${[['g','Crecimiento'],['v','Valor'],['r','Rareza']].map(([k,n])=>`<button class="bc${herdS===k?' on':''}" data-act="herds" data-k="${k}">${n}</button>`).join('')}</div></div>`+
-  (L.length?`<div class="herd">`+L.slice().sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||SO[herdS](a,b)).map(d=>{const sp=SP[d.sp];return `<div class="hc${d.fav?' fv':''}${dup.includes(d)?' dp':''}${d.sh?' sh':''}" id="r${d.id}" style="--t:${RAR[sp.r].c}"><div class="nm">${d.nm?esc(d.nm):sp.n}</div>${qStars(d.q)}
-   ${d.v?`<span class="vg" style="background:${VAR[d.v].c}" title="${VAR[d.v].n}">×${VAR[d.v].m}</span>`:''}${d.fav?'<span class="fvs">★</span>':''}<canvas data-sp="${d.sp}" data-v="${d.v}" data-w="84" data-h="62"></canvas>
+  (L.length?`<div class="herd">`+L.slice().sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||SO[herdS](a,b)).map(d=>{const sp=SP[d.sp];return `<div class="hc${d.fav?' fv':''}${dup.includes(d)?' dp':''}${d.sh?' sh':''}" id="r${d.id}" style="--t:${RAR[sp.r].c};--bg:${ZONES[sp.zo].th.ground[1]}" data-act="hsel" data-id="${d.id}">
+   <div class="hpic"><canvas data-sp="${d.sp}" data-v="${d.v}" data-w="84" data-h="62"></canvas>${d.v?`<span class="vg" style="background:${VAR[d.v].c}" title="${VAR[d.v].n}">×${VAR[d.v].m}</span>`:''}${d.fav?'<span class="fvs">★</span>':''}${d.sh?'<span class="shb">✦</span>':''}<span class="rk" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span></div>
+   <div class="nm">${d.nm?esc(d.nm):sp.n}</div>${qStars(d.q)}
    <div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
-   ${d.fav||d.pipo?'<span class="vl" hidden></span>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button>`}</div>`}).join('')+`</div>`
+   ${d.fav||d.pipo?`<span class="vl" hidden></span><span class="hfv">${d.pipo?'Pipo':'★ Favorito'}</span>`:`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button>`}</div>`}).join('')+`</div>`
   :`<div class="empty">${ico('egg',48)}<br>${herdZ==null?'Tu parque está vacío.<br>Compra un huevo para empezar.':'Este recinto está vacío.'}</div>`)}
  else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length,DZ=dexZ??0,left=regLeft(DZ),rs=regSp(DZ).length,claimed=(S.regc||[]).includes(DZ);
   const sc=spCount(),st0=spTotal(),fd=famDone();el.innerHTML=`<div class="sbar"><span class="chip big">${ico('dino',22)}<b>${sc}<small>/${st0}</small></b></span><div class="bar dxb"><i style="width:${sc/st0*100}%"></i></div><span class="chip up">${COIN}<b>+${Math.round((colMul()-1)*100)}%</b></span>${helpBtn('dex')}</div>
@@ -2210,6 +2269,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='herds'){herdS=b.dataset.k;render()}
  else if(a=='selldup'){const L=dupList();if(L.length){let c=0;for(const d of L){c+=sellVal(d);sell(d.id)}bigPop('+'+fmt(c));toast(`Vendidos ${L.length} repetidos: +${fmt(c)} monedas`);render()}}
  else if(a=='buypark'){const q=PARK.find(z=>z.k===b.dataset.k);S.own=S.own||[];if(q&&!S.own.includes(q.k)&&S.c>=q.c){S.c-=q.c;S.own.push(q.k);sfx('legend');vib([30,40,60]);logEv('Nuevo en el parque: '+q.n);toast(q.n+': ¡ya es tuyo!');if(q.k==='expl')setTimeout(()=>nekoSay('Llega <b>Tina</b>: tócala en la entrada para mandarla de expedición','boot'),800);if(q.k==='lab')setTimeout(()=>nekoSay('Al vender dinos ganas <b>ADN</b> para el laboratorio','dna'),800);save();render();hud()}}
+ else if(a=='hsel'){if(e.target.closest('button'))return;sel=+b.dataset.id;$('#ov').hidden=true;const d=S.dn.find(z=>z.id===sel);if(d&&!inView(d))goZone(SP[d.sp].zo);info()}
  else if(a=='shopz'){shopZ=+b.dataset.z;render()}
  else if(a=='zone'){goZone(+b.dataset.z);$('#ov').hidden=true}
  else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&!owns(z)&&z===ZONES.findIndex((q,i)=>!owns(i))){addXP(100);S.c-=c;S.zn.push(z);sfx('legend');vib([30,40,60]);goZone(z);$('#ov').hidden=true;logEv('Nuevo recinto: '+ZONES[z].n);{const CH={1:'c2',2:'c3',3:'c4',4:'c5'};if(CH[z])setTimeout(()=>chapQ(CH[z]),2500)}setTimeout(()=>{tab='huevos';shopT='egg';shopZ=z;render();$('#ov').hidden=false},900);toast(`Nuevo recinto: ${ZONES[z].n}. Sus huevos ya están en la Tienda`)}}
