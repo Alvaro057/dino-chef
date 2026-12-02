@@ -858,6 +858,7 @@ body:has(#ov.side:not([hidden])) .bnm{opacity:0}
 .upl{display:grid;gap:8px}.upi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.upi b{display:block;font-size:16px}.upi small{color:var(--mute);display:block}.upd{display:flex;gap:3px;margin-top:5px}.upd i{width:14px;height:6px;border-radius:3px;background:#e6dccb}.upd i.on{background:#40c057}
 .dock .dxc{bottom:auto!important;top:-9px;left:auto!important;right:-6px;transform:none!important;border-radius:6px;padding:0 5px;font-family:'Nunito',sans-serif;font-weight:800}
 
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.stc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb;text-align:center}.stc canvas{width:96px;height:80px}.stc b{font-size:13.5px;line-height:1.15}.stc small{color:#2f9e44;font-weight:800}.stc .btn{width:100%;border-radius:10px;margin-top:auto}.stc.lkd canvas{filter:brightness(0) opacity(.25)}.stc.got{background:#f1fbe9}.lkt{color:#9a8a78;font-weight:800;font-size:13px;margin-top:auto}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -1186,7 +1187,7 @@ if(S.z==null)S.z=0;if(!Array.isArray(S.zn))S.zn=[0];if(!S.zd)S.zd={};
 /* un solo parque: los dinos que estaban en otras zonas vienen todos aquí */
 if(Object.keys(S.zd).length){for(const k in S.zd)S.dn=S.dn.concat((S.zd[k]||[]).map(prep));S.zd={}}
 const allDinos=()=>S.dn;
-const rateOf=d=>d.g>=1?val(d)*.000035*(S.up[14]&&d.fr?1.25:1)*[1,1.15,1.3][happy(d)]:0;
+const rateOf=d=>d.g>=1?val(d)*.000035*strMul(SP[d.sp].zo)*(S.up[14]&&d.fr?1.25:1)*[1,1.15,1.3][happy(d)]:0;
 const SELLX=3;const sellVal=d=>Math.round(val(d)*(d.g>=1?SELLX:1));
 const decoAll=()=>Object.values(S.deco||{}).flat();
 const decoMul=()=>1+Math.min(.6,decoAll().reduce((a,o)=>a+(DECOS.find(q=>q.id===o.t)?.prize?.1:.03),0));
@@ -1346,7 +1347,7 @@ function thumb(cv,i,v,sil){const w=+cv.dataset.w||64,h=+cv.dataset.h||54,lw=Math
  cv.width=lw;cv.height=lh;cv.style.width=w+'px';cv.style.height=h+'px';
  const c=cv.getContext('2d'),sp=SP[i],fly=sp.a=='flyer',tall=sp.a=='sauropod'?106:fly?60:88,k=Math.min(lw/136,lh/tall)*.95,o=sprite(i,v,k,1,false,0,sil?'#2c3a2b':false);
  c.imageSmoothingEnabled=false;c.drawImage(o.c,Math.round(lw*.5+(fly?-8:14)*k-o.ox),Math.round((fly?lh/2+45*k:lh*.95)-o.oy))}
-const fillThumbs=root=>{root.querySelectorAll('canvas[data-sp]').forEach(c=>thumb(c,+c.dataset.sp,+c.dataset.v,c.dataset.sil=='1'));root.querySelectorAll('.xpz canvas[data-deco]').forEach(cn=>{const w=+cn.dataset.w,h=+cn.dataset.h,lw=w>>1,lh=h>>1;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,.32);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-2-o.oy))})};
+const fillThumbs=root=>{root.querySelectorAll('canvas[data-sp]').forEach(c=>thumb(c,+c.dataset.sp,+c.dataset.v,c.dataset.sil=='1'));root.querySelectorAll('.xpz canvas[data-deco],.stc canvas[data-deco]').forEach(cn=>{const w=+cn.dataset.w,h=+cn.dataset.h,lw=w>>1,lh=h>>1;cn.width=lw;cn.height=lh;cn.style.width=w+'px';cn.style.height=h+'px';const x=cn.getContext('2d'),o=decoSpr(cn.dataset.deco,.32);x.imageSmoothingEnabled=false;x.drawImage(o.c,Math.round(lw/2-o.ox),Math.round(lh-2-o.oy))})};
 
 /* ---------- valle (pixel art a baja resolución) ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let W=300,H=300,LW=150,LH=150,PX=2,front=[],clouds=[],BG=null,T=0,sel=null;
@@ -1592,7 +1593,7 @@ function decoSpr(t,sc){sc=Math.max(.05,Math.round(sc*28)/28);const key=t+'|'+sc;
  try{const im=x.getImageData(0,0,w,h),a=im.data,src=a.slice(),q=rgb(OUT),op=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&src[(j*w+i)*4+3]>0;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4;if(src[p+3])continue;if(op(i+1,j)||op(i-1,j)||op(i,j+1)||op(i,j-1)){a[p]=q[0];a[p+1]=q[1];a[p+2]=q[2];a[p+3]=255}}x.putImageData(im,0,0)}catch(e){}
  o={c,ox,oy};DSPR.set(key,o);return o}
-function decoPos(o){const D=DECOS.find(q=>q.id===o.t)||DECOS[0],s=Math.min(W,H*1.45,640)/430*(.78+.32*o.d)*.88*D.z;return{x:o.x*W,y:H*(.58+.3*o.d),s}}
+function decoPos(o){const D=DECOS.find(q=>q.id===o.t)||DECOS[0],s=Math.min(W,H*1.45,640)/430*(.78+.32*o.d)*(H<430?.76:.88)*D.z*(o.big||1);return{x:o.x*W,y:H*(.58+.3*o.d),s}}
 let DM=false,dSel=null,dDrag=null;
 function decoUI(){const el=$('#dm');if(!DM){el.hidden=true;return}el.hidden=false;
  el.innerHTML=`<span>Modo construcción: arrastra los objetos para colocarlos.</span>${dSel?`<button class="btn s" style="background:#c92a2a;box-shadow:none" data-act="decodel">Quitar (+${fmt(Math.round((dSel.pr||0)/2))})</button>`:''}<button class="btn s g" data-act="decodone">Listo</button>`}
@@ -1686,7 +1687,7 @@ function drawEmo(c,k,x,y){const[m,col]=EMO[k],w=m[0].length,h=m.length,bw=w+4,bh
 let last=performance.now();
 function frame(now){const rdt=Math.min((now-last)/1000,28800),dt=Math.min(rdt,.05);last=now;T+=dt;grow(rdt);income(rdt);{const tg=S.c+(S.acc||0);if(cDisp===null)cDisp=tg;const d0=tg-cDisp;cDisp=Math.abs(d0)<.05?tg:cDisp+d0*Math.min(1,Math.abs(d0)>Math.max(50,rateTot()*3)?dt*7:dt*20);const t0=fmtC(cDisp);const el=$('#cn');if(el.textContent!==t0)el.textContent=t0}
  const c=cx,k=LW/W,ky=LH/H;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;if(!BG)resize();bg(T);drawBuildings(c);
- const list=S.dn.filter(inView).concat(S.deco[S.z||0]||[]).sort((a,b)=>((a.t?0:SP[a.sp].a=='flyer'?1:SP[a.sp].a=='marine'?-1:0)-(b.t?0:SP[b.sp].a=='flyer'?1:SP[b.sp].a=='marine'?-1:0))||a.d-b.d);
+ const list=S.dn.filter(inView).concat(S.deco[S.z||0]||[],strObjs()).sort((a,b)=>((a.t?0:SP[a.sp].a=='flyer'?1:SP[a.sp].a=='marine'?-1:0)-(b.t?0:SP[b.sp].a=='flyer'?1:SP[b.sp].a=='marine'?-1:0))||a.d-b.d);
  for(const d of list){if(d.t){const q=decoPos(d),o=decoSpr(d.t,q.s*k),qx=Math.round(q.x*k),qy=Math.round(q.y*ky);
    if(DM&&dSel===d){c.fillStyle='#ffffff';const rx=Math.round(30*q.s*k)+3,ry=Math.max(2,Math.round(6*q.s*ky));for(let i=0;i<40;i+=2){const a=i/40*PI*2+T;c.fillRect(qx+Math.round(Math.cos(a)*rx),qy+Math.round(Math.sin(a)*ry),1,1)}}
    c.drawImage(o.c,qx-o.ox+(d.wb>T?Math.round(Math.sin(T*35)):0),qy-o.oy+(d.t==='globo'?Math.round(Math.sin(T*1.5+d.id)*2):0));animDeco(c,d,qx,qy,q.s*k);continue}
@@ -1768,12 +1769,13 @@ const instHTML=()=>{return '';const z=0,I=instOf(z),v=visitors(z),st=stars(z);re
 let tab='huevos',dexZ=null,shopT='egg',shopZ=null,herdZ=null,herdS='g';
 const dupList=()=>{const best={},out=[];for(const d of S.dn){if(d.g<1||d.fav||d.pipo)continue;const k=d.sp+'-'+d.v+(d.sh?'s':'');(best[k]=best[k]||[]).push(d)}for(const k in best){const L=best[k].sort((a,b)=>(b.q||1)-(a.q||1)||sellVal(b)-sellVal(a));out.push(...L.slice(1))}return out};const shopOK=()=>({deco:'deco'})[shopT];
 const MIC={amigos:`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm8.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.6 0-6.5 2-6.5 4.4V20h13v-2.6C14.5 15 11.6 13 8 13zm8.5 0c-.7 0-1.4.1-2 .3 1.3 1 2 2.4 2 4.1V20h6v-2.4c0-2.5-2.7-4.6-6-4.6z"/></svg>`,mejoras: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>`, rank: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg>`, cuenta: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z"/></svg>`, fs: `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
-const stabs=()=>`<div class="stabs itabs">${[['egg','Huevos','egg'],['bio','Recintos','forest'],['park','Parque','boot'],['up','Mejoras','pts'],['deco','Decoración','leaf','deco']].filter(q=>!q[3]||unl(q[3])).map(([k,n,ic])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${ico(ic,18)}<span>${n}</span></button>`).join('')}</div>`;
-function render(){const el=$('#panel');$('#ov').classList.toggle('side',tab==='huevos'||tab==='manada');$('#ov').classList.add('lite');if(tab=='mapa'){tab='huevos';shopT='bio'}if(tab=='arbol'){tab='huevos';shopT='up'}if(tab=='huevos'&&!['egg','bio','park','up','deco'].includes(shopT))shopT='egg';if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tus dinos',dex:'Libro de las Especies',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mis:'Misiones diarias',pase:'Pase de temporada',arbol:'Mejoras',reab:'Reabrir el parque',lab:'Laboratorio',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Recintos',obj:'Tareas',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
+const stabs=()=>`<div class="stabs itabs">${[['egg','Huevos','egg'],['str','Paisaje','volcano'],['bio','Recintos','forest'],['park','Parque','boot'],['up','Mejoras','pts']].filter(q=>!q[3]||unl(q[3])).map(([k,n,ic])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${ico(ic,18)}<span>${n}</span></button>`).join('')}</div>`;
+function render(){const el=$('#panel');$('#ov').classList.toggle('side',tab==='huevos'||tab==='manada');$('#ov').classList.add('lite');if(tab=='mapa'){tab='huevos';shopT='bio'}if(tab=='arbol'){tab='huevos';shopT='up'}if(tab=='huevos'&&!['egg','bio','park','up','deco','str'].includes(shopT))shopT='egg';if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tus dinos',dex:'Libro de las Especies',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mis:'Misiones diarias',pase:'Pase de temporada',arbol:'Mejoras',reab:'Reabrir el parque',lab:'Laboratorio',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Recintos',obj:'Tareas',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
 
  if(false){}
  else if(tab=='huevos'&&shopT==='up')treeUI(el);
  else if(tab=='huevos'&&shopT==='park')parkUI(el);
+ else if(tab=='huevos'&&shopT==='str')strUI(el);
  else if(tab=='huevos'&&shopT==='deco'){const own=(S.deco[S.z||0]||[]).length;
   el.innerHTML=`<div class="sbar">${stabs()}<span class="chip up">${COIN}<b>+${Math.round((decoMul()-1)*100)}%</b></span>${own?`<button class="btn s g" data-act="decomode">Mover (${own})</button>`:''}${helpBtn('deco')}</div>
   <div class="habs">${Object.keys(HABN).map(h=>{const want=S.dn.filter(d=>FHAB[SP[d.sp].a]===h).length,n=habCount(h);return `<span class="hbc${n?' ok':want?' need':''}">${ico(HABI[h],18)}<b>${HABN[h]}</b><small>${n} obj. · ${want} dino${want===1?'':'s'}</small></span>`}).join('')}</div>
@@ -1829,6 +1831,18 @@ function render(){const el=$('#panel');$('#ov').classList.toggle('side',tab==='h
  else if(tab=='pase')paseUI(el);
  else{tab='menu';render();return}
  fillThumbs(el);hud()}
+/* ---------- estructuras del paisaje: se compran y aparecen en su sitio ---------- */
+const STR=[
+ [['estanque','Estanque con cascada',.12,.1,1.7],['huesos','Esqueleto de T-rex',.36,.02,1.6],['arbolgrande','Árbol milenario',.6,.04,1.9],['arcoroca','Arco de roca',.9,.2,1.6],['geiser','Géiser',.24,.5,1.9]],
+ [['casaarbol','Casa del árbol',.18,.12,1.7],['cascada','Cascada del bosque',.42,.02,1.7],['setas','Claro de setas gigantes',.66,.1,1.6],['puente','Puente de troncos',.88,.28,1.5],['molino','Molino de agua',.3,.45,1.5]],
+ [['arcoroca','Gran arco de arenisca',.14,.06,1.9],['cueva','Cueva del cañón',.42,.0,1.7],['totem','Tótem antiguo',.66,.08,1.6],['cristales','Veta de cristales',.88,.25,1.5],['menhir','Menhires',.28,.48,1.4]],
+ [['nenufares','Charca de nenúfares',.12,.12,1.7],['cicas','Bosque de cicas',.34,.02,1.8],['tronco','Tronco gigante caído',.84,.3,1.7],['geiser','Fumarola',.58,.06,1.4],['estanque','Ciénaga con cascada',.24,.5,1.5]],
+ [['cristales','Cristales del meteorito',.12,.08,1.8],['cueva','Nido en la roca',.4,.0,1.7],['antorcha','Antorchas volcánicas',.64,.08,1.5],['globo','Globo de observación',.86,.05,1.6],['ambar','Ámbar gigante',.28,.5,1.7]],
+ [['palmera','Palmeras de la orilla',.14,.16,1.7],['arcoroca','Arco marino',.3,.02,1.8],['cascada','Cascada a la laguna',.7,.02,1.7],['puente','Muelle de madera',.92,.25,1.5],['globo','Faro flotante',.52,.0,1.4]]];
+const strCost=(z,k)=>Math.round(Math.max(2500,ZONES[z].cost)*[.25,.6,1.2,2.5,5][k]/10)*10;
+const strOwn=z=>((S.str||{})[z]||[]).length;
+const strObjs=()=>{const z=S.z||0,n=strOwn(z);return STR[z].slice(0,n).map((q,k)=>({id:-100-z*10-k,t:q[0],x:q[2],d:q[3],big:q[4],str:1}))};
+const strMul=z=>1+.1*strOwn(z);
 let biosK='';const bName=z=>((S.zname||{})[z])||ZONES[z].n;
 function biosUI(){const z0=S.z||0,nx=ZONES.findIndex((z,i)=>!owns(i)),L=ZONES.map((z,i)=>i).filter(i=>owns(i)||i===nx),k=JSON.stringify(S.zname||{})+L.map(i=>i+':'+(owns(i)?inB(i)+'/'+capB(i):S.c>=ZONES[i].cost?'y':'n')).join()+'|'+z0;
  if(k===biosK)return;biosK=k;const z=ZONES[z0];$('#cp').innerHTML=`<b>${esc(bName(z0))}</b><small>${inB(z0)}/${capB(z0)} · ${z.fam}</small>`;
@@ -1855,6 +1869,11 @@ function wkEgg(){const p=PACKS[WK_P],v=WKV[wkNum()%WKV.length];if(!p)return p;Ob
 function famShop(){const L=PACKS.map((p,i)=>[p,i]).filter(([p])=>p.famEgg);const un=L.filter(([p])=>famUnl(p.fam));const nx=L.filter(([p])=>!famUnl(p.fam)).map(([p])=>[p,SP.filter((q,i)=>q.a===p.fam&&!q.ss&&hasSp(i)).length]).sort((a,b)=>b[1]-a[1])[0];
  return `<h3 class="shh">Huevos de familia <small>${un.length}/10</small></h3><div class="eggs">${un.map(([p,i])=>`<div class="ec" style="--t:${p.p}" title="${p.d}"><div class="nm">${ARCH[p.fam]}</div><div class="eg">${egg(p.e,p.p,60)}<span class="x3">×3</span></div><div class="rb">${p.w.map((x,r)=>x?`<i style="flex:${x};background:${RAR[r].c}"></i>`:'').join('')}</div>${buyBtn(p,i)}</div>`).join('')}${nx?lockCard(ARCH[nx[0].fam],`Descubre ${3-nx[1]} más`,SP.map((q,j)=>j).filter(j=>SP[j].a===nx[0].fam&&!SP[j].ss&&owns(SP[j].zo)),60):''}</div>`}
 const lockCard=(nm,lbl,pool,sz)=>{const nw=pool.filter(i=>!hasSp(i)),sh=(nw.length?nw:pool).slice(0,3);return `<div class="ec lock"><div class="nm">${nm}</div><div class="eg">${egg('#55606a','#3a424a',sz||64)}<span class="lk">${ico('lock',26)}</span></div>${sh.length?`<div class="lsil">${sh.map(i=>`<canvas data-sp="${i}" data-v="0" data-sil="1" data-w="32" data-h="24"></canvas>`).join('')}</div><small class="lsn">${nw.length?`${nw.length} especie${nw.length===1?'':'s'} nueva${nw.length===1?'':'s'} dentro`:'Ya las conoces todas'}</small>`:''}<b class="lkv">${lbl}</b></div>`};
+function strUI(el){if(shopZ==null||!owns(shopZ))shopZ=S.z||0;const z=shopZ,n=strOwn(z);
+ el.innerHTML=`<div class="sbar">${stabs()}<span class="chip">${COIN}<b>${fmt(S.c)}</b></span></div>
+ <div class="bchips">${S.zn.slice().sort((a,b)=>a-b).map(i=>`<button class="bc${i===z?' on':''}" data-act="shopz" data-z="${i}">${ico(ZONES[i].ic,18)}<span>${ZONES[i].n} ${strOwn(i)}/5</span></button>`).join('')}</div>
+ <p class="hint">Cada estructura cambia el paisaje de <b>${esc(bName(z))}</b> y hace que sus dinos produzcan un <b>10% más</b>.</p><div class="stl">`+
+ STR[z].map((q,k)=>{const got=k<n,next=k===n,c=strCost(z,k);return `<div class="stc${got?' got':''}${got||next?'':' lkd'}"><canvas data-deco="${q[0]}" data-w="96" data-h="80"></canvas><b>${q[1]}</b><small>+10% producción</small>${got?'<span class="done">✓ En el recinto</span>':next?`<button class="btn${S.c>=c?' g':''}" data-act="buystr" data-z="${z}" data-cost="${c}">${COIN}${fmt(c)}</button>`:`<span class="lkt">${ico('lock',14)} ${COIN}${fmt(c)}</span>`}</div>`}).join('')+`</div>`;fillThumbs(el)}
 function parkUI(el){const own=S.own||[];
  el.innerHTML=`<div class="sbar">${stabs()}<span class="chip">${COIN}<b>${fmt(S.c)}</b></span></div><p class="hint">Mejora tu parque con monedas: cada compra abre algo nuevo para siempre.</p><div class="pkl">`+
  PARK.map(q=>{const h=own.includes(q.k);return `<div class="card pki${h?' got':''}"><span class="pkic">${ico(q.i,34)}</span><div><b>${q.n}</b><small>${q.d}</small></div>${h?'<span class="done">✓ Tuyo</span>':`<button class="btn${S.c>=q.c?' g':''}" data-act="buypark" data-k="${q.k}" data-cost="${q.c}">${COIN}${fmt(q.c)}</button>`}</div>`}).join('')+
@@ -2191,8 +2210,7 @@ function claimDaily(st){sfx('daily');addXP(15);const d=DAYS[(st-1)%7];S.daily={l
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
 /* ---------- sistemas que se abren poco a poco ---------- */
-const PARK=[{k:'deco',n:'Decoración',d:'Adornos para tus recintos. Los dinos que tienen su hábitat cerca producen más.',c:400,i:'leaf'},
- {k:'expl',n:'Campamento de Tina',d:'Tina sale de expedición y vuelve con monedas y huevos.',c:4000,i:'boot'},
+const PARK=[{k:'expl',n:'Campamento de Tina',d:'Tina sale de expedición y vuelve con monedas y huevos.',c:4000,i:'boot'},
  {k:'run',n:'Pista de carreras',d:'Elige un dino y corre por el valle. Tres carreras con premio al día.',c:9000,i:'party'},
  {k:'lab',n:'Laboratorio',d:'Cruza dinos: mejores genes y especies híbridas.',c:150000,i:'flask'}];
 const UNL=[];
@@ -2295,6 +2313,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='selldup'){const L=dupList();if(L.length){let c=0;for(const d of L){c+=sellVal(d);sell(d.id)}bigPop('+'+fmt(c));toast(`Vendidos ${L.length} repetidos: +${fmt(c)} monedas`);render()}}
  else if(a=='buypark'){const q=PARK.find(z=>z.k===b.dataset.k);S.own=S.own||[];if(q&&!S.own.includes(q.k)&&S.c>=q.c){S.c-=q.c;S.own.push(q.k);sfx('legend');vib([30,40,60]);logEv('Nuevo en el parque: '+q.n);toast(q.n+': ¡ya es tuyo!');if(q.k==='expl')setTimeout(()=>nekoSay('Llega <b>Tina</b>: tócala en la entrada para mandarla de expedición','boot'),800);if(q.k==='lab')setTimeout(()=>nekoSay('Al vender dinos ganas <b>ADN</b> para el laboratorio','dna'),800);save();render();hud()}}
  else if(a=='hsel'){if(e.target.closest('button'))return;sel=+b.dataset.id;$('#ov').hidden=true;const d=S.dn.find(z=>z.id===sel);if(d&&!inView(d))goZone(SP[d.sp].zo);info()}
+ else if(a=='buystr'){const z=+b.dataset.z,k=strOwn(z),c=strCost(z,k);if(k<5&&owns(z)&&S.c>=c){S.c-=c;S.str=S.str||{};(S.str[z]=S.str[z]||[]).push(STR[z][k][0]);sfx('legend');vib([30,40,60]);save();if((S.z||0)!==z)goZone(z);$('#ov').hidden=true;const q=STR[z][k],p={x:q[2]*W,y:H*(.58+.3*q[3])};for(let i=0;i<30;i++)spark(p.x+(Math.random()-.5)*120,p.y-Math.random()*90);bigPop(q[1]+'!');toast(`${q[1]}: sus dinos producen un 10% más`);logEv('Nueva estructura: '+q[1]);dmAdd('deco',1);hud()}}
  else if(a=='shopz'){shopZ=+b.dataset.z;render()}
  else if(a=='zone'){goZone(+b.dataset.z);$('#ov').hidden=true}
  else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&!owns(z)&&z===ZONES.findIndex((q,i)=>!owns(i))){addXP(100);S.c-=c;S.zn.push(z);sfx('legend');vib([30,40,60]);goZone(z);$('#ov').hidden=true;logEv('Nuevo recinto: '+ZONES[z].n);{const CH={1:'c2',2:'c3',3:'c4',4:'c5'};if(CH[z])setTimeout(()=>chapQ(CH[z]),2500)}setTimeout(()=>{tab='huevos';shopT='egg';shopZ=z;render();$('#ov').hidden=false},900);toast(`Nuevo recinto: ${ZONES[z].n}. Sus huevos ya están en la Tienda`)}}
@@ -2518,7 +2537,7 @@ function doReopen(){if(S.zn.length<6)return;const g=reGain(),keep=S.dn.filter(d=
 let LCAT=false,EPROV=false;const catCost=()=>Math.max(500,evCoins(20)),provCost=()=>Math.max(300,evCoins(15));
 const MPOOL=[['huevos','Abre {n} huevos',6,()=>1,'egg'],['caricias','Acaricia dinos {n} veces',25,()=>1,'heart'],['vender','Vende {n} dinos',5,()=>1,'dino'],
  ['evento','Toca {n} acontecimientos',2,()=>unl('eventos'),'radar'],['tina','Manda a Tina de expedición',1,()=>exOn(),'pack'],['cruce','Haz un cruce en el laboratorio',1,()=>unl('lab'),'flask'],
- ['deco','Compra una decoración',1,()=>unl('deco'),'leaf'],['comida','Da de comer a los dinos {n} veces',2,()=>1,'nest'],['monedas','Gana {n} monedas',0,()=>1,'ticket']];
+ ['deco','Compra una estructura del paisaje',1,()=>Object.values(S.str||{}).flat().length,'leaf'],['comida','Da de comer a los dinos {n} veces',2,()=>1,'nest'],['monedas','Gana {n} monedas',0,()=>1,'ticket']];
 function dmNew(){const td=today();if(S.dm&&S.dm.d===td)return;const ok=MPOOL.filter(m=>m[3]());const pick=[];while(pick.length<3&&ok.length){pick.push(ok.splice(Math.random()*ok.length|0,1)[0])}
  S.dm={d:td,all:0,m:pick.map(m=>({k:m[0],n:m[0]==='monedas'?Math.max(1000,Math.round(evCoins(25)/100)*100):m[2],v:0,c:0}))}}
 function dmAdd(k,n){if(VISIT||!S.dm||S.dm.d!==today())return;for(const m of S.dm.m)if(m.k===k&&!m.c&&m.v<m.n){m.v=Math.min(m.n,m.v+(n||1))}}
