@@ -1062,6 +1062,12 @@ Object.entries(SSP).forEach(([ss,L])=>L.forEach(q=>SP.push({n:q[0],r:q[1],a:q[2]
 /* cada familia vive en un recinto (bioma); su índice hace de «zona» para precios, tiempos y Libro */
 const BIO={theropod:0,raptor:0,sauropod:1,hadro:1,therizino:1,ankylo:2,stego:2,pachy:2,ceratops:3,flyer:4,marine:5};
 SP.forEach(q=>q.zo=BIO[q.a]??0);
+/* formas distintas dentro de cada familia: proporciones, dibujo de la piel y adornos (sin mover nada guardado) */
+{const ACC={theropod:['','cresta','plumas','nasal','cuernos','vela'],raptor:['','plumas','cresta','nasal','puas'],sauropod:['','puas','vela','plumas','cresta'],hadro:['','cresta','vela','puas','plumas'],
+ therizino:['','plumas','cresta','puas'],ankylo:['','cuernos','nasal','puas'],stego:['','cuernos','puas','nasal'],pachy:['','cuernos','plumas','puas','nasal'],ceratops:['','corona','cuernos','nasal','gola','puas'],flyer:['','cresta','colarom','picolargo','plumas','cuernos'],marine:['']},
+ SCL=[[1,1],[1.14,.92],[.9,1.1],[1.07,1.07],[.94,.94],[1.2,.88]],cnt={};
+ SP.forEach(q=>{if(q.ss&&q.ss!=='')return;const k=cnt[q.a]=(cnt[q.a]||0)+1,i=k-1,A=ACC[q.a]||[''];if(!i)return;
+  q.gx=i%4;const ac=A[Math.floor(i/4+i)%A.length],ac2=i>=A.length?A[(i*3+1)%A.length]:'',L=[ac,ac2].filter((z,j,arr)=>z&&arr.indexOf(z)===j&&!(q.f&&{cresta:'crest',vela:'sail',cuernos:'horns'}[z]===q.f));if(L.length)q.hx=L;const sc=SCL[(i*5+Math.floor(i/3))%SCL.length];q.sx=sc[0];q.sy=sc[1]})}
 /* ---------- temporadas (configurables: solo hay que añadir entradas) ---------- */
 const SEASONS=[{id:'navidad',n:'Navidad prehistórica',tag:'Diciembre',on:d=>d.getMonth()===11,fin:'31 de diciembre',ic:'snow',c:'#c92a2a',c2:'#2f9e44',bg:['#ffc9c9','#ff8787','#fff5f5'],wx:'snow',lc:['#e03131','#ffd43b','#2f9e44','#1c7ed6'],
  egg:'Huevo de regalo',eggs:'Huevos de regalo',sp:'navideñas',ev:'un regalo',hd:'Papá Noelsaurio anda suelto',sub:'Un dino rojo de barba blanca deja huevos de regalo.',
@@ -1397,6 +1403,12 @@ function drawDino(ctx,sp,v,t,ph,mv,sil,hop){X=ctx;const c=pal(sp,v,sil),a=sp.a,f
   P(c.a,6,-53,-10,-62,9,-49);E(14,-50,7,5.5,0,c.b);P(c.hn,18,-52,38,-49,18,-47);
   P(c.b,-8,-44,8,-44,-2-fl*4,-44-34*fl);eye(15,-51,2.2,c);
  }
+ if(sp.gx&&!sil){const B={theropod:[0,-40,24,16,-.2],raptor:[0,-34,18,10,-.15],sauropod:[0,-36,30,19,0],ceratops:[0,-30,26,16,0],stego:[0,-30,26,17,0],ankylo:[0,-24,28,13,0],hadro:[0,-40,24,15,-.15],pachy:[0,-34,20,13,-.1],therizino:[0,-40,20,22,.1],flyer:[0,-45,14,6.5,0],marine:[0,-15,24,8.5,0]}[a];
+  if(B){const[bx,by,rx,ry,rt]=B;X.save();X.beginPath();X.ellipse(bx,by,rx,ry,rt,0,6.2832);X.clip();
+   if(sp.gx===1){for(let i=-3;i<=3;i++){const xx=bx+i*rx/3.4;P(c.d,xx-2,by-ry-2,xx+2,by-ry-2,xx+1.2,by+ry*.05,xx-1.2,by+ry*.05)}}
+   else if(sp.gx===2){for(let i=0;i<9;i++){const u=((i*37)%17)/17*2-1,w2=((i*53)%13)/13;E(bx+u*rx*.8,by-ry*.15-w2*ry*.75,2.2+(i%3)*.7,1.8+(i%2)*.6,0,c.d)}}
+   else if(sp.gx===3){E(bx-rx*.05,by-ry*.95,rx*.8,ry*.55,rt,c.a)}
+   X.restore()}}
  if(sp.hx){const K2=q=>sil?c.b:q,HT2=(x,y,r,col)=>{E(x-r*.5,y,r*.62,r*.62,0,col);E(x+r*.5,y,r*.62,r*.62,0,col);P(col,x-r*1.08,y+r*.15,x+r*1.08,y+r*.15,x,y+r*1.25)};const HA2={theropod:[32,-72,0,-55],raptor:[27,-56,0,-43],sauropod:[38,-101,0,-54],ceratops:[31,-37,-4,-45],stego:[34,-26,0,-46],ankylo:[29,-27,0,-36],hadro:[29,-69,0,-54],pachy:[25,-58,0,-46],therizino:[20,-83,0,-60],flyer:[14,-55,0,-51]}[a]||[30,-60,0,-50];const[hx,hy,bx,by]=HA2;
   for(const k of sp.hx){if(k==='cuernos'){P(c.hn,hx-5,hy+3,hx-11,hy-16,hx+1,hy+1);P(c.hn,hx+5,hy+3,hx+10,hy-15,hx+14,hy+3)}
    else if(k==='gola')E(hx-13,hy+4,11,16,.4,c.a);else if(k==='cresta')Qd(hx-5,hy-1,hx-18,hy-22,hx-34,hy-20,8,c.a);
@@ -1408,6 +1420,11 @@ function drawDino(ctx,sp,v,t,ph,mv,sil,hop){X=ctx;const c=pal(sp,v,sil),a=sp.a,f
    else if(k==='flor'){const fx=hx,fy=hy-3;for(let i=0;i<5;i++){const a=i/5*6.283;E(fx+Math.cos(a)*4.5,fy+Math.sin(a)*4.5,3.2,3.2,0,K2('#ff8fab'))}E(fx,fy,2.6,2.6,0,K2('#ffd43b'))}
    else if(k==='hojas'){for(let i=0;i<5;i++)E(bx-18+i*9,by-1-(i%2)*2,5.5,2.4,-.6+(i%2)*1.2,K2(i%2?'#69db7c':'#2f9e44'))}
    else if(k==='conejo'){for(const[dx,r]of[[-4,-.25],[4,.25]]){E(hx+dx,hy-11,3.4,11,r,c.b);E(hx+dx,hy-11,1.6,8,r,K2('#ffc9c9'))}}
+   else if(k==='plumas'){for(let i=0;i<4;i++){const ang=-2.2+i*.38;Qd(hx-4,hy+2,hx-4+Math.cos(ang)*9,hy+2+Math.sin(ang)*9,hx-4+Math.cos(ang)*15,hy+2+Math.sin(ang)*14,2.6,c.a)}}
+   else if(k==='nasal'){P(c.hn,hx+6,hy+4,hx+11,hy-8,hx+13,hy+5)}
+   else if(k==='colarom'){Ln(-12,-44,-36,-41,1.6,c.d);P(c.a,-36,-41,-42,-47,-46,-41,-42,-35)}
+   else if(k==='picolargo'){P(c.hn,18,-52,54,-49,18,-46);Ln(18,-49,50,-49,.8,c.d)}
+   else if(k==='corona'&&a==='ceratops'){for(let j=0;j<6;j++){const an=-2.6+j*.42,cx2=21+Math.cos(an)*13,cy2=-40+Math.sin(an)*18,ox2=Math.cos(an),oy2=Math.sin(an);P(c.hn,cx2-oy2*3,cy2+ox2*3,cx2+ox2*7,cy2+oy2*7,cx2+oy2*3,cy2-ox2*3)}}
    else if(k==='pintas'){const C=['#74c0fc','#ffd43b','#ff8fab','#9775fa'];for(let i=0;i<5;i++)E(bx-16+i*8,by+11+(i%2?3:0),3,3,0,K2(C[i%4]))}}}
  if(f==='hat'||f==='noel'||f==='reno'){const A={theropod:[30,-72,46,-62],raptor:[25,-56,38,-49],ceratops:[30,-37,49,-25],ankylo:[29,-27,39,-19]}[a];
   if(A){const[hx,hy,nx,ny]=A,K=q=>sil?c.b:q;
@@ -1474,13 +1491,13 @@ function crisp(x,w,h,cols,shade){let im;try{im=x.getImageData(0,0,w,h)}catch(e){
  x.putImageData(im,0,0);return idx}
 function sprite(spi,v,sc,face,mv,f,sil){sc=Math.max(.04,Math.round(sc*28)/28);const key=spi+'|'+v+'|'+sc+'|'+face+'|'+(mv?'w':'i')+f+'|'+(sil||'');let o=SPR.get(key);if(o)return o;
  if(SPR.size>900)SPR.clear();
- const sp=SP[spi],w=Math.ceil(200*sc)+6,h=Math.ceil(125*sc)+6,ox=Math.round(w/2),oy=h-3,c0=pal(sp,v,sil||false);
+ const sp=SP[spi],SX=sp.sx||1,SY=sp.sy||1,w=Math.ceil(200*sc*SX)+6,h=Math.ceil(125*sc*SY)+6,ox=Math.round(w/2),oy=h-3,c0=pal(sp,v,sil||false);
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
  let ph=0,t;if(sp.a=='flyer')t=f*PI/10+.1;else if(mv){ph=f*PI/2+PI/4;t=f*.6}else t=f*1.43+.3;
- const draw=(dx,dy,col)=>{x.setTransform(sc*face,0,0,sc,ox+dx,oy+dy);drawDino(x,sp,v,t,ph,mv,col,0)};
+ const draw=(dx,dy,col)=>{x.setTransform(sc*face*SX,0,0,sc*SY,ox+dx,oy+dy);drawDino(x,sp,v,t,ph,mv,col,0)};
  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])draw(dx,dy,c0.o);
  draw(0,0,sil||false);x.setTransform(1,0,0,1,0,0);
- {const hb=HEADB[sp.a];if(hb){const[cx,cy,rx,ry]=hb,K=DSTY==='chill'?1.12:DSTY==='cute'?1.3:1.2,px=ox+cx*sc*face,py=oy+cy*sc,ex=(rx+2)*sc,ey=(ry+2)*sc,t2=document.createElement('canvas');t2.width=w;t2.height=h;const y2=t2.getContext('2d');
+ {const hb=HEADB[sp.a];if(hb){const[cx,cy,rx,ry]=hb,K=DSTY==='chill'?1.12:DSTY==='cute'?1.3:1.2,px=ox+cx*sc*face*SX,py=oy+cy*sc*SY,ex=(rx+2)*sc*SX,ey=(ry+2)*sc*SY,t2=document.createElement('canvas');t2.width=w;t2.height=h;const y2=t2.getContext('2d');
   y2.beginPath();y2.ellipse(px,py,ex,ey,0,0,6.2832);y2.clip();y2.drawImage(c,0,0);x.save();x.translate(px,py-ey*(K-1)*.35);x.scale(K,K);x.drawImage(t2,-px,-py);x.restore()}}
  if(sil)crisp(x,w,h,[sil,c0.o]);
  else{const cl=[c0.b,c0.d,c0.lt,c0.a,c0.hn,c0.pu,c0.ey,c0.o,c0.sh,c0.hl,c0.bl].concat(['hat','reno','noel'].includes(sp.f)?['#e03131','#ffffff','#7a5230']:[],sp.xc||[]),ix=crisp(x,w,h,cl);if(ix)(DSTY==='cute'?vol:chillShade)(x,w,h,ix,cl)}
