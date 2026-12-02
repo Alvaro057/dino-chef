@@ -858,17 +858,6 @@ body:has(#ov.side:not([hidden])) .bnm{opacity:0}
 .upl{display:grid;gap:8px}.upi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.upi b{display:block;font-size:16px}.upi small{color:var(--mute);display:block}.upd{display:flex;gap:3px;margin-top:5px}.upd i{width:14px;height:6px;border-radius:3px;background:#e6dccb}.upd i.on{background:#40c057}
 .dock .dxc{bottom:auto!important;top:-9px;left:auto!important;right:-6px;transform:none!important;border-radius:6px;padding:0 5px;font-family:'Nunito',sans-serif;font-weight:800}
 
-/* ===== vitrina de cristal ===== */
-.fig{background:radial-gradient(ellipse at 50% 35%,#6b5646 0,#3a2c24 55%,#1f1712 100%)!important}
-.fig::before{content:'';position:absolute;z-index:0;left:max(4px,calc(var(--sl) - 6px));right:max(4px,calc(var(--sr) - 6px));bottom:max(2px,var(--sb));height:30px;border-radius:10px;background:linear-gradient(#9a6a3c 0 30%,#7a4e2a 30% 70%,#5e3a1e 70%);box-shadow:0 0 0 3px #2b1a0e,0 8px 14px rgba(0,0,0,.45),inset 0 3px 0 #c08a56}
-#cv,#fx{inset:auto!important;left:max(12px,var(--sl))!important;right:max(12px,var(--sr))!important;top:max(10px,var(--st))!important;bottom:auto!important;width:calc(100% - max(12px,var(--sl)) - max(12px,var(--sr)))!important;height:calc(100% - max(10px,var(--st)) - max(2px,var(--sb)) - 22px)!important}
-#cv{border-radius:18px;z-index:0}
-.fig::after{content:'';position:absolute;z-index:1;pointer-events:none;left:max(12px,var(--sl));right:max(12px,var(--sr));top:max(10px,var(--st));bottom:calc(max(2px,var(--sb)) + 22px);border-radius:18px;
- box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),inset 0 0 0 7px rgba(190,230,240,.16),inset 0 0 40px rgba(190,230,240,.18),0 0 0 3px #2b1a0e,0 10px 24px rgba(0,0,0,.55);
- background:linear-gradient(115deg,transparent 0 14%,rgba(255,255,255,.13) 14% 18%,transparent 18% 20%,rgba(255,255,255,.08) 20% 21%,transparent 21% 72%,rgba(255,255,255,.09) 72% 76%,transparent 76%)}
-.fig>*:not(#cv):not(#fx){z-index:2}
-#fx{z-index:2!important;pointer-events:none}
-.zen .fig::after{opacity:.6}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
