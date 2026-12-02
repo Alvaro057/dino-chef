@@ -782,61 +782,80 @@ p,small,.hint,.muted,.tut p,.helpb li,.lres small,.rcol span,.hbc small,.ihb,#it
 
 /* ===== estilo Chillquarium: panel lateral claro ===== */
 .ov.side{justify-content:flex-end!important;align-items:stretch!important;padding:8px max(8px,var(--sr)) max(8px,var(--sb)) 8px!important;background:linear-gradient(90deg,rgba(5,10,8,0) 25%,rgba(5,10,8,.38))!important;backdrop-filter:none!important}
-.ov.side .pane{width:min(480px,62%)!important;height:100%;max-height:none!important;margin:0!important;border-radius:16px;background:#f6f2e9!important;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 3px #2b1a0e!important;animation:slin .22s ease-out}
+.ov.side .pane{width:min(480px,62%)!important;height:100%;max-height:none!important;margin:0!important}
+.ov.lite .pane{width:min(640px,100%)!important;margin:0!important;border-radius:16px;background:#f6f2e9!important;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 3px #2b1a0e!important;animation:slin .22s ease-out}
 @keyframes slin{from{transform:translateX(50px);opacity:0}}
-.ov.side .pane header{margin:0!important;padding:10px 56px 8px 16px!important;background:#fff!important;border:0!important;box-shadow:0 2px 0 #e6dccb!important;border-radius:16px 16px 0 0;justify-content:flex-start}
-.ov.side .pane header h2{color:#2b1a0e!important;text-shadow:none!important;font-size:22px!important}
-.ov.side .x2{top:6px!important;right:8px!important;width:38px!important;height:38px!important;font-size:24px!important;border-radius:10px;box-shadow:0 0 0 2px var(--ol),0 3px 0 2px #7a1010!important}
-.ov.side #panel{padding:10px 12px 14px!important}
-.ov.side .sbar{flex-wrap:wrap;gap:6px}
+.ov.lite .pane header{margin:0!important;padding:10px 56px 8px 16px!important;background:#fff!important;border:0!important;box-shadow:0 2px 0 #e6dccb!important;border-radius:16px 16px 0 0;justify-content:flex-start}
+.ov.lite .pane header h2{color:#2b1a0e!important;text-shadow:none!important;font-size:22px!important}
+.ov.lite .x2{top:6px!important;right:8px!important;width:38px!important;height:38px!important;font-size:24px!important;border-radius:10px;box-shadow:0 0 0 2px var(--ol),0 3px 0 2px #7a1010!important}
+.ov.lite #panel{padding:10px 12px 14px!important}
+.ov.lite .sbar{flex-wrap:wrap;gap:6px}
 .itabs{display:flex;gap:4px;background:#e9e1d1;padding:4px;border-radius:12px;width:100%}
 .itabs .btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0!important;padding:5px 2px!important;background:transparent!important;color:#6a5a4a!important;box-shadow:none!important;border-radius:9px;font-size:11px!important;text-shadow:none!important}
 .itabs .btn.g{background:#fff!important;color:#2b1a0e!important;box-shadow:0 2px 0 #d6cab4!important}
 .itabs .btn span{font-family:'Nunito',sans-serif;font-weight:800}
-.ov.side .chip{border-radius:10px}
-.ov.side .goal{border-radius:14px;box-shadow:0 0 0 2px #e6dccb,0 3px 0 2px #e6dccb!important;background:#fff!important}
-.ov.side .bchips .bc{border-radius:999px;box-shadow:0 0 0 2px #e0d5c0;font-size:13px}.ov.side .bchips .bc.on{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
-.ov.side .bhead{border-radius:14px;box-shadow:none;background:linear-gradient(100deg,var(--bt) 0 55%,#f6f2e9)}
-.ov.side .shh{font-size:17px;margin:14px 2px 6px;color:#2b1a0e;text-shadow:none}
-.ov.side .eggs{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:10px!important;padding:2px!important}
-.ov.side .ec{width:auto!important;margin:0!important;border-radius:16px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb!important;padding:0 8px 8px!important;overflow:hidden;position:relative}
-.ov.side .ec::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--t)}
-.ov.side .ec .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;font-size:14px!important;margin:8px 0 0!important;box-shadow:none!important;padding:0!important}
-.ov.side .ec .eg{background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 35%,#fff) 0 38%,transparent 62%)!important;box-shadow:none!important;margin:4px 0!important;border-radius:12px}
-.ov.side .ec .eg svg,.ov.side .ec .eg canvas{animation:eflt 2.6s ease-in-out infinite}
+.ov.lite .chip{border-radius:10px}
+.ov.lite .goal{border-radius:14px;box-shadow:0 0 0 2px #e6dccb,0 3px 0 2px #e6dccb!important;background:#fff!important}
+.ov.lite .bchips .bc{border-radius:999px;box-shadow:0 0 0 2px #e0d5c0;font-size:13px}.ov.lite .bchips .bc.on{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.ov.lite .bhead{border-radius:14px;box-shadow:none;background:linear-gradient(100deg,var(--bt) 0 55%,#f6f2e9)}
+.ov.lite .shh{font-size:17px;margin:14px 2px 6px;color:#2b1a0e;text-shadow:none}
+.ov.lite .eggs{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:10px!important;padding:2px!important}
+.ov.lite .ec{width:auto!important;margin:0!important;border-radius:16px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb!important;padding:0 8px 8px!important;overflow:hidden;position:relative}
+.ov.lite .ec::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--t)}
+.ov.lite .ec .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;font-size:14px!important;margin:8px 0 0!important;box-shadow:none!important;padding:0!important}
+.ov.lite .ec .eg{background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 35%,#fff) 0 38%,transparent 62%)!important;box-shadow:none!important;margin:4px 0!important;border-radius:12px}
+.ov.lite .ec .eg svg,.ov.lite .ec .eg canvas{animation:eflt 2.6s ease-in-out infinite}
 @keyframes eflt{50%{transform:translateY(-4px) rotate(-3deg)}}
-.ov.side .ec .rb{height:6px!important;border-radius:3px;overflow:hidden;box-shadow:none!important;margin:2px 4px 8px!important}
-.ov.side .ec .btn{width:100%;border-radius:10px}
-.ov.side .wkc,.ov.side .card{border-radius:14px}
+.ov.lite .ec .rb{height:6px!important;border-radius:3px;overflow:hidden;box-shadow:none!important;margin:2px 4px 8px!important}
+.ov.lite .ec .btn{width:100%;border-radius:10px}
+.ov.lite .wkc,.ov.lite .card{border-radius:14px}
 /* cartas de dinos */
-.ov.side .herd{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:10px!important}
-.ov.side .hc{border-radius:16px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb!important;padding:6px 6px 8px!important;position:relative;cursor:pointer;transition:transform .12s}
-.ov.side .hc:hover{transform:translateY(-2px)}
-.ov.side .hc .hpic{position:relative;height:74px;border-radius:12px;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--bg) 70%,#fff) 0 45%,color-mix(in srgb,var(--bg) 25%,#fff) 75%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--t) 60%,transparent)}
-.ov.side .hc canvas{width:84px;height:62px}
-.ov.side .hc .rk{position:absolute;left:5px;bottom:4px;padding:1px 6px;border-radius:6px;color:#fff;font:800 10px Nunito,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.35)}
-.ov.side .hc .vg{position:absolute;right:5px;bottom:4px;border-radius:6px}
-.ov.side .hc .fvs{position:absolute;left:5px;top:3px}.ov.side .hc .shb{position:absolute;right:6px;top:2px;color:#f2b705;font-size:16px;text-shadow:0 1px 0 #7a4a00}
-.ov.side .hc .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;font-size:13.5px!important;margin:6px 0 0!important;padding:0!important;box-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ov.side .hc .bar{height:6px!important;border-radius:3px;overflow:hidden;margin:5px 2px 6px!important}
-.ov.side .hc .btn{width:100%;border-radius:10px}
-.ov.side .hc.sh{box-shadow:0 0 0 2px #ffd43b,0 0 16px 3px rgba(255,212,59,.7)!important}
-.ov.side .hfil .bc{border-radius:999px}
-@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.ov.side .pane{width:min(460px,64%)!important}.ov.side .eggs{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))!important}.ov.side .herd{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important}.ov.side .pane header h2{font-size:19px!important}}
+.ov.lite .herd{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:10px!important}
+.ov.lite .hc{border-radius:16px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb,0 4px 0 2px #e6dccb!important;padding:6px 6px 8px!important;position:relative;cursor:pointer;transition:transform .12s}
+.ov.lite .hc:hover{transform:translateY(-2px)}
+.ov.lite .hc .hpic{position:relative;height:74px;border-radius:12px;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--bg) 70%,#fff) 0 45%,color-mix(in srgb,var(--bg) 25%,#fff) 75%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--t) 60%,transparent)}
+.ov.lite .hc canvas{width:84px;height:62px}
+.ov.lite .hc .rk{position:absolute;left:5px;bottom:4px;padding:1px 6px;border-radius:6px;color:#fff;font:800 10px Nunito,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.ov.lite .hc .vg{position:absolute;right:5px;bottom:4px;border-radius:6px}
+.ov.lite .hc .fvs{position:absolute;left:5px;top:3px}.ov.lite .hc .shb{position:absolute;right:6px;top:2px;color:#f2b705;font-size:16px;text-shadow:0 1px 0 #7a4a00}
+.ov.lite .hc .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;font-size:13.5px!important;margin:6px 0 0!important;padding:0!important;box-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov.lite .hc .bar{height:6px!important;border-radius:3px;overflow:hidden;margin:5px 2px 6px!important}
+.ov.lite .hc .btn{width:100%;border-radius:10px}
+.ov.lite .hc.sh{box-shadow:0 0 0 2px #ffd43b,0 0 16px 3px rgba(255,212,59,.7)!important}
+.ov.lite .hfil .bc{border-radius:999px}
+@media (max-height:520px),(orientation:portrait) and (pointer:coarse){.ov.side .pane{width:min(460px,64%)!important}.ov.lite .eggs{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))!important}.ov.lite .herd{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important}.ov.lite .pane header h2{font-size:19px!important}}
 @media (orientation:portrait){.ov.side .pane{width:100%!important}}
-.ov.side .pane header::before,.ov.side .pane header::after{display:none!important}
+.ov.lite .pane header::before,.ov.lite .pane header::after{display:none!important}
 body:has(#ov.side:not([hidden])) .bnm{opacity:0}
-.ov.side .hc{min-height:0!important;height:auto!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
-.ov.side .hc .hpic{width:100%!important;flex:none}
-.ov.side .hc canvas{width:84px!important;height:62px!important}
-.ov.side .hc .qs{display:flex;justify-content:center;margin:1px 0 0!important}
-.ov.side .hc .bar{width:auto!important;box-shadow:none!important;background:#eee6d6}
-.ov.side .hc .btn{width:100%!important;margin-top:auto}
-.ov.side .hc .vg{top:auto!important;left:auto!important}.ov.side .hc .fvs{top:3px!important;right:auto!important;font-size:17px}
-.ov.side .bhead{display:none}
-.ov.side .pane header{width:100%!important;max-width:none!important;box-sizing:border-box}.hfv{display:block;margin-top:auto;padding:6px;border-radius:10px;background:#fff3bf;color:#7a5a00;font-weight:800;font-size:12px;text-align:center}.hc:not(.ov.side .hc) .hfv{display:none}
-.ov.side .goal div>b,.ov.side .goal div>small,.ov.side .goal div>span{white-space:nowrap}
-.ov.side .goal>div{flex:1;min-width:0}.ov.side .goal>div>b{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}.ov.side .goal>div>b svg{flex:none}
+.ov.lite .hc{min-height:0!important;height:auto!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
+.ov.lite .hc .hpic{width:100%!important;flex:none}
+.ov.lite .hc canvas{width:84px!important;height:62px!important}
+.ov.lite .hc .qs{display:flex;justify-content:center;margin:1px 0 0!important}
+.ov.lite .hc .bar{width:auto!important;box-shadow:none!important;background:#eee6d6}
+.ov.lite .hc .btn{width:100%!important;margin-top:auto}
+.ov.lite .hc .vg{top:auto!important;left:auto!important}.ov.lite .hc .fvs{top:3px!important;right:auto!important;font-size:17px}
+.ov.lite .bhead{display:none}
+.ov.lite .pane header{width:100%!important;max-width:none!important;box-sizing:border-box}.hfv{display:block;margin-top:auto;padding:6px;border-radius:10px;background:#fff3bf;color:#7a5a00;font-weight:800;font-size:12px;text-align:center}.hc:not(.ov.lite .hc) .hfv{display:none}
+.ov.lite .goal div>b,.ov.lite .goal div>small,.ov.lite .goal div>span{white-space:nowrap}
+.ov.lite .goal>div{flex:1;min-width:0}.ov.lite .goal>div>b{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}.ov.lite .goal>div>b svg{flex:none}
+
+.ov.lite:not(.side){padding:max(14px,calc(var(--st) + 10px)) max(14px,var(--sr)) max(10px,var(--sb)) max(14px,var(--sl))!important;background:rgba(5,10,8,.45)!important}
+.ov.lite .card{background:#fff!important;border:0!important;box-shadow:0 0 0 2px #e6dccb,0 3px 0 2px #e6dccb!important;border-radius:14px}
+.ov.lite .stabs:not(.itabs){display:flex;gap:4px;background:#e9e1d1;padding:4px;border-radius:12px}
+.ov.lite .stabs:not(.itabs) .btn{flex:1;min-height:0!important;padding:7px 6px!important;background:transparent!important;color:#6a5a4a!important;box-shadow:none!important;border-radius:9px;text-shadow:none!important;font-size:13px!important}
+.ov.lite .stabs:not(.itabs) .btn.g{background:#fff!important;color:#2b1a0e!important;box-shadow:0 2px 0 #d6cab4!important}
+.ov.lite .mbtn{background:#fff!important;border-radius:14px;box-shadow:0 0 0 2px #e6dccb,0 3px 0 2px #e6dccb!important;color:#2b1a0e!important;text-shadow:none!important}
+.ov.lite .dx{border-radius:12px;background:#fff!important;box-shadow:0 0 0 2px #e6dccb!important}
+.ov.lite .dx .nm{background:none!important;color:#2b1a0e!important;text-shadow:none!important;box-shadow:none!important}
+.ov.lite .dx.nx{background:#efe8da!important}
+.ov.lite .hint,.ov.lite .muted{color:#7a6a58}
+.ov.lite h2,.ov.lite h3{color:#2b1a0e;text-shadow:none}
+.ov.lite .btn.s:not(.g):not(.sbo){background:#fff;color:#2b1a0e;box-shadow:0 0 0 2px #d6cab4,0 3px 0 2px #d6cab4;text-shadow:none}
+.ov.lite .oc,.ov.lite .ocs>*{border-radius:12px}
+.ov.lite .lvh{background:#fff!important;box-shadow:0 0 0 2px #e6dccb!important;border:0!important;border-radius:14px}
+.ov.lite .btn.s:not(.g):not(.sbo):not(.hyt):not(.anct):not(.hlv){background:#fff!important;color:#2b1a0e!important;box-shadow:0 0 0 2px #d6cab4,0 3px 0 2px #d6cab4!important;text-shadow:none!important}
+.ov.lite .btn.s.g{text-shadow:none}
+.upl{display:grid;gap:8px}.upi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.upi b{display:block;font-size:16px}.upi small{color:var(--mute);display:block}.upd{display:flex;gap:3px;margin-top:5px}.upd i{width:14px;height:6px;border-radius:3px;background:#e6dccb}.upd i.on{background:#40c057}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -981,8 +1000,8 @@ const ZONES=[
  {n:'Bosque',fam:'Saurópodos, hadrosaurios y terizinos',d:'Árboles altos para los gigantes que comen hojas.',lv:3,cost:3000,mul:3,ic:'forest',th:{k:'pra',lg:[.8,.56,.14,.03],ground:['#7fb34a','#74a843','#699d3c','#5e9236','#548830','#4a7e2a'],hill:'#4f8a4a',hill2:'#3f7a3c',mount:'bosque',lake:['#2f7f8f','#3f97a8','#7fc8d6'],plant:'pine',pc:['#24573a','#2f6b45','#1c4a30'],det:['#3f7a2a','#a8a08a','#7f7a68','#5f5a4a','#ffd43b','#e8e0c0','#2f6b2a'],wx:''}},
  {n:'Cañón',fam:'Anquilosaurios, estegosaurios y paquis',d:'Rocas rojas para los dinos acorazados.',lv:8,cost:80000,mul:8,ic:'canyon',th:{k:'des',lg:[.74,.54,.16,.03],ground:['#f2d38a','#ecc97c','#e3bd6e','#d9b062','#cfa457','#c4994d'],hill:'#e7b77a',hill2:'#d9a066',mount:'mesas',lake:['#2f8fa8','#4fb3c9','#a8e6f0'],plant:'cactus',pc:['#5a9a4a','#7bbf5e','#3f7a35'],det:['#b98b5a','#e9d3b0','#c79f72','#9a744e','#f4ead2','#ff8fab','#9a744e'],wx:'dust'}},
  {n:'Pantano',fam:'Cerátopsidos',d:'Barro, juncos y agua tibia para las manadas con cuernos.',lv:14,cost:4000000,mul:20,ic:'leaf',th:{k:'pra',lg:[.62,.6,.3,.06],ground:['#8fa45a','#849a52','#798f4a','#6e8443','#647a3c','#5a7036'],hill:'#6f8a5a',hill2:'#5e7a4c',mount:'volcan',lake:['#3f6a4f','#55846a','#a0c4a8'],plant:'fern',pc:['#2e5a2a','#3d6b35','#24482a'],det:['#5a7a3a','#8a8a6a','#6a6a52','#4f4f3f','#c9a0dc','#e8e0a0','#3d6b35'],wx:''}},
- {n:'Acantilado',fam:'Pterosaurios',d:'Riscos volcánicos donde anidan los voladores.',lv:21,cost:1200000000,mul:50,ic:'volcano',th:{k:'vol',lg:[.74,.54,.16,.03],ground:['#5a4a46','#524240','#4a3b3a','#433534','#3c2f2f','#352a2a'],hill:'#4a3a40',hill2:'#3a2e33',mount:'volcanG',lake:['#c2410c','#ff6b2c','#ffc14d'],plant:'dead',pc:['#2a2020','#3a2c2a','#1c1515'],det:['#6b5a58','#8a7a78','#6b5a58','#4a3d3c','#ff8a3d','#ffc14d','#4a3d3c'],wx:'ash',sky:['#6a3a4a','#8a4a52','#b05a4c','#d0784c','#e8985a','#f4b870']}},
- {n:'Laguna',fam:'Reptiles marinos',d:'Una gran laguna de agua clara.',lv:28,cost:6000000000,mul:120,ic:'wave',th:{k:'lag',lg:[.5,.72,.47,.15],ground:['#e9d9a6','#dccb92','#a3d05e','#96c757','#89bd4f','#7cb348'],hill:'#86bb7d',hill2:'#74a96c',mount:'none',lake:['#1c8fa8','#2fb3c9','#9be9f0'],plant:'fern',pc:['#2f7d3a','#3b8f40','#24662e'],det:['#4f8a32','#f4ead2','#e3d3a0','#c9b98a','#ff8fab','#fff3b0','#2f7d3a'],wx:''}}];
+ {n:'Acantilado',fam:'Pterosaurios',d:'Riscos volcánicos donde anidan los voladores.',lv:21,cost:400000000,mul:50,ic:'volcano',th:{k:'vol',lg:[.74,.54,.16,.03],ground:['#5a4a46','#524240','#4a3b3a','#433534','#3c2f2f','#352a2a'],hill:'#4a3a40',hill2:'#3a2e33',mount:'volcanG',lake:['#c2410c','#ff6b2c','#ffc14d'],plant:'dead',pc:['#2a2020','#3a2c2a','#1c1515'],det:['#6b5a58','#8a7a78','#6b5a58','#4a3d3c','#ff8a3d','#ffc14d','#4a3d3c'],wx:'ash',sky:['#6a3a4a','#8a4a52','#b05a4c','#d0784c','#e8985a','#f4b870']}},
+ {n:'Laguna',fam:'Reptiles marinos',d:'Una gran laguna de agua clara.',lv:28,cost:3000000000,mul:120,ic:'wave',th:{k:'lag',lg:[.5,.72,.47,.15],ground:['#e9d9a6','#dccb92','#a3d05e','#96c757','#89bd4f','#7cb348'],hill:'#86bb7d',hill2:'#74a96c',mount:'none',lake:['#1c8fa8','#2fb3c9','#9be9f0'],plant:'fern',pc:['#2f7d3a','#3b8f40','#24662e'],det:['#4f8a32','#f4ead2','#e3d3a0','#c9b98a','#ff8fab','#fff3b0','#2f7d3a'],wx:''}}];
 const PACKS=[];
 [[0,[['Huevo de la llanura','Lo que se encuentra entre la hierba alta.','#a9cf6a','#5f8f2b'],['Huevo de cazador','De un nido escondido entre las rocas.','#ff9a5a','#a33a10'],['Huevo del gran depredador','Grande, pesado y aún caliente.','#ffc94a','#b0700a']]],
  [1,[['Huevo de musgo','Cubierto de musgo húmedo.','#b2f2bb','#2b8a3e'],['Huevo de helecho','Escondido bajo un helecho gigante.','#8ce99a','#1f6b30'],['Huevo del gigante','Tan grande que cuesta abrazarlo.','#d8f5a2','#5c940d']]],
@@ -1050,7 +1069,7 @@ const nodeCost=i=>Math.round((UPS[i].key?25:1)*[150,900,5000,25000,120000][UPS[i
 const ptsTot=()=>0;
 const repMul=()=>1+.05*(S.rep||0);
 const ptsUsed=()=>S.up.reduce((a,r,i)=>a+r*(UPS[i]?nodeCost(i):0),0);
-const ptsFree=()=>UPS.some((u,i)=>S.up[i]<u.max&&nodeOK(i)&&S.c>=nodeCost(i))?1:0;
+const ptsFree=()=>UP5.some(q=>S.up[q[0]]<UPS[q[0]].max&&S.c>=upCost(q[0]))?1:0;
 const nodeOK=i=>{const q=UPS[i].req;return !q||S.up[q[0]]>=q[1]};
 const COIN='<svg class="coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#7a4a00"/><rect x="1" y="1" width="1" height="1" fill="#7a4a00"/><rect x="2" y="1" width="4" height="1" fill="#ffd43b"/><rect x="6" y="1" width="1" height="1" fill="#7a4a00"/><rect x="0" y="2" width="1" height="1" fill="#7a4a00"/><rect x="1" y="2" width="1" height="1" fill="#ffd43b"/><rect x="2" y="2" width="1" height="1" fill="#fff6c0"/><rect x="3" y="2" width="3" height="1" fill="#ffd43b"/><rect x="6" y="2" width="1" height="1" fill="#e8a400"/><rect x="7" y="2" width="1" height="1" fill="#7a4a00"/><rect x="0" y="3" width="1" height="1" fill="#7a4a00"/><rect x="1" y="3" width="1" height="1" fill="#fff6c0"/><rect x="2" y="3" width="4" height="1" fill="#ffd43b"/><rect x="6" y="3" width="1" height="1" fill="#e8a400"/><rect x="7" y="3" width="1" height="1" fill="#7a4a00"/><rect x="0" y="4" width="1" height="1" fill="#7a4a00"/><rect x="1" y="4" width="5" height="1" fill="#ffd43b"/><rect x="6" y="4" width="1" height="1" fill="#e8a400"/><rect x="7" y="4" width="1" height="1" fill="#7a4a00"/><rect x="0" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="5" width="4" height="1" fill="#ffd43b"/><rect x="5" y="5" width="2" height="1" fill="#e8a400"/><rect x="7" y="5" width="1" height="1" fill="#7a4a00"/><rect x="1" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="6" width="4" height="1" fill="#e8a400"/><rect x="6" y="6" width="1" height="1" fill="#7a4a00"/><rect x="2" y="7" width="4" height="1" fill="#7a4a00"/></svg>';
 const EGG=['....XXXX....','...XAAAAX...','..XAHAAAAX..','.XAHAAAAAAX.','.XAAAASSAAX.','XAAAAASSAAAX','XAASSAAAAAAX','XAASSAAAAAAX','XAAAAAAASSAX','XAAAAAAASSAX','.XAAASAAAAX.','.XAAAAAAAAX.','..XXAAAAXX..','....XXXX....'];
@@ -1741,7 +1760,7 @@ let tab='huevos',dexZ=null,shopT='egg',shopZ=null,herdZ=null,herdS='g';
 const dupList=()=>{const best={},out=[];for(const d of S.dn){if(d.g<1||d.fav||d.pipo)continue;const k=d.sp+'-'+d.v+(d.sh?'s':'');(best[k]=best[k]||[]).push(d)}for(const k in best){const L=best[k].sort((a,b)=>(b.q||1)-(a.q||1)||sellVal(b)-sellVal(a));out.push(...L.slice(1))}return out};const shopOK=()=>({deco:'deco'})[shopT];
 const MIC={amigos:`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm8.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.6 0-6.5 2-6.5 4.4V20h13v-2.6C14.5 15 11.6 13 8 13zm8.5 0c-.7 0-1.4.1-2 .3 1.3 1 2 2.4 2 4.1V20h6v-2.4c0-2.5-2.7-4.6-6-4.6z"/></svg>`,mejoras: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>`, rank: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm11 0v1a6 6 0 0 1-.4 1.9A2 2 0 0 0 18 8V7z"/></svg>`, cuenta: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z"/></svg>`, fs: `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
 const stabs=()=>`<div class="stabs itabs">${[['egg','Huevos','egg'],['bio','Recintos','forest'],['park','Parque','boot'],['up','Mejoras','pts'],['deco','Decoración','leaf','deco']].filter(q=>!q[3]||unl(q[3])).map(([k,n,ic])=>`<button class="btn s${shopT===k?' g':''}" data-act="shopt" data-s="${k}" aria-pressed="${shopT===k}">${ico(ic,18)}<span>${n}</span></button>`).join('')}</div>`;
-function render(){const el=$('#panel');$('#ov').classList.toggle('side',tab==='huevos'||tab==='manada');if(tab=='mapa'){tab='huevos';shopT='bio'}if(tab=='arbol'){tab='huevos';shopT='up'}if(tab=='huevos'&&!['egg','bio','park','up','deco'].includes(shopT))shopT='egg';if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tus dinos',dex:'Libro de las Especies',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mis:'Misiones diarias',pase:'Pase de temporada',arbol:'Mejoras',reab:'Reabrir el parque',lab:'Laboratorio',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Recintos',obj:'Tareas',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
+function render(){const el=$('#panel');$('#ov').classList.toggle('side',tab==='huevos'||tab==='manada');$('#ov').classList.add('lite');if(tab=='mapa'){tab='huevos';shopT='bio'}if(tab=='arbol'){tab='huevos';shopT='up'}if(tab=='huevos'&&!['egg','bio','park','up','deco'].includes(shopT))shopT='egg';if(shopOK()&&!unl(shopOK()))shopT='egg';$('#pt').textContent={huevos:'Tienda',manada:'Tus dinos',dex:'Libro de las Especies',mejoras:'Mejoras',rank:'Ranking semanal',cuenta:'Tu cuenta',mis:'Misiones diarias',pase:'Pase de temporada',arbol:'Mejoras',reab:'Reabrir el parque',lab:'Laboratorio',amigos:'Amigos',expl:'Tina, la exploradora',mapa:'Recintos',obj:'Tareas',menu:'Menú y ajustes',temp:(seasonNow()||{n:'Temporada'}).n}[tab];
 
  if(false){}
  else if(tab=='huevos'&&shopT==='up')treeUI(el);
@@ -1845,13 +1864,13 @@ function roll(p){const L=S.up[3],w=p.w.map((x,i)=>x*(1+.25*L)**i),tot=w.reduce((
  if(!p.ss&&(p.w[3]||p.w[4])){S.pe=(S.pe||0)+1;if(ri>=3)S.pe=0;else if(S.pe>=30){ri=p.w[3]?3:4;S.pe=0}}
  if(!p.ss&&p.w[4]){S.pl=(S.pl||0)+1;if(ri>=4)S.pl=0;else if(S.pl>=90){ri=4;S.pl=0}}
  let pool=SP.map((s,i)=>i).filter(i=>SP[i].r==ri&&inPool(p,i));if(!pool.length){let rr=ri;while(!pool.length&&rr>=0){pool=SP.map((s,i)=>i).filter(i=>SP[i].r==rr&&inPool(p,i));rr--}}if(!pool.length)pool=SP.map((s,i)=>i).filter(i=>inPool(p,i));{const nw=pool.filter(i=>!hasSp(i));if(nw.length&&Math.random()<.3)pool=nw}const q=Math.random();
- const qv=q/(p.vb||1);return{sp:pool[Math.random()*pool.length|0],sh:Math.random()<(p.gold?1/80:1/400)?1:0,v:p.gold?(q<.3?3:q<.4?2:q<.5?1:0):qv<.01?3:qv<.03?2:qv<.07?1:0,open:false,sold:false,nw:false}}
+ const qv=q/(p.vb||1);return{sp:pool[Math.random()*pool.length|0],sh:Math.random()<(p.gold?1/80:1/400)*(1+.5*(S.up[3]||0))?1:0,v:p.gold?(q<.3?3:q<.4?2:q<.5?1:0):qv<.01?3:qv<.03?2:qv<.07?1:0,open:false,sold:false,nw:false}}
 function buy(i,free){const p=PACKS[i];if(p&&p.wk)wkEgg();if(p&&p.night&&!free&&!isNight()){toast('El huevo lunar solo se vende de noche (21:00–6:00)');return false}if(!free&&S.c<pcost(p))return false;if(S.inc.length+3>incCap()){toast('La incubadora está llena: abre algún huevo antes');return false}
  if(!free)S.c-=pcost(p);const fe=S.fe||(S.fe=[]),first=!free&&!fe.includes(i)&&!p.gift&&!p.lab;if(!fe.includes(i))fe.push(i);const now=Date.now(),inst=free==='inst'||S.tut===2||(first&&S.tut===99);
  if(first&&S.tut===99){psAdd(20);logEv('Primer '+p.n);setTimeout(()=>toast(`¡Primer ${p.n}! Eclosión instantánea y +20 estrellas del pase`),1900)}
 const nE=p.n4&&S.inc.length+4<=incCap()?4:!free&&S.up[15]&&S.inc.length+4<=incCap()&&Math.random()<.25?4:3;if(nE>3)setTimeout(()=>toast('¡Nidos dobles: un huevo extra!'),300);
  const nov=p.exp?SP.map((q,j)=>j).filter(j=>!SP[j].ss&&owns(SP[j].zo)&&!hasSp(j)&&!S.inc.some(e=>e.sp===j)):[];
- for(let k=0;k<nE;k++){const e=roll(p);if(k===0&&nov.length){e.sp=nov[Math.random()*nov.length|0]}S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,sh:e.sh||0,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.3*SP[e.sp].zo)*(1-.1*(S.up[5]||0))*rampH()*1000})}
+ for(let k=0;k<nE;k++){const e=roll(p);if(k===0&&nov.length){e.sp=nov[Math.random()*nov.length|0]}S.inc.push({id:S.id++,p:i,sp:e.sp,v:e.v,sh:e.sh||0,st:now,done:inst?now:now+HT[SP[e.sp].r]*(1+.3*SP[e.sp].zo)*(1-.12*(S.up[5]||0))*rampH()*1000})}
  $('#ov').hidden=true;vib(15);sfx('buy');save();incUI();if(free!=='inst')buyFX(i,nE,first&&S.tut===99);return true}
 const skipCost=e=>{const sec=Math.max(0,(e.done-Date.now())/1000);return sec<=0?0:Math.ceil(Math.max(pcost(PACKS[e.p]||PACKS[0])*1.2*(sec/3600)**.75,rateTot()*sec*1.5))+1};
 let incKey='';
@@ -2050,14 +2069,11 @@ const tkReady=k=>k==='obj'?objActive().some(objDone):k==='mis'?dmReady():psReady
 const lvTabs=()=>`<div class="stabs">${[['obj','Objetivos'],['mis','Diarias'],['pase','Pase']].map(([k,n])=>`<button class="btn s${tab===k?' g':''}" data-act="tab" data-t="${k}" aria-pressed="${tab===k}" style="position:relative">${n}${tkReady(k)?'<em class="tdot">!</em>':''}</button>`).join('')}</div>`;
 const NICO=['park','leaf','heart','star','nest','clock','cross','ticket','flask','radar','pack','boot','moon','sign','paw','eggs','map','party'];
 let TSEL=null;
-function treeUI(el){const f=S.c;if(TSEL==null||!UPS[TSEL])TSEL=UPS.findIndex((u,i)=>nodeOK(i)&&S.up[i]<u.max&&f>=nodeCost(i));if(TSEL<0)TSEL=0;
- const u=UPS[TSEL],r=S.up[TSEL],mx=r>=u.max,ok=nodeOK(TSEL),c=nodeCost(TSEL),can=ok&&!mx&&f>=c,bc=BR[u.b].c;
- el.innerHTML=`<div class="sbar">${stabs()}<span class="chip">${COIN}<b>${fmt(S.c)}</b></span>${helpBtn('tree')}</div>
- <div class="tw"><div class="tree2">${BR.map((b,bi)=>`<div class="tc" style="--bc:${b.c}"><b class="th">${b.n}</b>${UPS.map((q,i)=>({q,i})).filter(o=>o.q.b===bi).sort((x,y)=>x.q.o-y.q.o).map(({q,i})=>{const rr=S.up[i],ok2=nodeOK(i),cn=ok2&&rr<q.max&&f>=nodeCost(i);
-   return `<button class="tnd${q.key?' key':''}${rr?' on':''}${ok2?'':' lock'}${rr>=q.max?' max':''}${cn?' can':''}${i===TSEL?' sel':''}" data-act="tsel" data-i="${i}" aria-label="${q.n}">${ico(NICO[i],q.key?34:28)}${q.max>1?`<span class="rk">${rr}/${q.max}</span>`:rr?'<span class="rk">✓</span>':''}${!ok2?`<span class="lki">${ico('lock',14)}</span>`:''}</button>`}).join('')}</div>`).join('')}</div>
- <div class="tdet" style="--bc:${bc}"><div class="ti">${ico(NICO[TSEL],44)}</div><b class="tn2">${u.key?'★ ':''}${u.n}</b><p>${u.d}</p>
-  ${u.max>1?`<span class="pips">${Array.from({length:u.max},(_,k)=>`<i class="${k<r?'on':''}"></i>`).join('')}</span>`:''}
-  ${!ok?`<span class="need">${ico('lock',14)} Necesita «${UPS[u.req[0]].n}»${u.req[1]>1?' nivel '+u.req[1]:''}</span>`:mx?`<span class="done">${u.max>1?'¡Al máximo!':'¡Activada!'}</span>`:`<button class="btn${can?' g':''}" data-act="up" data-i="${TSEL}" data-cost="${c}"${can?'':' disabled'}>Mejorar · ${COIN}${fmt(c)}</button>`}</div></div>`}
+const UP5=[[0,'Recintos más grandes','+2 huecos en cada recinto','dino',900,2.7],[4,'Más nidos','+3 huevos a la vez en la incubadora','egg',600,2.5],[1,'Crecimiento rápido','Tus dinos crecen un 25% más rápido','leaf',1500,2.6],[5,'Incubación rápida','Los huevos se abren un 12% antes','clock',1800,2.6],[3,'Suerte','Más huevos raros, épicos y brillantes','star',4000,2.9]];
+const upCost=k=>{const q=UP5.find(z=>z[0]===k);return Math.round(q[4]*q[5]**(S.up[k]||0)/10)*10};
+function treeUI(el){
+ el.innerHTML=`<div class="sbar">${stabs()}<span class="chip">${COIN}<b>${fmt(S.c)}</b></span></div><div class="upl">`+UP5.map(([k,n,d,ic])=>{const r=S.up[k]||0,mx=UPS[k].max,c=upCost(k);
+  return `<div class="card upi"><span class="pkic">${ico(ic,32)}</span><div><b>${n}</b><small>${d}</small><span class="upd">${Array.from({length:mx},(_,j)=>`<i class="${j<r?'on':''}"></i>`).join('')}</span></div>${r>=mx?'<span class="done">Máximo</span>':`<button class="btn${S.c>=c?' g':''}" data-act="up" data-i="${k}" data-cost="${c}">${COIN}${fmt(c)}</button>`}</div>`}).join('')+`</div>`}
 function objUI(el){const act=objActive(),n=spCount(),nx=(Math.floor(n/5)+1)*5;
  el.innerHTML=`<div class="sbar">${lvTabs()}${helpBtn('lv')}</div>
  <div class="lvh"><div class="shd"><small>Especies</small><b>${n}</b></div><div style="flex:1"><div class="bar xpb2"><i style="width:${(n%5)/5*100}%"></i><span>Próximo hito: ${nx} especies</span></div>
@@ -2301,7 +2317,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='impno'){$('#nmm').hidden=true;window.__imp=null}
  else if(a=='wbclose'){$('#wb').hidden=true;setTimeout(checkDaily,400)}
  else if(a=='close'){sel=null;info()}
- else if(a=='up'){if(UPS[i]&&S.up[i]<UPS[i].max&&nodeOK(i)&&S.c>=nodeCost(i)){S.c-=nodeCost(i);S.up[i]++;sfx(UPS[i].key?'legend':'buy');vib(15);save();render();toast(UPS[i].n+(UPS[i].max>1?' — rango '+S.up[i]:' — ¡activado!'))}}
+ else if(a=='up'){if(UPS[i]&&UP5.some(q=>q[0]===i)&&S.up[i]<UPS[i].max&&S.c>=upCost(i)){S.c-=upCost(i);S.up[i]++;sfx(UPS[i].key?'legend':'buy');vib(15);save();render();toast(UP5.find(q=>q[0]===i)[1]+' — nivel '+S.up[i])}}
  else if(a=='treereset'){S.up=UPS.map(()=>0);while(S.dn.length>cap()&&ptsFree()>0)S.up[0]++;save();render();toast('Puntos devueltos: repártelos como quieras')}
  else if(a=='open')tapEgg(i,b);
  else if(a=='openall'){S.hatch.eggs.forEach((_,k)=>crack(k));S.hatch.rev=null;hatchUI()}
@@ -2451,7 +2467,7 @@ function labCross(){const a=labD(LA),b=labD(LB);if(!a||!b||a===b)return;const c=
  if(h>=0&&Math.random()<hc)sp=h;else sp=Math.random()<.5?a.sp:b.sp;
  const pv=Math.max(a.v||0,b.v||0);if(pv&&Math.random()<.35)v=pv;else if(Math.random()<.06+.03*(S.up[8]||0)){const q=Math.random();v=q<.6?1:q<.9?2:3}
  const q=Math.min(5,Math.round(((a.q||1)+(b.q||1))/2)+(Math.random()<.5?1:0));
- S.adn-=c;dmAdd('cruce');psAdd(6);a.lc=b.lc=Date.now()+18e5;const now=Date.now(),t=HT[SP[sp].r]*(1+.3*SP[sp].zo)*(1-.1*(S.up[5]||0))*rampH()*.6*1000;
+ S.adn-=c;dmAdd('cruce');psAdd(6);a.lc=b.lc=Date.now()+18e5;const now=Date.now(),t=HT[SP[sp].r]*(1+.3*SP[sp].zo)*(1-.12*(S.up[5]||0))*rampH()*.6*1000;
  S.inc.push({id:S.id++,p:LAB_P,sp,v,q,st:now,done:now+t});S.stt=S.stt||{};S.stt.lab=(S.stt.lab||0)+1;LA=LB=null;
  sfx('legend');vib(30);save();incUI();render();toast('¡Cruce hecho! El huevo ya está en la incubadora')}
 function labUI(el){const a=labD(LA),b=labD(LB);if(!a)LA=null;if(!b)LB=null;
@@ -2713,7 +2729,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">Bienvenido de nuevo${S.pn?', '+esc(S.pn):''}</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
  ${r.br&&r.br.length>1?`<div class="wbb">${r.br.map(([z,c])=>`<span>${ico(ZONES[z].ic,20)}<b>${ZONES[z].n}</b><small>+${fmt(c)}</small></span>`).join('')}</div>`:''}<ul class="wbl">${L.map(([i,t])=>`<li><span class="wi">${i.startsWith('<svg')?i:`<i class="em em-${i==='🦖'?'d':i==='🥚'?'e':'f'}"></i>`}</span><span>${t}</span></li>`).join('')}</ul>
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">Continuar</button></div>`}
-if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
+if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
 setInterval(()=>{{const sq=seasonNow();if(sq&&!VISIT&&S.tut===99&&spCount()>=8&&(window.NP_HOUR===undefined||window.NP_DATE))chapQ('ss_'+sq.id)}hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick();chapTick();$('#tut').classList.toggle('behind',S.tut===99&&(!$('#ov').hidden||!$('#chap').hidden||!$('#modal').hidden||!$('#mom').hidden||!$('#dly').hidden));{const lb=$('#labb');if(lb)lb.hidden=VISIT||!unl('lab');const mb=$('#misb');if(mb){mb.hidden=true;if(!VISIT){dmNew();$('#misd').hidden=!(dmReady()||psReady())}}}},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);

@@ -18,7 +18,7 @@
    buyBio();
    for(const i of N.objActive())if(N.objDone(i))N.claimObj(i);
    for(let z=0;z<ZONES.length;z++)if(!S.regc.includes(z)&&N.regSpLeft(z)===0){S.regc.push(z)}
-   for(let g=0;g<40;g++){const i=PRI.concat(UPS.map((u,i)=>i)).find(i=>S.up[i]<UPS[i].max&&N.nodeOK(i)&&S.c*.3>=N.nodeCost(i));if(i==null)break;S.c-=N.nodeCost(i);S.up[i]++}
+   for(let g=0;g<40;g++){const q=N.UP5.filter(q=>S.up[q[0]]<UPS[q[0]].max&&S.c*.3>=N.upCost(q[0])).sort((x,y)=>N.upCost(x[0])-N.upCost(y[0]))[0];if(!q)break;S.c-=N.upCost(q[0]);S.up[q[0]]++}
    S.own=S.own||[];for(const q of N.PARK)if(!S.own.includes(q.k)&&S.c*.4>=q.c){S.c-=q.c;S.own.push(q.k);bio[q.n]=+(t/3600).toFixed(1)}
    if(eggs.length+3<=N.incCap()&&!(ZONES.find((q,i)=>!N.owns(i)&&S.lv>=q.lv)&&Math.random()<.6))while(eggs.length+3<=N.incCap()&&buyPack()){}
   }
