@@ -1396,6 +1396,31 @@ function drawDino(ctx,sp,v,t,ph,mv,sil,hop){X=ctx;const c=pal(sp,v,sil),a=sp.a,f
    if(f==='reno'){Ln(hx-2,hy,hx-8,hy-14,2.5,K('#7a5230'));Ln(hx-6,hy-8,hx-12,hy-10,2,K('#7a5230'));Ln(hx+3,hy,hx+6,hy-14,2.5,K('#7a5230'));Ln(hx+5,hy-9,hx+10,hy-12,2,K('#7a5230'));E(nx,ny,3.5,3.5,0,K('#e03131'))}}}
  X.restore();
 }
+/* volumen: cada parte del dino se sombrea como una forma redondeada con luz arriba a la izquierda, tramado y escamas */
+const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function vol(x,w,h,idx,cols){const im=x.getImageData(0,0,w,h),a=im.data,P=cols.map(rgb),N=w*h;
+ const rid=new Int16Array(N);for(let p=0;p<N;p++){const k=idx[p];rid[p]=k<0||k===7?-1:k===6||k===5?-2:k===2||k===8||k===9?0:k}
+ const R=Math.max(2,Math.min(10,Math.round(w/12))),D=new Float32Array(N);
+ const ed=(xx,yy,r)=>{if(xx<0||yy<0||xx>=w||yy>=h)return 1;const q=rid[yy*w+xx];return q===-1||(q!==r&&q!==-2&&r!==-2)};
+ for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx,r=rid[p];if(r<0){D[p]=0;continue}
+  D[p]=ed(xx-1,y,r)||ed(xx+1,y,r)||ed(xx,y-1,r)||ed(xx,y+1,r)?1:99}
+ const same=(p,q)=>rid[q]===rid[p]||rid[q]===-2||rid[p]===-2;
+ for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx;if(rid[p]<0)continue;let d=D[p];
+  if(xx>0&&same(p,p-1))d=Math.min(d,D[p-1]+1);if(y>0){if(same(p,p-w))d=Math.min(d,D[p-w]+1);if(xx>0&&same(p,p-w-1))d=Math.min(d,D[p-w-1]+1.41);if(xx<w-1&&same(p,p-w+1))d=Math.min(d,D[p-w+1]+1.41)}D[p]=d}
+ for(let y=h-1;y>=0;y--)for(let xx=w-1;xx>=0;xx--){const p=y*w+xx;if(rid[p]<0)continue;let d=D[p];
+  if(xx<w-1&&same(p,p+1))d=Math.min(d,D[p+1]+1);if(y<h-1){if(same(p,p+w))d=Math.min(d,D[p+w]+1);if(xx<w-1&&same(p,p+w+1))d=Math.min(d,D[p+w+1]+1.41);if(xx>0&&same(p,p+w-1))d=Math.min(d,D[p+w-1]+1.41)}D[p]=d}
+ const H=new Float32Array(N);for(let p=0;p<N;p++){if(rid[p]<0)continue;const t=Math.min(1,(D[p]-.5)/R);H[p]=Math.sqrt(Math.max(0,1-(1-t)*(1-t)))}
+ const hv=(xx,yy,p)=>xx<0||yy<0||xx>=w||yy>=h||rid[yy*w+xx]===-1?0:(rid[yy*w+xx]===rid[p]||rid[yy*w+xx]===-2?H[yy*w+xx]:H[p]*.5);
+ const LX=-.55,LY=-.75,LZ=.62,lo=[34,26,64],hi=[255,246,214];
+ for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx,k=idx[p];if(rid[p]<0||k===6||k===5)continue;
+  const nx=(hv(xx-1,y,p)-hv(xx+1,y,p))*1.6,ny=(hv(xx,y-1,p)-hv(xx,y+1,p))*1.6,nl=Math.hypot(nx,ny,1);
+  let s=(nx*LX+ny*LY+LZ)/nl-.3-(y/h)*.25;
+  if(k===0&&s>-.1&&s<.4&&(y%3===0)&&((xx+(y%6?0:2))&3)===0)s-=.2;
+  s+=(B4[(y&3)*4+(xx&3)]/16-.47)*.12;
+  const L=s>.4?1:s>-.05?0:s>-.38?-1:-2;if(!L)continue;
+  const c=P[k],m=L>0?.3:L===-1?.24:.44,t=L>0?hi:lo,i=p*4;
+  a[i]=c[0]+(t[0]-c[0])*m;a[i+1]=c[1]+(t[1]-c[1])*m;a[i+2]=c[2]+(t[2]-c[2])*m}
+ x.putImageData(im,0,0)}
 const SPR=new Map(),OUT='#21172b';
 const _q=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),RGB={};
 function rgb(c){if(RGB[c])return RGB[c];_q.clearRect(0,0,1,1);_q.fillStyle=c;_q.fillRect(0,0,1,1);const d=_q.getImageData(0,0,1,1).data;return RGB[c]=[d[0],d[1],d[2]]}
@@ -1408,7 +1433,7 @@ function crisp(x,w,h,cols,shade){let im;try{im=x.getImageData(0,0,w,h)}catch(e){
   for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx;if(src[p]!==base)continue;let n=-1;
    if(edge(xx,y+1)||edge(xx,y+2))n=sh;else if(edge(xx,y-1))n=hl;
    if(n>=0){const q=Pc[n],i=p*4;a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]}}}
- x.putImageData(im,0,0)}
+ x.putImageData(im,0,0);return idx}
 function sprite(spi,v,sc,face,mv,f,sil){sc=Math.max(.04,Math.round(sc*28)/28);const key=spi+'|'+v+'|'+sc+'|'+face+'|'+(mv?'w':'i')+f+'|'+(sil||'');let o=SPR.get(key);if(o)return o;
  if(SPR.size>900)SPR.clear();
  const sp=SP[spi],w=Math.ceil(200*sc)+6,h=Math.ceil(125*sc)+6,ox=Math.round(w/2),oy=h-3,c0=pal(sp,v,sil||false);
@@ -1418,7 +1443,7 @@ function sprite(spi,v,sc,face,mv,f,sil){sc=Math.max(.04,Math.round(sc*28)/28);co
  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])draw(dx,dy,c0.o);
  draw(0,0,sil||false);x.setTransform(1,0,0,1,0,0);
  if(sil)crisp(x,w,h,[sil,c0.o]);
- else crisp(x,w,h,[c0.b,c0.d,c0.lt,c0.a,c0.hn,c0.pu,c0.ey,c0.o,c0.sh,c0.hl].concat(['hat','reno','noel'].includes(sp.f)?['#e03131','#ffffff','#7a5230']:[],sp.xc||[]),{base:0,sh:8,hl:9,out:7});
+ else{const cl=[c0.b,c0.d,c0.lt,c0.a,c0.hn,c0.pu,c0.ey,c0.o,c0.sh,c0.hl].concat(['hat','reno','noel'].includes(sp.f)?['#e03131','#ffffff','#7a5230']:[],sp.xc||[]),ix=crisp(x,w,h,cl);if(ix)vol(x,w,h,ix,cl)}
  o={c,ox,oy};SPR.set(key,o);return o}
 function thumb(cv,i,v,sil){const w=+cv.dataset.w||64,h=+cv.dataset.h||54,lw=Math.round(w/2),lh=Math.round(h/2);
  cv.width=lw;cv.height=lh;cv.style.width=w+'px';cv.style.height=h+'px';
@@ -2928,7 +2953,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">Bienvenido de nuevo${S.pn?', '+esc(S.pn):''}</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
  ${r.br&&r.br.length>1?`<div class="wbb">${r.br.map(([z,c])=>`<span>${ico(ZONES[z].ic,20)}<b>${ZONES[z].n}</b><small>+${fmt(c)}</small></span>`).join('')}</div>`:''}<ul class="wbl">${L.map(([i,t])=>`<li><span class="wi">${i.startsWith('<svg')?i:`<i class="em em-${i==='🦖'?'d':i==='🥚'?'e':'f'}"></i>`}</span><span>${t}</span></li>`).join('')}</ul>
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">Continuar</button></div>`}
-if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
+if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend,sprite};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
 setInterval(()=>{if((coinT=(coinT+1)%25)===0)strCoins();{const sq=seasonNow();if(sq&&!VISIT&&S.tut===99&&spCount()>=8&&(window.NP_HOUR===undefined||window.NP_DATE))chapQ('ss_'+sq.id)}hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick();chapTick();$('#tut').classList.toggle('behind',S.tut===99&&(!$('#ov').hidden||!$('#chap').hidden||!$('#modal').hidden||!$('#mom').hidden||!$('#dly').hidden));{const lb=$('#labb');if(lb)lb.hidden=VISIT||!unl('lab');const mb=$('#misb');if(mb){mb.hidden=true;if(!VISIT){dmNew();$('#misd').hidden=!(dmReady()||psReady())}}}},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
