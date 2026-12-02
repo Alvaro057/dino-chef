@@ -51,16 +51,13 @@ with sync_playwright() as p:
         assert state()['tut'] == 99
         for _ in range(4):  # mensajes de Neko con las novedades desbloqueadas
             if pg.is_visible('[data-act=nekook]'): pg.click('[data-act=nekook]'); pg.wait_for_timeout(150)
-        # Recompensa diaria (día 1)
+        # Recompensa diaria (día 1): ahora se cobra sola, sin ventana
         pg.wait_for_timeout(600)
-        if shots and not pg.is_visible('#dly [data-act=daily]'): pg.screenshot(path=f'{shots}/{name}-sin-diaria.png')
-        assert pg.is_visible('#dly [data-act=daily]'), 'no aparece la recompensa diaria'
-        if shots: pg.screenshot(path=f'{shots}/{name}-diaria.png')
-        c0 = state()['c']; pg.click('#dly [data-act=daily]'); pg.wait_for_timeout(300)
-        assert state()['c'] >= c0 + 100 and state()['daily']['streak'] == 1, 'la recompensa diaria no se cobró'
+        assert not pg.is_visible('#dly [data-act=daily]'), 'la recompensa diaria no debería abrir ventana'
+        assert state()['daily']['streak'] == 1, 'la recompensa diaria no se cobró'
         # Segunda compra: incubadora real, abrir ya pagando
         pg.evaluate("()=>{}")
-        pg.click('.dock [data-t=huevos]'); pg.wait_for_timeout(300)
+        pg.wait_for_timeout(3000); pg.evaluate("document.querySelectorAll('[data-act=nekook]').forEach(b=>b.click())"); pg.wait_for_timeout(200); pg.evaluate("(document.querySelector('#ov').hidden||!document.querySelector('[data-act=buy]'))&&document.querySelector('.dock [data-t=huevos]').click()"); pg.wait_for_timeout(300)
         pg.click('[data-act=buy][data-i="0"]', force=True); pg.wait_for_timeout(300)
         assert len(state()['inc']) == 3, 'los huevos no fueron a la incubadora'
         if shots: pg.screenshot(path=f'{shots}/{name}-incubadora.png')

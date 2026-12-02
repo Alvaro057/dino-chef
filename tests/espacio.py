@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg=b.new_page();pg.add_init_script('window.NP_SIM=1');pg.goto('file:///home/claude/dino-chef/index.html');pg.wait_for_timeout(300)
     L=pg.evaluate("window.__np.SP.map((q,i)=>i).filter(i=>window.__np.SP[i].zo===0&&!window.__np.SP[i].ss)");pg.close()
     now=int(time.time()*1000)
-    st['dn']=[{'id':k+1,'sp':L[k],'v':0,'g':1,'x':.1+k*.13,'d':.5,'pe':0,'q':1} for k in range(6)]
+    st['dn']=[{'id':k+1,'sp':L[k%len(L)],'v':0,'g':1,'x':(.1+k*.13)%1,'d':.5,'pe':0,'q':1} for k in range(20)]
     st['inc']=[{'id':50+k,'p':0,'sp':L[10+k],'v':0,'st':now-1000,'done':now-500} for k in range(2)]
     pg=b.new_page(viewport={'width':844,'height':390},is_mobile=True,has_touch=True);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('window.NP_SIM=1;window.NP_HOUR=12;if(!sessionStorage.getItem("x")){sessionStorage.setItem("x",1);localStorage.setItem("dinovalle-v1",'+json.dumps(json.dumps(st))+')}')
