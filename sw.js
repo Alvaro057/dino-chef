@@ -1,6 +1,6 @@
 // NekoPark: funciona sin conexión. La página se pide primero a la red (para recibir
 // actualizaciones) y, si no hay conexión, se sirve la copia guardada.
-const CACHE = 'nekopark-v28';
+const CACHE = 'nekopark-v29';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 

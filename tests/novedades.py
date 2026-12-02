@@ -19,7 +19,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f'/tmp/ft/nov_{k}_cap.png')
         pg.evaluate("document.querySelectorAll('[data-act=nekook]').forEach(b=>b.click());document.querySelectorAll('[data-act=chapok]').forEach(b=>b.click())");pg.wait_for_timeout(1500)
         pg.screenshot(path=f'/tmp/ft/nov_{k}_park.png')
-        pg.click('#misb',force=True);pg.wait_for_timeout(300);pg.click('.stabs [data-t=pase]',force=True);pg.wait_for_timeout(500)
+        pg.click('.tr .lvb',force=True);pg.wait_for_timeout(200);pg.click('.stabs [data-t=mis]',force=True);pg.wait_for_timeout(300);pg.click('.stabs [data-t=pase]',force=True);pg.wait_for_timeout(500)
         pg.evaluate("document.querySelector('#panel').scrollTop=400");pg.wait_for_timeout(300);pg.screenshot(path=f'/tmp/ft/nov_{k}_pase.png')
         print(k,'retos',pg.evaluate("[...document.querySelectorAll('.oc b')].map(e=>e.textContent)"),'errs',errs);pg.close()
     b.close()

@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.goto('file:///home/claude/dino-chef/index.html');pg.wait_for_timeout(1500)
     pg.evaluate("document.querySelectorAll('[data-act=nekook]').forEach(b=>b.click())")
     print('punto',pg.is_visible('#misd'))
-    pg.click('#misb',force=True);pg.wait_for_timeout(300);pg.click('.stabs [data-t=pase]',force=True);pg.wait_for_timeout(500);pg.screenshot(path='/tmp/ft/ps1.png')
+    pg.click('.tr .lvb',force=True);pg.wait_for_timeout(200);pg.click('.stabs [data-t=mis]',force=True);pg.wait_for_timeout(300);pg.click('.stabs [data-t=pase]',force=True);pg.wait_for_timeout(500);pg.screenshot(path='/tmp/ft/ps1.png')
     pg.click('[data-act=psall]',force=True);pg.wait_for_timeout(600);pg.screenshot(path='/tmp/ft/ps2.png')
     S=pg.evaluate('window.__np.S');print('got',S['ps']['got'],'deco',[o['t'] for o in S['deco']['0']],'inc',len(S['inc']),'gq',S.get('gq'),'adn',S.get('adn'))
     pg.click('[data-act=closeov]',force=True);pg.wait_for_timeout(1500);pg.screenshot(path='/tmp/ft/ps3.png')
