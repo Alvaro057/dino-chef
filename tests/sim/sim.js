@@ -2,7 +2,7 @@
  S.tut=99;S.c=120;S.dn=[];S.inc=[];S.lv=1;S.xp=0;S.up=UPS.map(()=>0);S.stt={h:0,pet:0,sold:0};S.obj=[];S.dex={};S.earn=0;S.regc=[];S.tv=2;
  const PRI=[0,4,1,0,5,0,3,6,4,1,7,5,0,3,6,2,9,12,13,8,14,15,10,11,16,17];
  let t=0,eggs=[],log=[],marks={},nextAct=0,news=[],lastSp=0;
- const buyPack=()=>{const ok=PACKS.map((p,i)=>[p,i]).filter(([p])=>!p.ss&&!p.gift&&(p.gold?S.lv>=8:S.lv>=(ZONES[p.z].lv||0))&&N.pcost(p)<=S.c);if(!ok.length)return false;
+ const buyPack=()=>{const ok=PACKS.map((p,i)=>[p,i]).filter(([p])=>(p.z>=0||p.gold)&&!p.ss&&!p.gift&&(p.gold?S.lv>=8:S.lv>=(ZONES[p.z].lv||0))&&N.pcost(p)<=S.c);if(!ok.length)return false;
   ok.sort((a,b)=>N.pcost(b[0])-N.pcost(a[0]));const tz=ok.filter(([p])=>!p.gold);let pick=Math.random()<.5||!tz.length?ok[0]:tz[Math.random()*Math.min(3,tz.length)|0];if(Math.random()<.3){const mz=[0,1,2,3].find(z=>N.regSpLeft(z)>0&&S.lv>=(ZONES[z].lv||0));if(mz!=null){const c=ok.filter(([p])=>p.z===mz&&!p.gold&&p.t===0);if(c.length)pick=c[0]}}const [p,i]=pick;S.c-=N.pcost(p);const nE=S.up[15]&&Math.random()<.25?4:3;
   for(let k=0;k<nE;k++){const e=N.roll(p),sp=SP[e.sp];eggs.push({sp:e.sp,v:e.v,at:t+HT[sp.r]*(1+.5*sp.zo)*(1-.1*(S.up[5]||0))*N.rampH()})}return true};
  while(t<days*86400){N.grow(dt);N.income(dt);t+=dt;const hod=(t/3600)%24,on=hod<awake;
@@ -23,4 +23,4 @@
  // huecos sin especie nueva (horas despiertas aproximadas)
  const gaps=[];for(let k=1;k<news.length;k++)gaps.push([+(news[k-1]/3600).toFixed(1),+((news[k]-news[k-1])/3600).toFixed(1)]);
  const big=gaps.filter(g=>g[1]>=10).slice(0,12);
- return {miss:SP.map((q,i)=>[q.n,q.r,q.zo,q.ss]).filter((q,i)=>!q[3]&&![0,1,2,3].some(v=>S.dex[i+"-"+v])),marks,log,final:{lv:S.lv,sp:N.spCount(),fam:N.famDone(),ups:S.up.join(','),c:Math.round(S.c)},bigGaps:big,firstSp:news.slice(0,10).map(x=>+(x/60).toFixed(0))}}
+ return {inc:Math.round(S.earn||0),miss:SP.map((q,i)=>[q.n,q.r,q.zo,q.ss]).filter((q,i)=>!q[3]&&![0,1,2,3].some(v=>S.dex[i+"-"+v])),marks,log,final:{lv:S.lv,sp:N.spCount(),fam:N.famDone(),ups:S.up.join(','),c:Math.round(S.c)},bigGaps:big,firstSp:news.slice(0,10).map(x=>+(x/60).toFixed(0))}}
