@@ -1297,7 +1297,7 @@ const E=(x,y,rx,ry,r,f)=>{X.beginPath();X.ellipse(x,y,rx,ry,r,0,6.2832);X.fillSt
 const P=(f,...p)=>{X.beginPath();X.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)X.lineTo(p[i],p[i+1]);X.closePath();X.fillStyle=f;X.fill()};
 const Ln=(a,b,c2,d,w,f)=>{X.beginPath();X.moveTo(a,b);X.lineTo(c2,d);X.lineWidth=w;X.lineCap='round';X.strokeStyle=f;X.stroke()};
 const Qd=(a,b,qx,qy,c2,d,w,f)=>{X.beginPath();X.moveTo(a,b);X.quadraticCurveTo(qx,qy,c2,d);X.lineWidth=w;X.lineCap='round';X.strokeStyle=f;X.stroke()};
-const eye=(x,y,r,c)=>{r*=1.45;E(x-r*.2,y+r*1.5,r*1.05,r*.6,0,c.bl);E(x+r*.1,y+r*.1,r*.85,r*1.05,0,c.pu);E(x-r*.12,y-r*.25,r*.36,r*.36,0,c.ey);E(x+r*.38,y+r*.5,r*.16,r*.16,0,c.ey)};
+const eye=(x,y,r,c)=>{if(DSTY==='chill'){E(x+r*.2,y,r*1.05,r*1.35,0,c.pu);E(x-r*.05,y-r*.45,r*.42,r*.42,0,c.ey);return}r*=1.45;E(x-r*.2,y+r*1.5,r*1.05,r*.6,0,c.bl);E(x+r*.1,y+r*.1,r*.85,r*1.05,0,c.pu);E(x-r*.12,y-r*.25,r*.36,r*.36,0,c.ey);E(x+r*.38,y+r*.5,r*.16,r*.16,0,c.ey)};
 function leg(x,top,g,w,ph,mv,f){const sw=mv?Math.sin(ph)*5:0,lf=mv?Math.max(0,Math.cos(ph))*3:0;Ln(x,top,x+sw,g-lf-w*.35,w,f);E(x+sw+w*.3,g-lf-w*.35,w*.8,w*.45,0,f)}
 function pal(sp,v,sil){const k=sp.n+v+sil;if(pc[k])return pc[k];
  if(sil){const q=typeof sil=='string'?sil:'#2c3a2b';return pc[k]={b:q,d:q,lt:q,a:q,pu:q,ey:q,hn:q,sh:q,hl:q,bl:q,o:OUT}}
@@ -1420,6 +1420,25 @@ function vol(x,w,h,idx,cols){const im=x.getImageData(0,0,w,h),a=im.data,P=cols.m
   const c=P[k],m=L>0?.32:L===-1?.18:.34,t=L>0?hi:lo,i=p*4;
   a[i]=c[0]+(t[0]-c[0])*m;a[i+1]=c[1]+(t[1]-c[1])*m;a[i+2]=c[2]+(t[2]-c[2])*m}
  x.putImageData(im,0,0)}
+/* estilo Chillquarium: bandas planas (lomo intenso, cuerpo, vientre claro), motas y contorno del color del bicho */
+function chillShade(x,w,h,idx,cols){const im=x.getImageData(0,0,w,h),a=im.data,P=cols.map(rgb),N=w*h,rid=new Int16Array(N);
+ for(let p=0;p<N;p++){const k=idx[p];rid[p]=k<0||k===7?-1:k===6||k===5||k===10?-2:k===2||k===8||k===9?0:k}
+ const same=(p,q)=>q>=0&&q<N&&rid[q]!==-1&&(rid[q]===rid[p]||rid[q]===-2);
+ const up=new Int16Array(N),dn=new Int16Array(N);
+ for(let xx=0;xx<w;xx++){for(let y=0;y<h;y++){const p=y*w+xx;if(rid[p]<0)continue;up[p]=y>0&&same(p,p-w)?up[p-w]+1:0}for(let y=h-1;y>=0;y--){const p=y*w+xx;if(rid[p]<0)continue;dn[p]=y<h-1&&same(p,p+w)?dn[p+w]+1:0}}
+ const sat=(c,k)=>{const m=(c[0]+c[1]+c[2])/3;return c.map(v=>Math.max(0,Math.min(255,m+(v-m)*k)))};
+ const F=new Float32Array(N);for(let p=0;p<N;p++)if(rid[p]>=0)F[p]=(up[p]+.5)/(up[p]+dn[p]+1);
+ const F2=new Float32Array(N);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx;if(rid[p]<0)continue;let s2=0,n=0;for(let d=-2;d<=2;d++){const q=p+d;if(xx+d>=0&&xx+d<w&&rid[q]===rid[p]){s2+=F[q];n++}}F2[p]=s2/n}
+ for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx,k=idx[p];if(rid[p]<0||k===6||k===5||k===10)continue;
+  const T=up[p]+dn[p]+1,f=F2[p],chk=(xx+y)&1;let c=sat(P[k],1.35),L=0;
+  if(T>=4){if(f<.3||(f<.36&&chk))L=-1;else if(f>.72||(f>.66&&chk))L=1}
+  if(L<0){if(rid[p]===0){const A=sat(P[3],1.4);c=c.map((v,i)=>v*.35+A[i]*.65*.92)}else c=sat(c.map(v=>v*.8),1.2)}else if(L>0)c=c.map((v,i)=>v+([255,248,214][i]-v)*.5);
+  if(L<=0&&T>=4&&((hh((xx>>1)*13+3,(y>>1)*7+1)<.09&&((xx^y)&1)===0)))c=c.map(v=>v*.7);
+  const i=p*4;a[i]=c[0];a[i+1]=c[1];a[i+2]=c[2]}
+ for(let p=0;p<N;p++)if(idx[p]===7){const i=p*4;let nb=-1;const yy=p/w|0,xx=p%w;for(const q of[p-1,p+1,p-w,p+w])if(q>=0&&q<N&&idx[q]>=0&&idx[q]!==7&&idx[q]!==6&&idx[q]!==5){nb=q;break}
+  if(nb>=0){const c=P[idx[nb]];const d=sat(c,1.5);a[i]=d[0]*.42;a[i+1]=d[1]*.36;a[i+2]=d[2]*.4}}
+ x.putImageData(im,0,0)}
+let DSTY=(()=>{try{return localStorage.getItem('np-dsty')||'mix'}catch(e){return'mix'}})();
 const SPR=new Map(),OUT='#21172b',HEADB={theropod:[33,-62,18,13],raptor:[28,-49,13,9],sauropod:[38,-96,13,9],ceratops:[33,-29,16,11],stego:[34,-21,11,8],ankylo:[30,-21,11,9],hadro:[31,-62,12,9],pachy:[25,-51,12,11],therizino:[21,-78,10,8],flyer:[15,-50,8,6]};
 const _q=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),RGB={};
 function rgb(c){if(RGB[c])return RGB[c];_q.clearRect(0,0,1,1);_q.fillStyle=c;_q.fillRect(0,0,1,1);const d=_q.getImageData(0,0,1,1).data;return RGB[c]=[d[0],d[1],d[2]]}
@@ -1441,10 +1460,10 @@ function sprite(spi,v,sc,face,mv,f,sil){sc=Math.max(.04,Math.round(sc*28)/28);co
  const draw=(dx,dy,col)=>{x.setTransform(sc*face,0,0,sc,ox+dx,oy+dy);drawDino(x,sp,v,t,ph,mv,col,0)};
  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])draw(dx,dy,c0.o);
  draw(0,0,sil||false);x.setTransform(1,0,0,1,0,0);
- {const hb=HEADB[sp.a];if(hb){const[cx,cy,rx,ry]=hb,K=1.3,px=ox+cx*sc*face,py=oy+cy*sc,ex=(rx+2)*sc,ey=(ry+2)*sc,t2=document.createElement('canvas');t2.width=w;t2.height=h;const y2=t2.getContext('2d');
+ {const hb=HEADB[sp.a];if(hb){const[cx,cy,rx,ry]=hb,K=DSTY==='chill'?1.12:DSTY==='cute'?1.3:1.2,px=ox+cx*sc*face,py=oy+cy*sc,ex=(rx+2)*sc,ey=(ry+2)*sc,t2=document.createElement('canvas');t2.width=w;t2.height=h;const y2=t2.getContext('2d');
   y2.beginPath();y2.ellipse(px,py,ex,ey,0,0,6.2832);y2.clip();y2.drawImage(c,0,0);x.save();x.translate(px,py-ey*(K-1)*.35);x.scale(K,K);x.drawImage(t2,-px,-py);x.restore()}}
  if(sil)crisp(x,w,h,[sil,c0.o]);
- else{const cl=[c0.b,c0.d,c0.lt,c0.a,c0.hn,c0.pu,c0.ey,c0.o,c0.sh,c0.hl,c0.bl].concat(['hat','reno','noel'].includes(sp.f)?['#e03131','#ffffff','#7a5230']:[],sp.xc||[]),ix=crisp(x,w,h,cl);if(ix)vol(x,w,h,ix,cl)}
+ else{const cl=[c0.b,c0.d,c0.lt,c0.a,c0.hn,c0.pu,c0.ey,c0.o,c0.sh,c0.hl,c0.bl].concat(['hat','reno','noel'].includes(sp.f)?['#e03131','#ffffff','#7a5230']:[],sp.xc||[]),ix=crisp(x,w,h,cl);if(ix)(DSTY==='cute'?vol:chillShade)(x,w,h,ix,cl)}
  o={c,ox,oy};SPR.set(key,o);return o}
 function thumb(cv,i,v,sil){const w=+cv.dataset.w||64,h=+cv.dataset.h||54,lw=Math.round(w/2),lh=Math.round(h/2);
  cv.width=lw;cv.height=lh;cv.style.width=w+'px';cv.style.height=h+'px';
@@ -3010,7 +3029,7 @@ function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.flo
  m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">Bienvenido de nuevo${S.pn?', '+esc(S.pn):''}</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
  ${r.br&&r.br.length>1?`<div class="wbb">${r.br.map(([z,c])=>`<span>${ico(ZONES[z].ic,20)}<b>${ZONES[z].n}</b><small>+${fmt(c)}</small></span>`).join('')}</div>`:''}<ul class="wbl">${L.map(([i,t])=>`<li><span class="wi">${i.startsWith('<svg')?i:`<i class="em em-${i==='🦖'?'d':i==='🥚'?'e':'f'}"></i>`}</span><span>${t}</span></li>`).join('')}</ul>
  <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">Continuar</button></div>`}
-if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend,sprite,heroSpr,HERO};
+if(window.NP_SIM)window.__np={get S(){return S},owns,capB,inB,PARK,UP5,upCost,runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend,sprite,heroSpr,HERO,setSty:v=>{DSTY=v;SPR.clear()}};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
 setInterval(()=>{if((coinT=(coinT+1)%25)===0)strCoins();{const sq=seasonNow();if(sq&&!VISIT&&S.tut===99&&spCount()>=8&&(window.NP_HOUR===undefined||window.NP_DATE))chapQ('ss_'+sq.id)}hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick();chapTick();$('#tut').classList.toggle('behind',S.tut===99&&(!$('#ov').hidden||!$('#chap').hidden||!$('#modal').hidden||!$('#mom').hidden||!$('#dly').hidden));{const lb=$('#labb');if(lb)lb.hidden=VISIT||!unl('lab');const mb=$('#misb');if(mb){mb.hidden=true;if(!VISIT){dmNew();$('#misd').hidden=!(dmReady()||psReady())}}}},400);setInterval(save,5000);
 setInterval(()=>{cloudSave();submitScore(false)},30000);
