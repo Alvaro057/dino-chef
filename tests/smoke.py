@@ -29,7 +29,7 @@ with sync_playwright() as p:
         if shots: pg.screenshot(path=f'{shots}/{name}-tutorial.png')
         pg.fill('#pni', 'Alvaro', force=True); pg.click('#pnf button', force=True); pg.wait_for_timeout(200)
         assert state()['pn'] == 'Alvaro', 'no se guardó el nombre'
-        pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(300)
+        pg.click('.dock [data-t=huevos]'); pg.wait_for_timeout(300)
         pg.click('[data-act=buy][data-i="0"]', force=True); pg.wait_for_timeout(400)
         if shots: pg.screenshot(path=f'{shots}/{name}-tutorial-inc.png')
         pg.click('#inc [data-act=eggall]', force=True); pg.wait_for_timeout(300)
@@ -58,7 +58,7 @@ with sync_playwright() as p:
         assert state()['c'] >= c0 + 100 and state()['daily']['streak'] == 1, 'la recompensa diaria no se cobró'
         # Segunda compra: incubadora real, abrir ya pagando
         pg.evaluate("()=>{}")
-        pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(300)
+        pg.click('.dock [data-t=huevos]'); pg.wait_for_timeout(300)
         pg.click('[data-act=buy][data-i="0"]', force=True); pg.wait_for_timeout(300)
         assert len(state()['inc']) == 3, 'los huevos no fueron a la incubadora'
         if shots: pg.screenshot(path=f'{shots}/{name}-incubadora.png')
@@ -101,7 +101,7 @@ with sync_playwright() as p:
                 if not pg.is_visible(f'.mbtn[data-t={t}]'): pg.click('[data-act=closeov]'); continue  # aún bloqueado por nivel
                 pg.click(f'.mbtn[data-t={t}]')
             elif t in ('up', 'deco', 'inst'):
-                pg.click('.tl [data-t=huevos]'); pg.wait_for_timeout(200)
+                pg.click('.dock [data-t=huevos]'); pg.wait_for_timeout(200)
                 if not pg.is_visible(f'[data-act=shopt][data-s={t}]'): pg.click('[data-act=closeov]'); continue
                 pg.click(f'[data-act=shopt][data-s={t}]')
             else:

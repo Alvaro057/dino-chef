@@ -11,7 +11,7 @@ with sync_playwright() as p:
     th=[i for i,q in enumerate(SP) if q[2]=='theropod' and q[1]>=2 and not q[3]][:2]
     ce=[i for i,q in enumerate(SP) if q[2]=='ceratops' and q[1]>=2 and not q[3]][:2]
     dn=[{'id':i+1,'sp':s,'v':0,'g':1,'x':.2+.15*i,'d':.5,'pe':0,'q':1+i%3} for i,s in enumerate(th+ce)]
-    st={'c':5e5,'dn':dn,'dex':{f'{i}-0':1 for i in th+ce},'up':[0]*18,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'chs':['cn','c2','c3','c4'],'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':8,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'adn':500}
+    st={'c':5e5,'dn':dn,'dex':{f'{i}-0':1 for i in th+ce},'up':[0]*18,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'bv':2,'chs':['cn','c2','c3','c4'],'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':8,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'adn':500}
     pg.close();pg=b.new_page(viewport={'width':844,'height':390},is_mobile=True,has_touch=True);pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('window.NP_SIM=1;window.NP_HOUR=12;localStorage.setItem("dinovalle-v1",'+json.dumps(json.dumps(st))+')');pg.goto('file:///home/claude/dino-chef/index.html');pg.wait_for_timeout(1200)
     pg.click('#labb',force=True);pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ft/lab1.png')
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     S=pg.evaluate('window.__np.S');print('dinos',[(SP[d['sp']][0],d.get('q')) for d in S['dn']])
     # todos los híbridos descubiertos para ver los dibujos
     pg.evaluate("(()=>{const S=window.__np.S;window.__np.SP.forEach((q,i)=>{if(q.ss==='hib')S.dex[i+'-0']=1});document.querySelector('#mom').hidden=true})()")
-    pg.click('.hud [data-t=dex]',force=True);pg.wait_for_timeout(300);pg.click('[data-act=dexz][data-z="4"]',force=True);pg.wait_for_timeout(500)
+    pg.click('.hud [data-t=dex]',force=True);pg.wait_for_timeout(300);pg.click('[data-act=dexz][data-z="10"]',force=True);pg.wait_for_timeout(500)
     pg.evaluate("document.querySelector('#panel').scrollTop=120");pg.wait_for_timeout(200);pg.screenshot(path='/tmp/ft/lab5.png')
     pg.evaluate("document.querySelector('#panel').scrollTop=420");pg.wait_for_timeout(200);pg.screenshot(path='/tmp/ft/lab6.png')
     print('errs',errs);b.close()

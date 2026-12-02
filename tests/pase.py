@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import json,datetime
 d=datetime.date.today();t=d.isoformat()
-st={'c':5e5,'dn':[],'dex':{},'up':[0]*18,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':10,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'Alvaro','pipoG':1,'chs':['cn','c2','c3'],'ps':{'id':f'{d.year}-{d.month}','p':780,'got':[]},'up':[5,0,0,0,5]+[0]*13}
+st={'c':5e5,'dn':[],'dex':{},'up':[0]*18,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'bv':2,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':10,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'Alvaro','pipoG':1,'chs':['cn','c2','c3'],'ps':{'id':f'{d.year}-{d.month}','p':780,'got':[]},'up':[5,0,0,0,5]+[0]*13}
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=b.new_page(viewport={'width':844,'height':390},is_mobile=True,has_touch=True);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

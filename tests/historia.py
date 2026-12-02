@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import json,datetime
 t=datetime.date.today().isoformat()
-st={'c':5e4,'dn':[],'dex':{},'up':[0]*18,'tv':2,'t':0,'id':9,'hatch':None,'inc':[],'tut':99,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':4,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'Alvaro'}
+st={'c':5e4,'dn':[],'dex':{},'up':[0]*18,'tv':2,'t':0,'id':9,'hatch':None,'inc':[],'tut':99,'bv':2,'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':4,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'Alvaro'}
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for vw,vh,tag in [(844,390,'h'),(700,320,'s')]:

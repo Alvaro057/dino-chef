@@ -8,7 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for k,dt in MES.items():
         pg=b.new_page(viewport={'width':844,'height':390},is_mobile=True,has_touch=True);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)+str(e.stack)[:400]))
-        st={'c':3e4,'dn':[],'dex':{},'up':[0]*18,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'chs':['cn','c2','c3','c4'],'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':10,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'Alvaro','pipoG':1,'zn':[0,1],
+        st={'c':3e4,'dn':[],'dex':{},'up':[0]*18,'tv':2,'t':0,'id':99,'hatch':None,'inc':[],'tut':99,'bv':2,'chs':['cn','c2','c3','c4'],'daily':{'last':t,'streak':1},'pid':'3f2a1b4c-1111-4222-8333-444455556666','lv':10,'xp':0,'stt':{'h':40},'nov1':1,'nov2':1,'pn':'Alvaro','pipoG':1,'zn':[0,1],
             'deco':{'0':[{'id':i+1,'t':d,'x':.25+i*.22,'d':.55,'pr':0} for i,d in enumerate(DEC[k])]}}
         pg.add_init_script('window.NP_SIM=1;window.NP_HOUR=12;window.NP_DATE="'+dt+'";if(!sessionStorage.getItem("x")){sessionStorage.setItem("x",1);localStorage.setItem("dinovalle-v1",'+json.dumps(json.dumps(st))+')}')
         pg.goto('file:///home/claude/dino-chef/index.html');pg.wait_for_timeout(1000)
