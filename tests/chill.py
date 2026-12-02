@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#dly').hidden=true")
     g0=pg.evaluate("window.__np.S.dn[0].g");pg.click('#fzb',force=True);pg.wait_for_timeout(2500);pg.screenshot(path='/tmp/ft/ch_frenesi.png')
     print('frenesi',pg.evaluate("[window.__np.S.fzEnd>Date.now(),window.__np.S.dn[0].g]"),'antes',g0)
-    pg.click('[data-act=zen]',force=True);pg.wait_for_timeout(900);pg.screenshot(path='/tmp/ft/ch_zen.png');print('zen',pg.evaluate("document.body.classList.contains('zen')"))
+    pg.click('[data-t=menu]',force=True);pg.wait_for_timeout(300);pg.click('[data-act=zen]',force=True);pg.wait_for_timeout(900);pg.screenshot(path='/tmp/ft/ch_zen.png');print('zen',pg.evaluate("document.body.classList.contains('zen')"))
     pg.mouse.click(400,250);pg.wait_for_timeout(300);print('fuera zen',pg.evaluate("!document.body.classList.contains('zen')"))
     pg.click('.dock [data-t=huevos]',force=True);pg.wait_for_timeout(300);pg.click('[data-act=shopt][data-s=bio]',force=True);pg.wait_for_timeout(300);pg.click('[data-act=bren][data-z="0"]',force=True);pg.wait_for_timeout(200)
     pg.fill('#bni','Valle de Álvaro');pg.click('[data-act=brensave]',force=True);pg.wait_for_timeout(300);print('nombre',pg.inner_text('#cp'))
