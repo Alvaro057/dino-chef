@@ -13,7 +13,7 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelectorAll('[data-act=nekook]').forEach(b=>b.click())");pg.wait_for_timeout(1200)
         print(tag,'hud',pg.inner_text('#objb'),pg.evaluate("document.querySelector('#objb').className+' '+document.querySelector('#objb').dataset.t"))
         pg.screenshot(path=f'/tmp/ft/hy_{tag}1.png')
-        pg.click('#objb',force=True);pg.wait_for_timeout(500);pg.evaluate("document.querySelector('#panel').scrollTop=0");pg.wait_for_timeout(300);pg.screenshot(path=f"/tmp/ft/hy_{tag}2.png");pg.evaluate("document.querySelector('.ec.lock').scrollIntoView()");pg.wait_for_timeout(200);pg.screenshot(path=f"/tmp/ft/hy_{tag}4.png")
+        pg.click('#objb',force=True);pg.wait_for_timeout(500);pg.evaluate("document.querySelector('#panel').scrollTop=0");pg.wait_for_timeout(300);pg.screenshot(path=f"/tmp/ft/hy_{tag}2.png");pg.evaluate("(document.querySelector('.ec.lock')||document.body).scrollIntoView()");pg.wait_for_timeout(200);pg.screenshot(path=f"/tmp/ft/hy_{tag}4.png")
         print(tag,'bloqueados',pg.evaluate("[...document.querySelectorAll('.ec.lock')].map(e=>e.innerText.replace(/\\n/g,' '))"))
         pg.evaluate("window.__np.S.c=50000");pg.wait_for_timeout(1200)
         i=pg.evaluate("[...document.querySelectorAll('.ec [data-act=buy]')].map(b=>+b.dataset.i).filter(i=>i>0&&!window.__np.S.fe.includes(i))[0]")

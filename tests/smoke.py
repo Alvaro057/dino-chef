@@ -52,6 +52,8 @@ with sync_playwright() as p:
         for _ in range(4):  # mensajes de Neko con las novedades desbloqueadas
             if pg.is_visible('[data-act=nekook]'): pg.click('[data-act=nekook]'); pg.wait_for_timeout(150)
         # Recompensa diaria (día 1)
+        pg.wait_for_timeout(600)
+        if shots and not pg.is_visible('#dly [data-act=daily]'): pg.screenshot(path=f'{shots}/{name}-sin-diaria.png')
         assert pg.is_visible('#dly [data-act=daily]'), 'no aparece la recompensa diaria'
         if shots: pg.screenshot(path=f'{shots}/{name}-diaria.png')
         c0 = state()['c']; pg.click('#dly [data-act=daily]'); pg.wait_for_timeout(300)

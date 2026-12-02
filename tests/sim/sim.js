@@ -3,9 +3,9 @@
  const PRI=[0,4,1,0,5,0,3,6,4,1,7,5,0,3,6,2,9,12,13,8,14,15,10,11,16,17];
  let t=0,eggs=[],log=[],marks={},nextAct=0,news=[],lastSp=0,bio={};
  const sellB=z=>{for(const d of S.dn.filter(d=>d.g>=1&&!d.pipo&&(z==null||SP[d.sp].zo===z))){N.earnC(N.sellVal(d));S.stt.sold++;N.addXP(2+2*SP[d.sp].r)}S.dn=S.dn.filter(d=>d.g<1||d.pipo||(z!=null&&SP[d.sp].zo!==z))};
- const buyBio=()=>{const z=ZONES.findIndex((q,i)=>!N.owns(i));if(z<0)return;const q=ZONES[z];if(S.lv>=q.lv&&S.c>=q.cost*1.2){S.c-=q.cost;S.zn.push(z);N.addXP(100);bio[q.n]=+(t/3600).toFixed(1)}};
+ const buyBio=()=>{const z=ZONES.findIndex((q,i)=>!N.owns(i));if(z<0)return;const q=ZONES[z];if(S.c>=q.cost*1.2){S.c-=q.cost;S.zn.push(z);N.addXP(100);bio[q.n]=+(t/3600).toFixed(1)}};
  const buyPack=()=>{const ok=PACKS.map((p,i)=>[p,i]).filter(([p])=>(p.z>=0||p.gold)&&!p.ss&&!p.gift&&(p.gold?S.lv>=8:N.owns(p.z))&&N.pcost(p)<=S.c);if(!ok.length)return false;
-  ok.sort((a,b)=>N.pcost(b[0])-N.pcost(a[0]));const tz=ok.filter(([p])=>!p.gold);let pick=Math.random()<.5||!tz.length?ok[0]:tz[Math.random()*Math.min(3,tz.length)|0];if(Math.random()<.3){const mz=S.zn.find(z=>N.regSpLeft(z)>0);if(mz!=null){const c=ok.filter(([p])=>p.z===mz&&!p.gold&&p.t===0);if(c.length)pick=c[0]}}const [p,i]=pick;S.c-=N.pcost(p);const nE=S.up[15]&&Math.random()<.25?4:3;
+  ok.sort((a,b)=>N.pcost(b[0])-N.pcost(a[0]));const tz=ok.filter(([p])=>!p.gold);let pick=Math.random()<.5||!tz.length?ok[0]:tz[Math.random()*Math.min(3,tz.length)|0];if(Math.random()<.4){const L=S.zn.filter(z=>N.regSpLeft(z)>0);if(L.length){const mz=L[Math.random()*L.length|0],c=ok.filter(([p])=>p.z===mz&&!p.gold);if(c.length)pick=c[Math.random()*c.length|0]}}const [p,i]=pick;S.c-=N.pcost(p);const nE=S.up[15]&&Math.random()<.25?4:3;
   for(let k=0;k<nE;k++){const e=N.roll(p),sp=SP[e.sp];eggs.push({sp:e.sp,v:e.v,at:t+HT[sp.r]*(1+.3*sp.zo)*(1-.1*(S.up[5]||0))*N.rampH()})}return true};
  while(t<days*86400){N.grow(dt);N.income(dt);t+=dt;const hod=(t/3600)%24,on=hod<awake;
   if(t>=nextAct&&on){nextAct=t+every*60;
@@ -18,11 +18,12 @@
    buyBio();
    for(const i of N.objActive())if(N.objDone(i))N.claimObj(i);
    for(let z=0;z<ZONES.length;z++)if(!S.regc.includes(z)&&N.regSpLeft(z)===0){S.regc.push(z)}
-   for(let g=0;g<40&&N.ptsFree()>0;g++){const i=PRI.concat(UPS.map((u,i)=>i)).find(i=>S.up[i]<UPS[i].max&&N.nodeOK(i)&&N.ptsFree()>=N.nodeCost(i));if(i==null)break;S.up[i]++}
+   for(let g=0;g<40;g++){const i=PRI.concat(UPS.map((u,i)=>i)).find(i=>S.up[i]<UPS[i].max&&N.nodeOK(i)&&S.c*.3>=N.nodeCost(i));if(i==null)break;S.c-=N.nodeCost(i);S.up[i]++}
+   S.own=S.own||[];for(const q of N.PARK)if(!S.own.includes(q.k)&&S.c*.4>=q.c){S.c-=q.c;S.own.push(q.k);bio[q.n]=+(t/3600).toFixed(1)}
    if(eggs.length+3<=N.incCap()&&!(ZONES.find((q,i)=>!N.owns(i)&&S.lv>=q.lv)&&Math.random()<.6))while(eggs.length+3<=N.incCap()&&buyPack()){}
   }
   const sc=N.spCount();if(sc>lastSp){news.push(t);lastSp=sc}
-  for(const L of [2,3,5,8,12,16,20,25,30])if(!marks[L]&&S.lv>=L)marks[L]=+(t/3600).toFixed(1);
-  if(t%(3600*24)===0)log.push({d:t/86400,lv:S.lv,c:Math.round(S.c),rate:Math.round(N.rateTot()*60),sp:sc,bios:S.zn.length});
+  for(const L of [10,20,30,50,70,90,100,110])if(!marks[L]&&N.spCount()>=L)marks[L]=+(t/3600).toFixed(1);
+  if(t%(3600*24)===0)log.push({d:t/86400,lv:S.up.reduce((a,b)=>a+b,0),c:Math.round(S.c),rate:Math.round(N.rateTot()*60),sp:sc,bios:S.zn.length});
  }
- return {marks,bio,log,final:{lv:S.lv,sp:N.spCount(),fam:N.famDone(),c:Math.round(S.c)},firstSp:news.slice(0,10).map(x=>+(x/60).toFixed(0))}}
+ return {miss:SP.map((q,i)=>[q.n,q.r,q.zo,q.ss]).filter((q,i)=>!q[3]&&![0,1,2,3].some(v=>S.dex[i+"-"+v])),marks,bio,log,final:{lv:S.lv,sp:N.spCount(),fam:N.famDone(),c:Math.round(S.c)},firstSp:news.slice(0,10).map(x=>+(x/60).toFixed(0))}}
