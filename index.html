@@ -857,6 +857,18 @@ body:has(#ov.side:not([hidden])) .bnm{opacity:0}
 .ov.lite .btn.s.g{text-shadow:none}
 .upl{display:grid;gap:8px}.upi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.upi b{display:block;font-size:16px}.upi small{color:var(--mute);display:block}.upd{display:flex;gap:3px;margin-top:5px}.upd i{width:14px;height:6px;border-radius:3px;background:#e6dccb}.upd i.on{background:#40c057}
 .dock .dxc{bottom:auto!important;top:-9px;left:auto!important;right:-6px;transform:none!important;border-radius:6px;padding:0 5px;font-family:'Nunito',sans-serif;font-weight:800}
+
+/* ===== vitrina de cristal ===== */
+.fig{background:radial-gradient(ellipse at 50% 35%,#6b5646 0,#3a2c24 55%,#1f1712 100%)!important}
+.fig::before{content:'';position:absolute;z-index:0;left:max(4px,calc(var(--sl) - 6px));right:max(4px,calc(var(--sr) - 6px));bottom:max(2px,var(--sb));height:30px;border-radius:10px;background:linear-gradient(#9a6a3c 0 30%,#7a4e2a 30% 70%,#5e3a1e 70%);box-shadow:0 0 0 3px #2b1a0e,0 8px 14px rgba(0,0,0,.45),inset 0 3px 0 #c08a56}
+#cv,#fx{inset:auto!important;left:max(12px,var(--sl))!important;right:max(12px,var(--sr))!important;top:max(10px,var(--st))!important;bottom:auto!important;width:calc(100% - max(12px,var(--sl)) - max(12px,var(--sr)))!important;height:calc(100% - max(10px,var(--st)) - max(2px,var(--sb)) - 22px)!important}
+#cv{border-radius:18px;z-index:0}
+.fig::after{content:'';position:absolute;z-index:1;pointer-events:none;left:max(12px,var(--sl));right:max(12px,var(--sr));top:max(10px,var(--st));bottom:calc(max(2px,var(--sb)) + 22px);border-radius:18px;
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),inset 0 0 0 7px rgba(190,230,240,.16),inset 0 0 40px rgba(190,230,240,.18),0 0 0 3px #2b1a0e,0 10px 24px rgba(0,0,0,.55);
+ background:linear-gradient(115deg,transparent 0 14%,rgba(255,255,255,.13) 14% 18%,transparent 18% 20%,rgba(255,255,255,.08) 20% 21%,transparent 21% 72%,rgba(255,255,255,.09) 72% 76%,transparent 76%)}
+.fig>*:not(#cv):not(#fx){z-index:2}
+#fx{z-index:2!important;pointer-events:none}
+.zen .fig::after{opacity:.6}
 </style></head><body>
 <div class="app">
  <div class="fig" id="hab"><canvas id="cv"></canvas><div class="fx" id="fx"></div><div class="info" id="info" hidden></div><div class="inc" id="inc" hidden></div></div>
@@ -1185,7 +1197,7 @@ if(S.z==null)S.z=0;if(!Array.isArray(S.zn))S.zn=[0];if(!S.zd)S.zd={};
 /* un solo parque: los dinos que estaban en otras zonas vienen todos aquí */
 if(Object.keys(S.zd).length){for(const k in S.zd)S.dn=S.dn.concat((S.zd[k]||[]).map(prep));S.zd={}}
 const allDinos=()=>S.dn;
-const rateOf=d=>d.g>=1?val(d)*.000025*(S.up[14]&&d.fr?1.25:1)*[1,1.15,1.3][happy(d)]:0;
+const rateOf=d=>d.g>=1?val(d)*.000035*(S.up[14]&&d.fr?1.25:1)*[1,1.15,1.3][happy(d)]:0;
 const SELLX=3;const sellVal=d=>Math.round(val(d)*(d.g>=1?SELLX:1));
 const decoAll=()=>Object.values(S.deco||{}).flat();
 const decoMul=()=>1+Math.min(.6,decoAll().reduce((a,o)=>a+(DECOS.find(q=>q.id===o.t)?.prize?.1:.03),0));
@@ -1195,7 +1207,7 @@ if(!S.inst)S.inst={};{const m={mirador:0,cafe:0,tienda:0};for(const k in S.inst)
 const instOf=z=>S.inst[z]||(S.inst[z]={mirador:0,cafe:0,tienda:0});
 const zoneDinos=z=>S.dn;
 function attr(z){const l=zoneDinos(z);if(!l.length)return 0;const vr=new Set(l.map(d=>d.sp)).size,rare=l.reduce((a,d)=>a+SP[d.sp].r+1+(d.v?2:0),0),dc=(S.deco[z]||[]).length;return Math.round((vr*8+rare*2+dc*4)*(1+.25*instOf(z).mirador))}
-const visitors=z=>unl('vis')?Math.min(60,Math.floor(attr(z)/12*(1+.2*(S.up[13]||0)))):0;
+const visitors=z=>0;
 const spend=z=>{const l=zoneDinos(z),avg=l.length?l.reduce((a,d)=>a+val(d),0)/l.length:0;return Math.max(1.5*tierMul(),avg*.004)*(1+.25*(instOf(z).cafe+instOf(z).tienda))*(1+.2*(S.up[7]||0))*(S.up[17]&&PHASES[PH]&&PHASES[PH].night?2:1)};
 const rateVis=()=>visitors(0)*spend(0)/60;
 const stars=z=>Math.max(1,Math.min(5,Math.floor(attr(z)/60)+1));
@@ -1416,7 +1428,7 @@ function buildBG(){PH=phaseNow();const ph=PHASES[PH],Z=ZONES[S.z||0],th=Z.th;con
   else if(q<.7){x.fillStyle=D[2];x.fillRect(xx,yy,3,2);x.fillStyle=D[1];x.fillRect(xx,yy,2,1);x.fillStyle=D[3];x.fillRect(xx+1,yy+1,2,1)}
   else if(q<.85){x.fillStyle=D[4];x.fillRect(xx,yy,1,1);x.fillStyle=D[6];x.fillRect(xx,yy+1,1,1)}
   else{x.fillStyle=D[5];x.fillRect(xx,yy,1,1);x.fillStyle=D[6];x.fillRect(xx,yy+1,1,1)}}
- {const tk=TK(),pc=tk==='vol'?['#2a2020','#3a2c2a']:tk==='des'||tk==='lag'?['#d9b062','#c4994d']:['#c8a46a','#b08a50'],py=Math.round(LH*.915);
+ if(false){const tk=TK(),pc=tk==='vol'?['#2a2020','#3a2c2a']:tk==='des'||tk==='lag'?['#d9b062','#c4994d']:['#c8a46a','#b08a50'],py=Math.round(LH*.915);
   x.fillStyle=pc[0];x.fillRect(0,py,LW,LH-py);x.fillStyle=pc[1];for(let i=0;i<LW;i+=3)x.fillRect(i,py,1,1);for(let i=0;i<LW/4;i++)x.fillRect(Math.round(Math.random()*LW),Math.round(py+2+Math.random()*(LH-py-2)),1,1);
   // valla de madera que separa a los dinos del paseo de visitantes
   const fy=Math.round(LH*.895),fh=Math.max(4,Math.round(LH*.035)),post=tk==='vol'?'#4a3030':'#7a5230',rail=tk==='vol'?'#5e3c3c':'#a0703a';
@@ -1760,7 +1772,7 @@ function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);document.body.cla
 const tags=(sp,v,sh)=>`${sh?'<span class="tag shn">✦ Brillante ×15</span>':''}<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
 
 /* ---------- paneles ---------- */
-const instHTML=()=>{if(!unl('vis'))return '';const z=0,I=instOf(z),v=visitors(z),st=stars(z);return `<h3 style="margin:18px 4px 8px">Para los visitantes</h3><div class="card"><div class="head"><h2>Paseo de visitantes</h2><b style="color:#e8a400;letter-spacing:2px" aria-label="${st} de 5 estrellas">${'★'.repeat(st)}${'☆'.repeat(5-st)}</b></div>
+const instHTML=()=>{return '';const z=0,I=instOf(z),v=visitors(z),st=stars(z);return `<h3 style="margin:18px 4px 8px">Para los visitantes</h3><div class="card"><div class="head"><h2>Paseo de visitantes</h2><b style="color:#e8a400;letter-spacing:2px" aria-label="${st} de 5 estrellas">${'★'.repeat(st)}${'☆'.repeat(5-st)}</b></div>
   <p class="muted" style="margin:4px 0 0">Atractivo ${fmt(attr(z))} · ${v} visitantes · cada uno gasta ${fmt(spend(z))} por minuto · +${fmt(v*spend(z))} por minuto en total.</p>
   <p class="muted" style="margin:6px 0 0">Atraes más visitantes con especies distintas, dinos raros o de colores, decoración y el mirador.</p></div>`+
   INST.map(q=>{const lv=I[q.id],mx=lv>=5,c=Math.round(q.b*ZONES[z].mul*3**lv);return `<div class="card up"><div><h3>${q.n}</h3><p>${q.d}</p></div>${mx?'<b style="color:var(--leaf)">Máximo</b>':`<button class="btn s" data-act="inst" data-id="${q.id}" data-cost="${c}">${COIN}${fmt(c)}</button>`}<div class="lv" style="grid-column:1/-1">${[0,1,2,3,4].map(k=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div>`}).join('')};
@@ -2638,7 +2650,7 @@ function drawBuildings(c){if(VISIT&&!S.dn.length)return;const R=(bx,by)=>(col,x,
    const fw=Math.round(Math.sin(T*5)*1);r('#e03131',13,-22+fw,6,3);r('#ffffff',13,-21+fw,2,1);if(!away)fire(18);
    if(st===3){r('#3a2414',-22,-30,10,1);r('#7a5230',-21,-30,1,30);r('#7a5230',-14,-30,1,30);r('#a0703a',-22,-31,10,3);for(let i=0;i<26;i+=6)r('#7a5230',-21,-28+i,8,1);tri(r,'#c92a2a',-17,-37,12,6)}}}
  drawGate(c,R)}
-function drawGate(c,R){const st=gateStage(),bx=Math.round(BPOS.gate[0]*LW),by=LH-1,r=R(bx,by),h=Math.round(LH*.1);
+function drawGate(c,R){return;const st=gateStage(),bx=Math.round(BPOS.gate[0]*LW),by=LH-1,r=R(bx,by),h=Math.round(LH*.1);
  if(st===0){r('#5a3a20',-1,-h+2,2,h-2);r('#3a2414',-9,-h-3,18,7);r('#c89060',-8,-h-2,16,5);r('#5a3a20',-5,-h,10,1)}
  else{const pc=st===1?'#7a5230':st===2?'#9c9a88':'#e8a400',tc=st===1?'#a0703a':st===2?'#c9c6b4':'#ffd43b',w=16;
   r('#3a2414',-w-1,-h-1,4,h+1);r('#3a2414',w-3,-h-1,4,h+1);r(pc,-w,-h,2,h);r(pc,w-2,-h,2,h);
