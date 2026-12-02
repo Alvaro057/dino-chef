@@ -851,7 +851,7 @@ Object.entries(SSP).forEach(([ss,L])=>L.forEach(q=>SP.push({n:q[0],r:q[1],a:q[2]
 /* ---------- temporadas (configurables: solo hay que añadir entradas) ---------- */
 const SEASONS=[{id:'navidad',n:'Navidad prehistórica',tag:'Diciembre',on:d=>d.getMonth()===11,fin:'31 de diciembre',ic:'snow',c:'#c92a2a',c2:'#2f9e44',bg:['#ffc9c9','#ff8787','#fff5f5'],wx:'snow',lc:['#e03131','#ffd43b','#2f9e44','#1c7ed6'],
  egg:'Huevo de regalo',eggs:'Huevos de regalo',sp:'navideñas',ev:'un regalo',hd:'Papá Noelsaurio anda suelto',sub:'Un dino rojo de barba blanca deja huevos de regalo.',
- story:'¡Ha nevado en el parque y los dinos están revolucionados! Dicen que un dinosaurio rojo con barba blanca va dejando huevos de regalo…',
+ story:'Ha nevado en el parque y los dinos están inquietos. Dicen que un dinosaurio rojo con barba blanca va dejando huevos de regalo…',
  ch:['Ha nevado en el valle y alguien deja huevos envueltos en papel de colores.','Pluma jura que ha visto a un dino rojo con barba blanca.','«Los huevos de regalo no salen en ningún libro. Estúdialos, {n}.» — Á.'],
  decos:['arbol','regalo','muneco'],prize:'trineo'},
  {id:'aurora',n:'Auroras del glaciar',tag:'Enero',on:d=>d.getMonth()===0,fin:'31 de enero',ic:'snow',c:'#1971c2',c2:'#63e6be',bg:['#d0ebff','#74c0fc','#f1f8ff'],wx:'snow',lc:['#63e6be','#9775fa','#74c0fc','#ffffff'],
@@ -861,13 +861,13 @@ const SEASONS=[{id:'navidad',n:'Navidad prehistórica',tag:'Diciembre',on:d=>d.g
  decos:['iglu','hielo'],prize:'farolaurora'},
  {id:'amor',n:'Corazones del valle',tag:'Febrero',on:d=>d.getMonth()===1,fin:'28 de febrero',ic:'heart',c:'#d6336c',c2:'#ff8fab',bg:['#ffdeeb','#faa2c1','#fff0f6'],wx:'heart',lc:['#f06595','#ffdeeb','#e03131','#ff8fab'],
  egg:'Huevo corazón',eggs:'Huevos corazón',sp:'enamoradas',ev:'una carta de amor',hd:'Los dinos se han enamorado',sub:'Aparecen huevos rosas con forma de corazón junto al lago.',
- story:'Los dinos se buscan, se rozan el morro y hacen nidos en pareja. ¡Junto al lago hay huevos con forma de corazón!',
- ch:['Los dinos andan raros: se buscan, se rozan el morro y hacen nidos en pareja.','Neko ha encontrado huevos rosas con forma de corazón junto al lago.','«Hasta los dinos tienen su temporada de cortejo. Toma notas, {n}.» — Á.'],
+ story:'Es época de cortejo: los dinos se buscan y hacen nidos en pareja. Junto al lago aparecen huevos con forma de corazón.',
+ ch:['Es época de cortejo: los dinos se buscan y hacen nidos en pareja.','Neko ha encontrado huevos rosas con forma de corazón junto al lago.','«Hasta los dinos tienen su temporada de cortejo. Toma notas, {n}.» — Á.'],
  decos:['arcocor','bancoamor'],prize:'fuentecor'},
  {id:'flor',n:'Primavera en flor',tag:'Marzo',on:d=>d.getMonth()===2,fin:'31 de marzo',ic:'leaf',c:'#2b8a3e',c2:'#ff8fab',bg:['#d3f9d8','#8ce99a','#f4fce3'],wx:'petal',lc:['#ff8fab','#ffd43b','#ffffff','#b197fc'],
  egg:'Huevo de flor',eggs:'Huevos de flor',sp:'de primavera',ev:'un capullo',hd:'El valle ha florecido',sub:'A algunos dinos les crecen flores en la cabeza.',
  story:'El valle ha amanecido lleno de flores que no conocías, y a algunos dinos les crecen flores en la cabeza.',
- ch:['El valle ha amanecido lleno de flores que no conocías.','A algunos dinos les crecen flores en la cabeza… ¡y se las comen entre ellos!','«Hay especies que solo nacen cuando florecen los helechos.» — Á.'],
+ ch:['El valle ha amanecido lleno de flores que no conocías.','A algunos dinos les crecen flores en la cabeza, y los demás se las comen.','«Hay especies que solo nacen cuando florecen los helechos.» — Á.'],
  decos:['tulipanes','colmena'],prize:'cerezo'},
  {id:'pascua',n:'La gran búsqueda de Pascua',tag:'Abril',on:d=>d.getMonth()===3,fin:'30 de abril',ic:'egg',c:'#7048e8',c2:'#ffd43b',bg:['#e5dbff','#b197fc','#fff9db'],wx:'petal',lc:['#74c0fc','#ffd43b','#ff8fab','#9775fa'],
  egg:'Huevo de Pascua',eggs:'Huevos de Pascua',sp:'de Pascua',ev:'un huevo escondido',hd:'Hay huevos escondidos por todo el parque',sub:'Un dino con orejas largas no para de saltar.',
@@ -899,7 +899,7 @@ PACKS.push({n:'Huevo de regalo',d:'Lo deja un dino rojo con barba blanca…',e:'
 PACKS.push({n:'Huevo ancestral',d:'Solo para parques reabiertos.',e:'#9be7ff',p:'#5f3dc4',z:-5,t:12,anc:1,ss:'anc',cost:20000,w:[0,0,40,45,15]});
 [['Huevo de tormenta','Cargado de electricidad: dinos de todas tus regiones.','#9fb4ff','#3b5bdb',8,2000,[10,40,35,13,2],1],['Huevo de cristal','Transparente y brillante: más dinos de colores raros.','#c5f6fa','#15aabf',11,8000,[0,30,45,20,5],2.5],
  ['Huevo lunar','Solo brilla de noche… y está lleno de épicos.','#e9ecef','#5c5f66',14,30000,[0,10,45,35,10],1.5],['Huevo de meteorito','Cayó del cielo con algo muy raro dentro.','#ff8787','#5c2a1a',18,120000,[0,0,35,45,20],1.5],
- ['Huevo arcoíris','El huevo más mágico del parque.','#ffd8a8','#d6336c',25,500000,[0,0,20,50,30],4]].forEach(([n,d,e,pp,lv,cost,w,vb],k)=>PACKS.push({n,d,e,p:pp,z:-6,t:20+k,lvp:1,lv,cost,w,vb}));
+ ['Huevo arcoíris','El huevo más raro del parque.','#ffd8a8','#d6336c',25,500000,[0,0,20,50,30],4]].forEach(([n,d,e,pp,lv,cost,w,vb],k)=>PACKS.push({n,d,e,p:pp,z:-6,t:20+k,lvp:1,lv,cost,w,vb}));
 [['theropod','Huevo de terópodo','#ff8a3d','#a33a10'],['raptor','Huevo de raptor','#c0eb75','#5c940d'],['sauropod','Huevo de saurópodo','#8ce99a','#2b8a3e'],['ceratops','Huevo de cerátopsido','#ffc078','#a0703a'],['stego','Huevo de estegosaurio','#ffa8a8','#c92a2a'],
  ['ankylo','Huevo de anquilosaurio','#ced4da','#5c5f66'],['hadro','Huevo de hadrosaurio','#a5d8ff','#1c7ed6'],['pachy','Huevo de paquicefalosaurio','#ffd8a8','#e8590c'],['therizino','Huevo de terizinosaurio','#d0bfff','#7048e8'],['flyer','Huevo de pterosaurio','#99e9f2','#0c8599']]
  .forEach(([fam,n,e,pp],k)=>PACKS.push({n,d:'Solo dinos de esta familia.',e,p:pp,z:-7,t:30+k,fam,famEgg:1,cost:900,w:[30,35,22,10,3]}));
@@ -1023,7 +1023,7 @@ const HELP={
  pase:['Pase de temporada',['Es <b>gratis</b> y dura todo el mes.','Ganas estrellas jugando: misiones, cofres, huevos, expediciones y cruces.','Cada 70 estrellas, un premio. En los niveles 10, 20 y 30 hay decoración exclusiva.','Juega cuando quieras: nada caduca hasta fin de mes.']],
  tree:['Árbol de mejoras',['<b>+1 punto</b> por cada nivel.','<b>+1 punto</b> por cada familia de dinos completa.','<b>+2 puntos</b> por cada colección de región.','Las mejoras con ★ cambian cómo juegas.','Puedes repartir los puntos otra vez gratis.']]};
 function helpUI(k){const h=HELP[k];if(!h)return;const m=$('#modal');m.hidden=false;
- m.innerHTML=`<div class="hatch helpb" role="dialog" aria-label="${h[0]}"><div class="card"><h2>${h[0]}</h2><ul>${h[1].map(t=>`<li>${t}</li>`).join('')}</ul><button class="btn g" data-act="closem">¡Entendido!</button></div></div>`}
+ m.innerHTML=`<div class="hatch helpb" role="dialog" aria-label="${h[0]}"><div class="card"><h2>${h[0]}</h2><ul>${h[1].map(t=>`<li>${t}</li>`).join('')}</ul><button class="btn g" data-act="closem">Entendido</button></div></div>`}
 const helpBtn=k=>`<button class="qb" data-act="help" data-k="${k}" aria-label="Ayuda">?</button>`;
 const rollQ=()=>{const r=Math.random();return r<.5?1:r<.8?2:r<.94?3:r<.99?4:5};
 const qStars=q=>`<span class="qs" aria-label="${q} estrellas">${'★'.repeat(q||1)}<i>${'★'.repeat(5-(q||1))}</i></span>`;
@@ -1477,7 +1477,7 @@ function drawVis(c,dt){for(const p of VIS){p.ph+=dt;if(p.st>0){p.st-=dt}else{p.x
   const x0=Math.round(p.x*LW),y0=Math.round(LH*(.945+.045*p.y)),f=p.st>0?0:Math.floor(p.ph*6)%2,R=(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x0+x,y0+y,w,h)};
   R('rgba(30,40,20,.25)',-2,0,5,1);R('#3a3a5a',-1,-4,1,4-f);R('#3a3a5a',1,-4,1,3+f);R(p.sh,-2,-8,5,4);R(p.sk,-1,-11,3,3);R(p.ha,-1,-12,3,1);if(p.hat){R('#f4ead2',-2,-12,5,1);R('#f4ead2',-1,-13,3,1)}
   if(p.st>0&&p.st%1<.12)R('#ffffff',p.v>0?2:-3,-10,2,2)}}
-const VCOM=['¡Qué {d} tan bonito!','Mamá, ¡quiero un {d}!','Este parque es lo mejor del verano.','¿Dónde está la cafetería?','¡Un {d}! Haré una foto.','¿Los {d} muerden?','Volveré con mis amigos.','El {d} me ha guiñado un ojo.'];
+const VCOM=['Nunca había visto un {d} tan de cerca.','Ese {d} es más grande de lo que pensaba.','Merece la pena el viaje.','¿Dónde está la cafetería?','Voy a sacarle una foto al {d}.','¿Los {d} muerden?','Volveré con mis amigos.','El {d} no deja de mirarnos.'];
 /* ---------- juguetes: comida y pelota ---------- */
 let TOY=null,toyMode=null,toyCD={food:0,ball:0};
 function nameUI(d){const m=$('#nmm');m.hidden=false;m.innerHTML=`<div class="hatch" role="dialog" aria-label="Poner nombre"><h2>¿Cómo se llama tu ${SP[d.sp].n}?</h2><form class="field" style="justify-content:center;margin-top:12px" onsubmit="event.preventDefault();document.querySelector('[data-act=nmsave]').click()"><input id="nmi" maxlength="14" value="${esc(d.nm||'')}" placeholder="Nombre" aria-label="Nombre del dino" style="max-width:260px"><button type="button" class="btn g" data-act="nmsave" data-id="${d.id}">Guardar</button><button type="button" class="btn" data-act="nmclose">Cancelar</button></form></div>`;setTimeout(()=>{const i=$('#nmi');if(i)i.focus()},50)}
@@ -1623,7 +1623,7 @@ function info(){const el=$('#info'),d=S.dn.find(z=>z.id===sel);if(!d){el.hidden=
  infoKey=key;el.style.setProperty('--t',RAR[sp.r].c);
  el.innerHTML=`<div class="ib0"><div class="ih"><b class="inm">${d.nm?esc(d.nm):sp.n}</b><button class="ib" data-act="fav" data-id="${d.id}" aria-label="Favorito" title="Favorito">${d.fav?'★':'☆'}</button><button class="ib" data-act="rename" data-id="${d.id}" aria-label="Poner nombre" title="Poner nombre">✎</button><button class="ib ic3" data-act="photodino" data-id="${d.id}" aria-label="Foto para compartir" title="Foto para compartir">${ico('cam',16)}</button></div>
  <div class="itg">${qStars(d.q)}${d.nm?`<small class="isp">${sp.n}</small>`:''}${tags(sp,d.v)}</div><div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
- <small id="itm">${d.g>=1?'Adulto · listo para vender':'Adulto en '+tfmt(rem)+' · valdrá '+fmt(Math.round(val({...d,g:1})*SELLX))}</small><small class="ihb h${happy(d)}">${ico(HABI[FHAB[sp.a]],14)} ${['Quiere','Le gusta','¡Le encanta!'][happy(d)]} ${HABN[FHAB[sp.a]].toLowerCase()}${happy(d)?` · +${[0,15,30][happy(d)]}%`:''}</small>
+ <small id="itm">${d.g>=1?'Adulto · listo para vender':'Adulto en '+tfmt(rem)+' · valdrá '+fmt(Math.round(val({...d,g:1})*SELLX))}</small><small class="ihb h${happy(d)}">${ico(HABI[FHAB[sp.a]],14)} ${['Quiere','Le gusta','Le encanta'][happy(d)]} ${HABN[FHAB[sp.a]].toLowerCase()}${happy(d)?` · +${[0,15,30][happy(d)]}%`:''}</small>
  <small id="iac">${isFly(d)?'Volando':ACTS[d.st]||'Paseando'} · ${PERS[d.pe??0]}${(f=>f?' · amigo de '+SP[f.sp].n:'')(S.dn.find(q=>q.id===d.fr))}</small></div>
  <div class="iacts">${runOk(d)?`<button class="btn s g" data-act="runplay" data-id="${d.id}">${ico('pack',14)} Jugar</button>`:''}${d.fav?'<b class="fav">★</b>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span id="ivl">${fmt(sellVal(d))}</span></button>`}</div><button class="x" data-act="close" aria-label="Cerrar">×</button>`}
 const tags=(sp,v)=>`<span class="tag" style="background:${RAR[sp.r].c}">${RAR[sp.r].n}</span>${v?`<span class="tag${v==1||v==3?' lt':''}" style="background:${VAR[v].c}">${VAR[v].n} ×${VAR[v].m}</span>`:''}${fam(SP.indexOf(sp))>1?'<span class="tag lt" style="background:#ffd43b">Familia ×1,5</span>':''}`;
@@ -1659,7 +1659,7 @@ function render(){const el=$('#panel');if(shopOK()&&!unl(shopOK()))shopT='egg';$
    ${d.v?`<span class="vg" style="background:${VAR[d.v].c}" title="${VAR[d.v].n}">×${VAR[d.v].m}</span>`:''}${d.fav?'<span class="fvs">★</span>':''}<canvas data-sp="${d.sp}" data-v="${d.v}" data-w="84" data-h="62"></canvas>
    <div class="bar${d.g>=1?' full':''}"><i style="width:${d.g*100}%"></i></div>
    ${d.fav?'<span class="vl" hidden></span>':`<button class="btn s" data-act="sell" data-id="${d.id}">${COIN}<span class="vl">${fmt(sellVal(d))}</span></button>`}</div>`}).join('')+`</div>`
-  :`<div class="empty">${ico('egg',48)}<br>Tu parque está vacío.<br>¡Compra un huevo para empezar!</div>`)}
+  :`<div class="empty">${ico('egg',48)}<br>Tu parque está vacío.<br>Compra un huevo para empezar.</div>`)}
  else if(tab=='dex'){const tot=SP.length*4,got=Object.keys(S.dex).length,DZ=dexZ??0,left=regLeft(DZ),rs=regSp(DZ).length,claimed=(S.regc||[]).includes(DZ);
   const sc=spCount(),st0=spTotal(),fd=famDone();el.innerHTML=`<div class="sbar"><span class="chip big">${ico('dino',22)}<b>${sc}<small>/${st0}</small></b></span><div class="bar dxb"><i style="width:${sc/st0*100}%"></i></div><span class="chip up">${COIN}<b>+${Math.round((colMul()-1)*100)}%</b></span>${helpBtn('dex')}</div>
   <div class="fams">${Object.entries(ARCH).filter(([a])=>famList(a).length).map(([a,n])=>{const l=famList(a),g=l.filter(i=>[0,1,2,3].some(v=>S.dex[i+'-'+v])).length;return `<span class="fch${g===l.length?' ok':''}">${g===l.length?'✓ ':''}${n} ${g}/${l.length}</span>`}).join('')}</div>
@@ -1754,16 +1754,16 @@ function openerUI(m,h){m.classList.add('opm');
  const i=h.eggs.findIndex(q=>!q.open),e=h.eggs[i],r=SP[e.sp].r,k=e.k||0,lv=Math.min(k,r),col=RAR[lv].c,pk=PACKS[e.p??h.p];
  m.innerHTML=`<div class="opn" style="--c:${col}"><div class="orays"></div><span class="ocnt">${i+1}/${h.eggs.length}</span><span class="orar" style="background:${col}">${RAR[lv].n}${lv<4?' …':''}</span>
   <button class="oegg${k?' hit':''}" data-act="open" data-i="${i}" aria-label="Abrir huevo" style="--sh:${k/(r+1)}"><span class="eggw">${k?'<i class="leak"></i>':''}${egg(pk.e,pk.p,150)}${crackSVG(k/(r+1))}</span></button>
-  <div class="otap">${k===0?'¡Toca el huevo!':k<r?'¡Sube de nivel! Sigue tocando':'¡Está a punto de romperse!'}</div>${h.eggs.length>1?'<button class="oskip" data-act="openall">Abrir todos</button>':''}</div>`}
+  <div class="otap">${k===0?'Toca el huevo':k<r?'Sube de nivel: sigue tocando':'¡Está a punto de romperse!'}</div>${h.eggs.length>1?'<button class="oskip" data-act="openall">Abrir todos</button>':''}</div>`}
 function hatchUI(){const m=$('#modal'),h=S.hatch;$('#inc').style.visibility=h?'hidden':'';if(!h){m.hidden=true;m.classList.remove('opm');return}m.hidden=false;
  if(h.rev!=null||h.eggs.some(q=>!q.open)){openerUI(m,h);return}
  m.classList.remove('opm');const p=PACKS[h.p],ttl=h.eggs.length>3||h.eggs.some(e=>e.p!=null&&e.p!==h.p)?'¡Han nacido!':p.n;
  const keep=h.eggs.filter(e=>e.open&&!e.sold).length,all=h.eggs.every(e=>e.open),free=cap()-S.dn.length;
  m.innerHTML=`<div class="hatch" role="dialog" aria-label="${ttl}"><h2>${ttl}</h2><p class="hint" style="margin:0">${all?'Elige a quién llevas al parque y a quién vendes.':'Toca cada huevo para abrirlo.'}</p>
- <div class="slots" style="grid-template-columns:repeat(${Math.min(3,h.eggs.length)},minmax(0,${h.eggs.length<3?'200px':'1fr'}));justify-content:center">${h.eggs.map((e,i)=>{if(!e.open){const r=SP[e.sp].r,need=TAPS[r],k=e.k||0;return `<button class="slot eg g${r}${k?' hit':''}" style="--gl:${RAR[r].c};--sh:${k/need}" data-act="open" data-i="${i}" aria-label="Abrir huevo">${r>=3?'<i class="rays"></i>':''}<span class="eggw">${k?'<i class="leak"></i>':''}${egg(PACKS[e.p??h.p].e,PACKS[e.p??h.p].p,80)}${crackSVG(k/need)}</span><span class="tap">${need-k>1?`¡Toca ${need-k} veces!`:'¡Tócalo!'}</span></button>`}
+ <div class="slots" style="grid-template-columns:repeat(${Math.min(3,h.eggs.length)},minmax(0,${h.eggs.length<3?'200px':'1fr'}));justify-content:center">${h.eggs.map((e,i)=>{if(!e.open){const r=SP[e.sp].r,need=TAPS[r],k=e.k||0;return `<button class="slot eg g${r}${k?' hit':''}" style="--gl:${RAR[r].c};--sh:${k/need}" data-act="open" data-i="${i}" aria-label="Abrir huevo">${r>=3?'<i class="rays"></i>':''}<span class="eggw">${k?'<i class="leak"></i>':''}${egg(PACKS[e.p??h.p].e,PACKS[e.p??h.p].p,80)}${crackSVG(k/need)}</span><span class="tap">${need-k>1?`¡Toca ${need-k} veces!`:'Tócalo'}</span></button>`}
   const sp=SP[e.sp],v=Math.round(bv(e.sp)*VAR[e.v].m*.2);
   const RBG=['linear-gradient(#b7c0a4,#7d8a6a)','linear-gradient(#7ee05a,#2f9e44)','linear-gradient(#6fb8ff,#1c7ed6)','linear-gradient(#d98cf0,#9c36b5)','linear-gradient(#ffe066,#f08c00)'];
-  return `<div class="slot rv" style="--rbg:${RBG[sp.r]}">${sp.r>=2||e.v?'<i class="rays"></i>':''}${e.nw?`<span class="nw${e.fr?' stamp':''}">¡Nueva página! +${fmt(e.nb||0)}</span>`:''}<div class="win${e.fr?' fresh':''}"><canvas data-sp="${e.sp}" data-v="${e.v}" data-w="124" data-h="90"${e.fr?' data-sil="1"':''}></canvas>${e.fr&&sp.r>=3?'<em class="roar">¡ROOAAR!</em>':''}</div><b>${sp.n}</b>${sp.r>=2?`<span class="rban">¡${RAR[sp.r].n.toUpperCase()}!</span>`:''}<div>${tags(sp,e.v)}</div>
+  return `<div class="slot rv" style="--rbg:${RBG[sp.r]}">${sp.r>=2||e.v?'<i class="rays"></i>':''}${e.nw?`<span class="nw${e.fr?' stamp':''}">¡Nueva página! +${fmt(e.nb||0)}</span>`:''}<div class="win${e.fr?' fresh':''}"><canvas data-sp="${e.sp}" data-v="${e.v}" data-w="124" data-h="90"${e.fr?' data-sil="1"':''}></canvas>${e.fr&&sp.r>=3?'':''}</div><b>${sp.n}</b>${sp.r>=2?`<span class="rban">¡${RAR[sp.r].n.toUpperCase()}!</span>`:''}<div>${tags(sp,e.v)}</div>
   ${e.sold?'<span class="sold">Vendido</span>':`<button class="btn s g" data-act="hsell" data-i="${i}">${COIN}${fmt(v)}</button>`}</div>`}).join('')}</div>
  ${all?`<p class="warn">${keep>free?`Solo tienes ${free} hueco${free==1?'':'s'} libre${free==1?'':'s'}: vende ${keep-free} o amplía el parque.`:''}</p>
   <button class="btn" style="width:100%" data-act="keep" ${keep>free?'disabled':''}>${keep?`Llevar al parque (${keep})`:'Cerrar'}</button>`
@@ -1858,7 +1858,7 @@ function rankUI(el){const w=wkId();if(S.wk!==w){S.wk=w;S.wearn=0}
 async function loadRank(){await submitScore(false);let r;try{r=await rpc('dv_get_leaderboard',{p_player:S.pid})}catch(e){r=null}
  const b=$('#rkb');if(!b||tab!='rank')return;
  if(!r){b.innerHTML='<p class="muted" style="margin:0">No se pudo cargar el ranking. Comprueba tu conexión.</p>';return}
- const me=r.me;b.innerHTML=(r.top.length?`<ol class="rk">${r.top.map(x=>`<li class="${me&&x.pos===me.pos&&x.score===me.score?'me':''}"><i>${x.pos}</i><span>${esc(x.name)}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Aún no hay nadie esta semana. ¡Sé el primero!</p>')+
+ const me=r.me;b.innerHTML=(r.top.length?`<ol class="rk">${r.top.map(x=>`<li class="${me&&x.pos===me.pos&&x.score===me.score?'me':''}"><i>${x.pos}</i><span>${esc(x.name)}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Aún no hay nadie esta semana.</p>')+
   `<p class="muted" style="margin:10px 0 0">${me?`Vas en el puesto ${me.pos} de ${r.players}.`:`${r.players} jugador${r.players==1?'':'es'} esta semana.`}</p>`}
 
 /* ---------- sonido 8 bits (Web Audio, sin archivos) ---------- */
@@ -1936,7 +1936,7 @@ function objUI(el){const n=need(S.lv),act=objActive();
   <div class="road">${ZONES.slice(1).map(z=>{const pk=PACKS.find(p=>p.z===ZONES.indexOf(z)&&p.t===0);return `<span class="rs${S.lv>=z.lv?' ok':''}">${egg(pk.e,pk.p,22)}<b>${S.lv>=z.lv?'✓':'Nv '+z.lv}</b><small>${z.n}</small></span>`}).join('')}</div></div></div>
  <div class="ocs">`+(act.length?act.map(i=>{const[o,goal,f]=OBJ[i],v=Math.min(goal,f()),ok=v>=goal,r=objRew(i);
   return `<div class="oc${ok?' ok':''}"><b>${o}</b><div class="bar"><i style="width:${v/goal*100}%"></i><span>${fmt(v)}/${fmt(goal)}</span></div><div class="orw"><span class="li">${COIN}<b>${fmt(r.c)}</b></span><span class="li">${ico('xp',16)}<b>${r.x}</b></span></div>
-  ${ok?`<button class="btn g" data-act="obj" data-i="${i}">Recoger</button>`:''}</div>`}).join(''):'<div class="card"><p style="margin:0">¡Has cumplido todos los objetivos! Eres un dueño de parque legendario.</p></div>')+`</div>
+  ${ok?`<button class="btn g" data-act="obj" data-i="${i}">Recoger</button>`:''}</div>`}).join(''):'<div class="card"><p style="margin:0">Has cumplido todos los objetivos del parque.</p></div>')+`</div>
  <div class="card" style="margin-top:12px"><div class="head"><h2>Diario del parque</h2><button class="btn s g" data-act="photo">Foto del parque</button></div>${(S.log||[]).length?`<ul class="log">${S.log.slice(0,8).map(l=>`<li><small>${new Date(l.d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small><span>${esc(l.t)}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Aquí se apuntan los meteoritos, fósiles y nacimientos especiales.</p>'}</div>`}
 /* ---------- acontecimientos aleatorios (nunca castigan) ---------- */
 let EV=null,evNext=window.NP_EVNOW?2:60;if(window.NP_EVNOW)Object.defineProperty(window,'__EV',{get:()=>EV&&evPos()});
@@ -1947,7 +1947,7 @@ function spawnEv(){if(VISIT)return;const EVK=seasonNow()?EVK0.concat([['regalo',
  const x=.12+Math.random()*.76,d=.15+Math.random()*.75;EV={k,x,d,t:90,f:k==='meteoro'?1.2:0,dig:0,nx:-.05};
  if(k==='huellas'){EV.sx=x<.5?.95:.05}
  if(k==='neko'){EV.x=-.05;EV.d=.55}
- toast({meteoro:'¡Ha caído un meteorito en el parque!',huevo:'Ha aparecido un huevo misterioso…',huellas:'Hay unas huellas misteriosas en el suelo',fosil:'Algo asoma entre la tierra…',neko:'¡Pluma trae un regalo!',regalo:'¡Alguien ha dejado un regalo en el parque!'}[k])}
+ toast({meteoro:'¡Ha caído un meteorito en el parque!',huevo:'Ha aparecido un huevo misterioso…',huellas:'Hay unas huellas misteriosas en el suelo',fosil:'Algo asoma entre la tierra…',neko:'Pluma trae un regalo',regalo:'¡Alguien ha dejado un regalo en el parque!'}[k])}
 function evPos(){if(!EV)return null;return{x:EV.x*W,y:H*(.58+.3*EV.d)}}
 function evTap(){dmAdd('evento');psAdd(4);const k=EV.k;let msg='',m=0;
  if(k==='fosil'&&++EV.dig<3){EV.sh=.25;sfx('crack');return}
@@ -1962,7 +1962,7 @@ function evTap(){dmAdd('evento');psAdd(4);const k=EV.k;let msg='',m=0;
  else if(k==='neko'){m=3;logEv('Pluma te trajo un regalo')}
  let c=0;if(m){c=evCoins(m);earnC(c)}addXP(k==='meteoro'?40:20);sfx(k==='meteoro'?'rare':'coin');
  const p=evPos();pop(p.x,p.y-30,c?'+'+fmt(c):'¡!');for(let i=0;i<12;i++)spark(p.x+(Math.random()-.5)*60,p.y-Math.random()*50);
- toast(msg||({meteoro:'Un trozo de meteorito: ',huellas:'Al final de las huellas había un fósil: ',fosil:'¡Un fósil! ',neko:'¡Regalo de Pluma! '}[k]+'+'+fmt(c)+' monedas'));
+ toast(msg||({meteoro:'Un trozo de meteorito: ',huellas:'Al final de las huellas había un fósil: ',fosil:'¡Un fósil! ',neko:'Regalo de Pluma: '}[k]+'+'+fmt(c)+' monedas'));
  const wasMet=k==='meteoro';EV=null;evNext=T+(150+Math.random()*210)*(1-.15*(S.up[9]||0));save();
  if(wasMet)setTimeout(()=>moment('¡Ha caído un meteorito en mi parque!','NekoPark'),900)}
 function drawEvent(c,dt){if(!EV){if(T>evNext&&S.tut===99&&unl('eventos')&&!S.hatch&&!document.hidden)spawnEv();return}
@@ -2014,7 +2014,7 @@ function claimSM(i){const SM=smis(),q=SM[i],s0=ssn(),sq=seasonNow();if(!q||s0.go
  if(s0.got.length===SM.length&&!s0.prize){s0.prize=1;const o={id:S.id++,t:sq.prize,x:.5,d:.3,pr:0};(S.deco[0]||(S.deco[0]=[])).push(o);logEv('Completaste '+sq.n);
   setTimeout(()=>{toast(`¡Premio final: ${decoN(sq.prize)} ya está en tu parque!`);moment(`¡He completado ${sq.n}!`,'NekoPark · Novedad de '+sq.tag.toLowerCase())},900)}
  save();render()}
-function seasonUI(el){const q=seasonNow();if(!q){el.innerHTML='<div class="card"><p style="margin:0">Ahora mismo no hay ninguna temporada. ¡Vuelve pronto!</p></div>';return}
+function seasonUI(el){const q=seasonNow();if(!q){el.innerHTML='<div class="card"><p style="margin:0">Ahora mismo no hay ninguna temporada.</p></div>';return}
  const sp=SP.map((z,i)=>i).filter(i=>SP[i].ss===q.id),pi=seasonPack();
  el.innerHTML=`<div class="card" style="display:flex;gap:12px;align-items:center">${NEKO}<div><h2 style="margin:0 0 4px">${q.n}</h2><p style="margin:0">${q.story}</p><small class="muted">Hasta el ${q.fin}. Lo que consigas se queda contigo para siempre.</small></div></div>
  <div class="card"><div class="head"><h2>Especies de temporada</h2>${pi>=0?`<button class="btn s" data-act="buy" data-i="${pi}" data-cost="${pcost(PACKS[pi])}">${q.egg} · ${COIN}${fmt(pcost(PACKS[pi]))}</button>`:''}</div>
@@ -2038,18 +2038,18 @@ function claimDaily(st){sfx('daily');addXP(15);const d=DAYS[(st-1)%7];S.daily={l
  else{const c=dayCoins(d.c);earnC(c);toast(`+${fmt(c)} monedas`)}
  $('#dly').hidden=true;save();hud()}
 /* ---------- sistemas que se abren poco a poco ---------- */
-const UNL=[{lv:2,k:'mejoras',i:'pts',m:'¡Tu primer <b>punto de mejora</b>! Toca tu nivel ↑'},
- {lv:2,k:'eventos',i:'radar',m:'Cuando veas un <b>!</b> en el parque, ¡tócalo!'},
- {lv:3,k:'deco',i:'leaf',m:'¡Ya puedes <b>decorar</b>! Tienda › Decoración'},
- {lv:4,k:'rank',i:'cup',m:'¡<b>Ranking semanal</b> abierto! Está en el Menú'},
- {lv:5,k:'vis',i:'ticket',m:'¡Llegan <b>visitantes</b>! Pagan al pasear por el parque'},
+const UNL=[{lv:2,k:'mejoras',i:'pts',m:'Primer <b>punto de mejora</b>: toca tu nivel ↑'},
+ {lv:2,k:'eventos',i:'radar',m:'Cuando veas un <b>!</b> en el parque, tócalo'},
+ {lv:3,k:'deco',i:'leaf',m:'Ya puedes <b>decorar</b>: Tienda › Decoración'},
+ {lv:4,k:'rank',i:'cup',m:'<b>Ranking semanal</b> abierto en el Menú'},
+ {lv:5,k:'vis',i:'ticket',m:'Llegan <b>visitantes</b>: pagan al pasear por el parque'},
  {lv:5,k:'paisaje',i:'canyon',m:'¡<b>Desierto</b> desbloqueado! Huevos nuevos y paisaje en el mapa'},
- {lv:3,k:'expl',i:'tina',m:'¡Llega <b>Tina</b>! Tócala en la entrada para mandarla de expedición'},
- {lv:3,k:'amigos',i:'heart',m:'Comparte tu parque en <b>Menú › Amigos</b>: ¡huevos para los dos!'},
+ {lv:3,k:'expl',i:'tina',m:'Llega <b>Tina</b>: tócala en la entrada para mandarla de expedición'},
+ {lv:3,k:'amigos',i:'heart',m:'Comparte tu parque en <b>Menú › Amigos</b>: huevos para los dos'},
  {lv:6,k:'lab',i:'flask',m:'¡<b>Laboratorio</b> abierto! Cruza dinos: más estrellas ★ y ¡<b>híbridos</b>!'},
  {lv:15,k:'reab',i:'star',m:'¡Ya puedes <b>reabrir el parque</b>! Reputación para siempre y huevos ancestrales'},
  {lv:8,k:'tormenta',i:'radar',m:'¡Nuevo en la Tienda: <b>huevo de tormenta</b>! Dinos de todas tus regiones'},{lv:11,k:'cristal',i:'snow',m:'¡<b>Huevo de cristal</b> desbloqueado! Muchos más colores raros'},
- {lv:14,k:'lunar',i:'moon',m:'¡<b>Huevo lunar</b> desbloqueado! Lleno de épicos'},{lv:18,k:'meteo',i:'volcano',m:'¡<b>Huevo de meteorito</b>! Legendarios caídos del cielo'},{lv:25,k:'arcoiris',i:'party',m:'¡El <b>huevo arcoíris</b> ya es tuyo! El más mágico del parque'},
+ {lv:14,k:'lunar',i:'moon',m:'¡<b>Huevo lunar</b> desbloqueado! Lleno de épicos'},{lv:18,k:'meteo',i:'volcano',m:'¡<b>Huevo de meteorito</b>! Legendarios caídos del cielo'},{lv:25,k:'arcoiris',i:'party',m:'El <b>huevo arcoíris</b> ya está en la Tienda: el más raro del parque'},
  {lv:7,k:'laguna',i:'snow',m:'¡<b>Huevo de la laguna</b> en la Tienda! Reptiles marinos para tu lago'},
  {lv:12,k:'z2',i:'snow',m:'¡<b>Glaciar</b> desbloqueado! Huevos de escarcha y paisaje nevado'},{lv:20,k:'z3',i:'volcano',m:'¡<b>Volcán</b> desbloqueado! Huevos de magma y lava'}];
 const unl=k=>(S.lv||1)>=(UNL.find(q=>q.k===k)||{lv:0}).lv;
@@ -2057,7 +2057,7 @@ const NQ=[];
 function nekoSay(t,i){NQ.push(i?{t,i}:t);if(NQ.length===1&&S.tut===99)nekoShow()}
 function nekoShow(){const el=$('#tut');if(S.tut!==99)return;if(!NQ.length){if(TUT[S.tut]==null)el.hidden=true;return}el.hidden=false;el.className='tut b';
  const q=NQ[0],t=q.t||q,ic=q.i?(IC[q.i]?ico(q.i,40):q.i==='tina'?pix(TINA,TC,34):q.i):'';
- el.innerHTML=`${NEKO}${ic?`<span class="nki">${ic}</span>`:''}<div><p>${t}</p><div class="row2"><button class="btn s g" data-act="nekook">¡Vale!</button></div></div>`}
+ el.innerHTML=`${NEKO}${ic?`<span class="nki">${ic}</span>`:''}<div><p>${t}</p><div class="row2"><button class="btn s g" data-act="nekook">Continuar</button></div></div>`}
 /* ---------- tutorial: las notas de la profesora Ámbar, que trae Pluma ---------- */
 const NEKOMAP=['.....CCC........','....CCCXX.......','...XXOOOOX......','..XOOOOOOOX.....','..XOOWKOOOOXXXX.','..XOOWKOOOOBBBBX','..XOOOOOOOOXBBX.','...XOOOOOOX.XX..','....XDDDDX......','...XDDDDDDX.NNNN','..XDDDDDDDDXNLLN','..XXXXXXXXXXNNNN','................'],NEKOCOL={X:'#2b1a0e',O:'#63c7c1',D:'#3a9a94',C:'#ff8fab',B:'#ffd43b',W:'#ffffff',K:'#1d1d1d',N:'#fff6dc',L:'#c9a86a'},NEKO=pix(NEKOMAP,NEKOCOL,64);
 document.documentElement.style.setProperty('--neko',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 13" shape-rendering="crispEdges">'+NEKOMAP.map((r,y)=>[...r].map((ch,x)=>NEKOCOL[ch]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${NEKOCOL[ch]}"/>`:'').join('')).join('')+'</svg>')}")`);
@@ -2068,7 +2068,7 @@ const TUT=[
  {t:'Estos ya están listos. Toca <b>«Abrir 3»</b>.',hl:'#inc .all',pos:'b'},
  {t:'Toca cada huevo hasta que se rompa.',pos:'t'},
  {t:'Toca un dino para acariciarlo. Te da monedas y crece antes.',pos:'t'},
- {t:'Cada especie nueva es una página de mi <b>Libro</b>. ¡Llénalo! PD: te dejo a <b>Pipo</b>. Cuídamelo. — Á.',next:'¡A investigar!',pos:'b'}];
+ {t:'Cada especie nueva es una página de mi <b>Libro</b>. Te dejo a <b>Pipo</b>: cuídalo. — Á.',next:'Empezar',pos:'b'}];
 if(S.tut==null)S.tut=(!S.earn&&!S.dn.length&&!(S.inc||[]).length)?0:99;
 function tutGo(n){if(S.tut===99||n<=S.tut&&n!==0)return;S.tut=n;save();tutUI()}
 function tutUI(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));const el=$('#tut'),st=TUT[S.tut];if(!st){if(NQ.length)nekoShow();else el.hidden=true;return}
@@ -2140,7 +2140,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
  else if(a=='lvclose'){$('#lvup').hidden=true}
  else if(a=='closemom'){$('#mom').hidden=true;setTimeout(checkDaily,500)}
  else if(a=='photo'){$('#ov').hidden=true;setTimeout(()=>moment('Este es mi parque',`Nivel ${S.lv} · ${species()} especies · ${S.dn.length} dinos`),120)}
- else if(a=='photodino'){const d=S.dn.find(q=>q.id===+b.dataset.id);if(d)moment(`¡Mira mi ${SP[d.sp].n}!`,`${RAR[SP[d.sp].r].n}${d.v?' · '+VAR[d.v].n:''} · ${PERS[d.pe??0]}`,d)}
+ else if(a=='photodino'){const d=S.dn.find(q=>q.id===+b.dataset.id);if(d)moment(`Mi ${SP[d.sp].n}`,`${RAR[SP[d.sp].r].n}${d.v?' · '+VAR[d.v].n:''} · ${PERS[d.pe??0]}`,d)}
  else if(a=='zone'){goZone(+b.dataset.z);$('#ov').hidden=true}
  else if(a=='unlock'){const z=+b.dataset.z,c=ZONES[z].cost;if(S.c>=c&&S.lv>=ZONES[z].lv&&!S.zn.includes(z)){addXP(100);S.c-=c;S.zn.push(z);sfx('daily');goZone(z);$('#ov').hidden=true;toast(`¡Nuevo paisaje: ${ZONES[z].n}!`)}}
  else if(a=='dexz'){dexZ=+b.dataset.z;render()}
@@ -2226,7 +2226,7 @@ function friendsUI(el){const fr=S.fr||[];
  <p class="hint" style="margin:8px 0 0">Visitas recibidas: <b>${S.fv||0}</b> · Amigos que empezaron con tu enlace: <b>${S.fi||0}</b></p></div>
  ${S.ref&&!S.refd?`<div class="card" style="background:#fff1b8!important"><b>Vienes invitado por ${esc(S.refn||'un amigo')}</b><p class="muted" style="margin:4px 0 0">Cuando llegues al nivel 5 los dos recibiréis un huevo dorado. ${S.lv<5?`Te faltan ${5-S.lv} nivel${5-S.lv>1?'es':''}.`:''}</p></div>`:''}
  <div class="card"><form class="field" id="nf2" style="margin:0"><label for="nm2" style="font-weight:700">Tu nombre</label><input id="nm2" maxlength="16" autocomplete="nickname" placeholder="Tu nombre" value="${esc(S.name)}"><button class="btn s">Guardar</button></form><p class="hint" style="margin:6px 0 0">Es el que ven tus amigos al visitarte.</p></div>
- <div class="card"><h3 style="margin:0 0 6px">Parques de amigos</h3>${fr.length?`<ul class="frl">${fr.map(q=>`<li><span><b>${esc(q.n)}</b></span><button class="btn s" data-act="gopark" data-c="${q.c}">Visitar</button></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Aquí aparecerán los amigos que te visiten y los parques que visites. ¡Comparte tu enlace para empezar!</p>'}</div>`;
+ <div class="card"><h3 style="margin:0 0 6px">Parques de amigos</h3>${fr.length?`<ul class="frl">${fr.map(q=>`<li><span><b>${esc(q.n)}</b></span><button class="btn s" data-act="gopark" data-c="${q.c}">Visitar</button></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Aquí aparecerán los amigos que te visiten y los parques que visites. Comparte tu enlace para empezar.</p>'}</div>`;
  $('#nf2').addEventListener('submit',e=>{e.preventDefault();const v=$('#nm2').value.trim().slice(0,16);if(v.length<2){toast('El nombre necesita al menos 2 letras');return}S.name=v;S.pubT=0;save();friendTick();toast('Nombre guardado')})}
 /* modo visita: el parque de otro jugador, solo para mirar */
 function vbarUI(st,msg){const el=$('#vbar');if(!el)return;el.hidden=false;
@@ -2251,7 +2251,7 @@ async function visitGift(){if(!OWN||!sb||!VP)return;const b=$('#vgb');if(b)b.dis
   const P=pend();P.push({k:'amigo',n:VP.name,c:VISIT});if(data)P.push({k:'visita',n:VP.name});setPend(P);
   sb.rpc('dv_publish_park',{p_player:OWN.pid,p_name:OWN.name||'',p_lv:OWN.lv||1,p_snap:snapOf(OWN)}).then(()=>{},()=>{});
   if(data){sfx('legend');vib(30);vbarUI('ok',`¡Le has dejado un regalo a ${esc(VP.name)}! Tú también recibes un huevo de amistad: lo encontrarás al volver a tu parque.`)}
-  else vbarUI('ok','Hoy ya le has dejado un regalo. ¡Vuelve mañana!')}catch(e){if(b)b.disabled=false;toast('No se pudo dejar el regalo. Revisa tu conexión')}}
+  else vbarUI('ok','Hoy ya le has dejado un regalo. Vuelve mañana.')}catch(e){if(b)b.disabled=false;toast('No se pudo dejar el regalo. Revisa tu conexión')}}
 
 /* ---------- Tina, la exploradora: expediciones ---------- */
 const EXP=[{n:'Paseo por el bosque',d:'Un paseo corto entre helechos gigantes.',s:1800,m:20,egg:.3,t:0},
@@ -2368,7 +2368,7 @@ function misUI(el){dmNew();const now=new Date(),mid=new Date(now);mid.setHours(2
  el.innerHTML=`<div class="sbar">${S.lv>=3?misTabs():''}<span class="chip">${ico('clock',18)}<b>Nuevas en ${dfmt(left)}</b></span><span class="chip">${ico('star',18)}<b>${S.dmS||0}</b><small>cofres</small></span></div>
  <div class="ocs">${S.dm.m.map((m,i)=>{const q=MPOOL.find(x=>x[0]===m.k),ok=m.v>=m.n;return `<div class="oc${m.c?' cl':ok?' ok':''}"><div class="mh"><span class="mi">${ico(q[4],22)}</span><b>${q[1].replace('{n}',fmt(m.n))}</b></div><div class="bar"><i style="width:${m.v/m.n*100}%"></i><span>${fmt(m.v)}/${fmt(m.n)}</span></div>
   <div class="orw"><span class="li">${COIN}<b>${fmt(r.c)}</b></span>${r.a?`<span class="li">${ico('dna',16)}<b>${r.a}</b></span>`:''}<span class="li">${ico('xp',16)}<b>30</b></span></div>${m.c?'<span class="done">✓ Hecha</span>':ok?`<button class="btn g" data-act="dmclaim" data-i="${i}">Recoger</button>`:''}</div>`}).join('')}</div>
- <div class="chest${all&&!S.dm.all?' ready':''}${S.dm.all?' open':''}">${egg(n7===1?'#ffd43b':'#ff9ecf',n7===1?'#e8a400':'#c2255c',46)}<div><b>${S.dm.all?'¡Cofre recogido! Vuelve mañana':'Cofre diario'}</b><small>${S.dm.all?'':'Completa las 3 misiones'} · ${n7===1?'¡hoy toca huevo dorado!':`huevo dorado en ${n7} cofres`}</small></div>${all&&!S.dm.all?'<button class="btn g big" data-act="dmchest">Abrir</button>':''}</div>`}
+ <div class="chest${all&&!S.dm.all?' ready':''}${S.dm.all?' open':''}">${egg(n7===1?'#ffd43b':'#ff9ecf',n7===1?'#e8a400':'#c2255c',46)}<div><b>${S.dm.all?'Cofre recogido. Vuelve mañana':'Cofre diario'}</b><small>${S.dm.all?'':'Completa las 3 misiones'} · ${n7===1?'¡hoy toca huevo dorado!':`huevo dorado en ${n7} cofres`}</small></div>${all&&!S.dm.all?'<button class="btn g big" data-act="dmchest">Abrir</button>':''}</div>`}
 
 if(!VISIT)dmNew();
 /* ---------- compra de huevos épica ---------- */
@@ -2422,7 +2422,7 @@ const CHAP={cn:{t:'Hay alguien más en el valle',l:['Una chica con capucha de ga
  c3:{t:'Capítulo 3 · La cabaña',l:['En la cabaña de Ámbar hay un laboratorio lleno de polvo.','«La piedra del meteorito une especies. ¡Prueba a cruzarlas!» — Á.'],m:25},
  c4:{t:'Capítulo 4 · El Glaciar',l:['Bajo el hielo hay huevos que brillan como estrellas.','«Sigo la luz hacia el volcán. Si no vuelvo, termina el Libro.» — Á.'],m:40},
  c5:{t:'Capítulo 5 · El Volcán',l:['En el cráter late el corazón del meteorito.','Neko señala el cráter y sonríe: «Ámbar… ¡aquí estuvo!»','«Estoy bien, {n}. Publica tu estudio y nos veremos.» — Á.'],m:60},
- c6:{t:'Nueva temporada de estudio',l:['La Academia ha publicado tu estudio. ¡Eres famoso, {n}!','Al abrir el Libro, aparecen páginas antiguas que antes no estaban…'],m:30},
+ c6:{t:'Nueva temporada de estudio',l:['La Academia ha publicado tu estudio. Tu nombre ya es conocido, {n}.','Al abrir el Libro, aparecen páginas antiguas que antes no estaban…'],m:30},
  fin:{t:'La última página',l:['De la última página cae una foto: Ámbar, sonriendo, rodeada de dinos.','Detrás pone: «Sabía que lo conseguirías, {n}. Ven a verme al volcán.»'],m:120,gold:1}};
 SEASONS.forEach(q=>CHAP['ss_'+q.id]={t:'Novedad de '+q.tag.toLowerCase()+' · '+q.n,l:q.ch,m:30});
 const CHLV={4:'cn',5:'c2',6:'c3',12:'c4',20:'c5'};
@@ -2430,7 +2430,7 @@ function chapQ(k){if(VISIT||!CHAP[k])return;S.chs=S.chs||[];if(S.chs.includes(k)
 function chapTick(){if(VISIT||!S.chq||!S.chq.length||S.tut!==99||S.hatch||!$('#ov').hidden||!$('#modal').hidden||!$('#dly').hidden||!$('#wb').hidden||!$('#mom').hidden||!$('#chap').hidden)return;
  const k=S.chq[0],c=CHAP[k],n=esc(S.pn||'Investigador'),r=evCoins(c.m);const m=$('#chap');m.hidden=false;
  m.innerHTML=`<div class="hatch chp" role="dialog" aria-label="${c.t}"><div class="note"><div class="ntop">${NEKO}<b>${c.t}</b></div>${c.l.map((x,i)=>`<p style="animation-delay:${.25+i*.45}s">${x.replace('{n}',n)}</p>`).join('')}
-  <div class="nrw" style="animation-delay:${.3+c.l.length*.45}s"><span class="li">${COIN}<b>${fmt(r)}</b></span>${c.gold?`<span class="li">${egg('#ffd43b','#e8a400',22)}<b>×3</b></span>`:''}<button class="btn g" data-act="chapok">¡Seguir investigando!</button></div></div></div>`;sfx('daily')}
+  <div class="nrw" style="animation-delay:${.3+c.l.length*.45}s"><span class="li">${COIN}<b>${fmt(r)}</b></span>${c.gold?`<span class="li">${egg('#ffd43b','#e8a400',22)}<b>×3</b></span>`:''}<button class="btn g" data-act="chapok">Seguir investigando</button></div></div></div>`;sfx('daily')}
 function chapOk(){const k=(S.chq||[]).shift();$('#chap').hidden=true;if(!k)return;const c=CHAP[k];earnC(evCoins(c.m));if(c.gold)giveEggs(GOLD_P);logEv(c.t);sfx('coin');save();
  if(k==='fin')setTimeout(()=>moment(`¡${S.pn||'He'} completó el Libro de las Especies!`,'Diploma de investigación · NekoPark',S.dn.find(d=>d.pipo)||null),500)}
 
@@ -2490,7 +2490,7 @@ function bldHit(x,y){const lx=BPOS.lab[0]*W,ly=BPOS.lab[1]*H,cx2=BPOS.camp[0]*W,
 
 /* ---------- Neko: la chica misteriosa que vive con los dinos ---------- */
 const NKM=['.O.....O...','.OO...OO...','.OOOOOOO...','OOSSSSSOO..','OSSESESSO..','OSSSSSSSO..','.OSSPSSO...','..BBBBB....','.BBBBBBB...','SBBBBBBBS..','S.BBBBB.S..','..BBBBB....','..S...S....','..S...S....','.SS...SS...'],NKC={O:'#ff9f43',S:'#e0ac69',E:'#2b1a0e',P:'#c92a2a',B:'#a0703a'};
-const NKL=['¡Grrr… hola!','Ámbar… buena. Ámbar… volcán.','Pipo amigo. Tú… amigo.','Dinos son mi familia.','Shhh… el volcán duerme.','Huevos brillan de noche. Mira.','¿Tú también buscas a Ámbar?','Neko corre más que raptor. ¡Casi!','El meteorito canta. ¿Tú oyes?'];
+const NKL=['No sueles ver a mucha gente por aquí.','Ámbar me enseñó a leer las huellas.','Pipo te sigue. Eso es buena señal.','Crecí entre ellos. Son mi familia.','Por la noche, el volcán respira.','Algunos huevos brillan de noche. Fíjate.','Tú también buscas a Ámbar, ¿verdad?','Si corres junto a un raptor, aprendes a no caerte.','El meteorito suena. Hay que escuchar.'];
 let NK={on:false,t:20,x:.3,d:.6,tx:.3,td:.6,face:1,mode:'walk',rid:0,ph:0,say:0,sayT:0};
 const nkOn=()=>!VISIT&&(S.lv||1)>=4;
 function nkTick(dt){if(!nkOn()){NK.on=false;return}NK.t-=dt;NK.ph+=dt;if(NK.sayT>0)NK.sayT-=dt;
@@ -2522,7 +2522,7 @@ const mgLeft=()=>{const td=today();if(!S.mg||S.mg.d!==td)S.mg={d:td,n:0};return 
 function runOpen(id){const d=S.dn.find(q=>q.id===id);if(!runOk(d))return;sel=null;info();const m=$('#mg');m.hidden=false;
  const tr=RUNT[SP[d.sp].a]||{n:'Equilibrado',sp:1},best=(S.mgb||0);
  m.innerHTML=`<canvas id="rcv"></canvas><div class="rhud"><span class="chip" id="rdist">0 m</span><span class="chip">${COIN}<b id="rcoin">0</b></span><span class="chip" id="rlives"></span><button class="x2 rx" data-act="runquit" aria-label="Salir">×</button></div>
- <div class="rstart" id="rst"><b>${d.nm?esc(d.nm):SP[d.sp].n}</b><span class="rtr">${tr.n}</span><small>Récord: ${best} m · Partidas con premio hoy: ${mgLeft()}/3</small><span class="rtap">¡Toca para saltar!</span></div>`;
+ <div class="rstart" id="rst"><b>${d.nm?esc(d.nm):SP[d.sp].n}</b><span class="rtr">${tr.n}</span><small>Récord: ${best} m · Partidas con premio hoy: ${mgLeft()}/3</small><span class="rtap">Toca para saltar</span></div>`;
  const cv=$('#rcv'),app=$('.app'),Wc=app.clientWidth,Hc=app.clientHeight,px=Math.max(2,Math.round(Hc/190)),lw=Math.ceil(Wc/px),lh=Math.ceil(Hc/px);cv.width=lw;cv.height=lh;cv.style.width=Wc+'px';cv.style.height=Hc+'px';
  RUN={d,tr,cv,c:cv.getContext('2d'),lw,lh,gy:lh-Math.round(lh*.2),y:0,vy:0,on:false,over:false,t:0,dist:0,v:60*(tr.sp||1),obs:[],it:[],coins:0,eggs:0,lives:tr.lv||1,sm:tr.sm?1:0,jumps:0,hold:false,next:1.2,inv:0,last:performance.now(),hills:Array.from({length:6},(_,i)=>({x:i*lw/5,h:.25+Math.random()*.2}))};
  RUN.c.imageSmoothingEnabled=false;runLives();requestAnimationFrame(runLoop)}
@@ -2552,7 +2552,7 @@ function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;const dist=Math.f
  const mult=(1+.1*((R.d.q||1)-1))*(1+.15*(R.d.v||0)),coinV=Math.max(5,Math.round(evCoins(.08))),c=Math.round(R.coins*coinV*mult+(pr?evCoins(2):0)),adn=pr&&unl('lab')?Math.floor(dist/150)+R.eggs*3:0,stars=pr?5+Math.floor(dist/80):0;
  if(pr){S.mg.n++;earnC(c);if(adn)S.adn=(S.adn||0)+adn;psAdd(stars);for(let i=0;i<R.eggs;i++)giveEggs(GOLD_P)}if(rec)S.mgb=dist;S.stt=S.stt||{};S.stt.runs=(S.stt.runs||0)+1;save();sfx(rec?'legend':'daily');
  const m=$('#mg');m.insertAdjacentHTML('beforeend',`<div class="rend"><b class="rt">${rec?'¡NUEVO RÉCORD!':'¡Fin de la carrera!'}</b><span class="rdst">${dist} m</span><small>Récord: ${Math.max(dist,best)} m</small>
-  ${pr?`<div class="lr"><span class="li">${COIN}<b>${fmt(c)}</b></span>${adn?`<span class="li">${ico('dna',16)}<b>${adn}</b></span>`:''}<span class="li">${ico('star',16)}<b>${stars}</b></span>${R.eggs?`<span class="li">${egg('#ffd43b','#e8a400',18)}<b>×${R.eggs*3}</b></span>`:''}</div><small>Te quedan ${mgLeft()} partidas con premio hoy</small>`:'<small>Hoy ya no quedan partidas con premio. ¡Juega por el récord!</small>'}
+  ${pr?`<div class="lr"><span class="li">${COIN}<b>${fmt(c)}</b></span>${adn?`<span class="li">${ico('dna',16)}<b>${adn}</b></span>`:''}<span class="li">${ico('star',16)}<b>${stars}</b></span>${R.eggs?`<span class="li">${egg('#ffd43b','#e8a400',18)}<b>×${R.eggs*3}</b></span>`:''}</div><small>Te quedan ${mgLeft()} partidas con premio hoy</small>`:'<small>Hoy ya no quedan partidas con premio. Puedes seguir jugando por el récord.</small>'}
   <div class="field" style="justify-content:center">${rec?`<button class="btn s g" data-act="runshare">Compartir récord</button>`:''}<button class="btn g" data-act="runagain">Otra vez</button><button class="btn" data-act="runquit">Salir</button></div></div>`)}
 function runQuit(){const R=RUN;if(R&&R.on&&!R.over){runEnd();return}RUN=null;const m=$('#mg');m.hidden=true;m.innerHTML=''}
 
@@ -2572,9 +2572,9 @@ if(away>60&&S.dn.length){const a=Math.min(away,28800+7200*(S.up[12]||0)),c0=S.c,
  if(away>300&&S.tut===99)setTimeout(()=>welcomeUI({a,g,grown,fos,ready}),500);else setTimeout(()=>toast(g>0?`Mientras no estabas, tu parque ganó ${fmt(g)} monedas`:'Mientras no estabas, tus dinos siguieron creciendo'),600)}
 function welcomeUI(r){const m=$('#wb');m.hidden=false;const h=r.a>=3600?Math.floor(r.a/3600)+' h '+Math.floor(r.a%3600/60)+' min':Math.floor(r.a/60)+' min';
  const L=[[COIN,`Tu parque ganó <b>${fmt(r.g)}</b> monedas`],r.grown?['🦖',`<b>${r.grown}</b> dino${r.grown>1?'s se hicieron':' se hizo'} adulto${r.grown>1?'s':''}`]:null,r.ready?['🥚',`<b>${r.ready}</b> huevo${r.ready>1?'s están listos':' está listo'} en la incubadora`]:null,r.fos?['🦴',`Pluma encontró un fósil: <b>+${fmt(r.fos)}</b>`]:null].filter(Boolean);
- m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">¡Bienvenido de nuevo, jefe!</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
+ m.innerHTML=`<div class="hatch wbx" role="dialog" aria-label="Bienvenido de nuevo"><div class="card" style="display:flex;gap:12px;align-items:center;text-align:left">${NEKO}<div><h2 style="margin:0">Bienvenido de nuevo${S.pn?', '+esc(S.pn):''}</h2><p class="muted" style="margin:2px 0 0">Has estado fuera ${h}. Esto es lo que ha pasado:</p></div></div>
  <ul class="wbl">${L.map(([i,t])=>`<li><span class="wi">${i.startsWith('<svg')?i:`<i class="em em-${i==='🦖'?'d':i==='🥚'?'e':'f'}"></i>`}</span><span>${t}</span></li>`).join('')}</ul>
- <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">¡A jugar!</button></div>`}
+ <button class="btn g" style="width:100%;max-width:420px" data-act="wbclose">Continuar</button></div>`}
 if(window.NP_SIM)window.__np={get S(){return S},runOpen,runJump,get RUN(){return RUN},regSpLeft:regLeft,ptsFree,ptsTot,nodeOK,nodeCost,colMul,famDone,spCount,migTree,exSend,applyRemote,SP,PACKS,ZONES,UPS,HT,roll,regDex,addXP,earnC,sellVal,grow,income,rateTot,prep,pcost,cap,incCap,rampH,tierZ,objActive,objDone,claimObj,need,unl,st,DECOS,decoMul,visitors,spend};
 resize();render();hatchUI();incUI();tutUI();setTimeout(checkDaily,900);setInterval(checkDaily,60000);setInterval(()=>{if(phaseNow()!==PH)buildBG()},60000);requestAnimationFrame(frame);
 setInterval(()=>{{const sq=seasonNow();if(sq&&!VISIT&&S.tut===99&&S.lv>=3&&(window.NP_HOUR===undefined||window.NP_DATE))chapQ('ss_'+sq.id)}hud();toysUI();$('#toys').hidden=S.tut!==99||DM;exTick();chapTick();$('#tut').classList.toggle('behind',S.tut===99&&(!$('#ov').hidden||!$('#chap').hidden||!$('#modal').hidden||!$('#mom').hidden||!$('#dly').hidden));{const lb=$('#labb');if(lb)lb.hidden=VISIT||!unl('lab');const mb=$('#misb');if(mb){mb.hidden=VISIT||S.lv<2;if(!VISIT){dmNew();$('#misd').hidden=!(dmReady()||(S.lv>=3&&psReady()))}}}},400);setInterval(save,5000);
